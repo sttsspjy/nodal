@@ -14,7 +14,8 @@ const SFX = ['', 'K', 'M', 'B', 'T'];
 
 /** Short format (rows, captions): 3 significant figures, trailing zeros kept. */
 export function shortParts(x: number): ShortParts {
-  if (!Number.isFinite(x)) return { m: '0', sfx: '', exp: null };
+  // Prices past the engine's ceiling are Infinity (never affordable): show them as such.
+  if (!Number.isFinite(x)) return { m: x === Infinity ? '∞' : '0', sfx: '', exp: null };
   const neg = x < 0 ? '−' : '';
   const a = Math.abs(x);
   if (a < 10) {
