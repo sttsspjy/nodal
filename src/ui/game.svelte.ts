@@ -56,6 +56,30 @@ export interface UiState {
   bowHintDone: boolean;
   /** Phone layout active (set by the shell from a media query). */
   phone: boolean;
+
+  // ---- Added by the shell (UI lead). Read freely; the shell owns the writes unless noted. ----
+  /** First load: the intro is showing (score column shows the title and Chladni's line). */
+  intro: boolean;
+  /** One short line for the player (save failed, sound locked, save erased). null = none. */
+  notice: string | null;
+  /** Text for the hidden polite live region (purchases, milestones, chords). Use game.announce(). */
+  announcement: string;
+  /** Date.now() of the last successful save, 0 = never. */
+  lastSavedAt: number;
+  /** True once the AudioContext has been unlocked by a gesture. */
+  audioReady: boolean;
+  /** Set when the plate cannot be drawn (WebGL 2 missing): the message to show instead. */
+  plateError: string | null;
+  /** Phone only: 0 = plate full size, 1 = docked as a 64 px square (scroll-linked). */
+  dock: number;
+  /**
+   * Replaces the plate caption's mode and chord blocks while set (DESIGN 13.3 first capture,
+   * 13.4 "Sixteen octaves down: the Sun." during a descent). Ceremonies may write it; set it
+   * back to null when done. `lamp` draws the title in lamp.
+   */
+  captionOverride: { title: string; sub?: string; lamp?: boolean } | null;
+  /** Room light offset, -1..0 (a descent dims the room 3 % per octave). Ceremonies may write it. */
+  roomDim: number;
 }
 
 type Listener = (e: GameEvent) => void;
@@ -81,7 +105,58 @@ class GameHandle {
     ghostFigure: null,
     bowHintDone: false,
     phone: false,
+    intro: false,
+    notice: null,
+    announcement: '',
+    lastSavedAt: 0,
+    audioReady: false,
+    plateError: null,
+    dock: 0,
+    captionOverride: null,
+    roomDim: 0,
   });
+
+  /**
+   * True while the shell delivers catch-up events (offline report, return from a hidden tab):
+   * listeners should skip sounds and plate kicks for them. Plain field, not reactive.
+   */
+  catchingUp = false;
+
+  /** Room glow boost (0..1); the shell decays it with tau 900 ms. Plain field. */
+  glowBoost = 0;
+
+  #saver: (() => boolean) | null = null;
+
+  /** Brighten the room for a moment (mode change, ceremonies). Decays on its own. */
+  glow(level = 1): void {
+    this.glowBoost = Math.max(this.glowBoost, Math.min(1, level));
+  }
+
+  /** Say something to screen readers (polite). */
+  announce(text: string): void {
+    // Re-setting the same string would not be re-read; toggle a trailing space.
+    this.ui.announcement = this.ui.announcement === text ? text + ' ' : text;
+  }
+
+  /** Open a sheet (focus returns to the element that had it when the sheet closes). */
+  openSheet(kind: SheetKind, data: unknown = null): void {
+    this.ui.sheetData = data;
+    this.ui.sheet = kind;
+  }
+
+  closeSheet(): void {
+    this.ui.sheet = null;
+  }
+
+  /** Save now (no-op under ?nosave / ?jump / ?fresh). Returns false if the browser refused. */
+  save(): boolean {
+    return this.#saver ? this.#saver() : false;
+  }
+
+  /** The loop registers the real saver. */
+  setSaver(fn: () => boolean): void {
+    this.#saver = fn;
+  }
 
   #listeners = new Set<Listener>();
 
@@ -98,7 +173,16 @@ class GameHandle {
 
   /** Deliver events to every listener (the frame loop and `act` call this). */
   emit(events: GameEvent[]): void {
-    for (const e of events) for (const l of this.#listeners) l(e);
+    for (const e of events) {
+      for (const l of this.#listeners) {
+        try {
+          l(e);
+        } catch (err) {
+          // One broken listener must not stop the frame loop or the other listeners.
+          console.error(err);
+        }
+      }
+    }
   }
 
   /**

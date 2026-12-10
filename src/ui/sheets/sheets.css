@@ -1,0 +1,118 @@
+/* Sheet content (DESIGN 5.13), shared by every sheet. */
+.sheet-kicker {
+  font-size: var(--t-small);
+  color: var(--c-text-muted);
+  letter-spacing: var(--track-small);
+}
+.sheet-title {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-head);
+  line-height: 1.2;
+  margin-top: 4px;
+}
+.sheet-big {
+  margin-top: 26px;
+  font-size: 3.75rem;
+  font-weight: var(--w-light);
+  line-height: 1;
+  letter-spacing: var(--track-readout);
+  color: var(--lamp);
+  white-space: nowrap;
+}
+.sheet-big.is-bronze {
+  color: var(--c-overtone);
+}
+.sheet-body {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--c-text);
+  max-width: 44ch;
+}
+.sheet-big + .sheet-body {
+  margin-top: 12px;
+}
+.sheet-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--c-text-muted);
+  letter-spacing: var(--track-small);
+  max-width: 46ch;
+}
+.sheet-fact {
+  margin-top: 26px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: var(--lh-serif);
+  color: var(--c-text-muted);
+  max-width: 46ch;
+}
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.sheet-actions .btn-quiet {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+.sheet-actions .is-lead {
+  margin-right: auto;
+}
+.ledger {
+  margin: 22px 0 0;
+  display: grid;
+}
+.ledger > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  padding: 11px 0;
+  border-top: 1px solid var(--c-rule);
+  align-items: baseline;
+}
+.ledger dt {
+  font-size: 14px;
+  color: var(--c-text-muted);
+}
+.ledger dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.ledger .gain {
+  color: var(--c-overtone);
+  font-weight: var(--w-medium);
+}
+.ledger .gain .big {
+  font-size: 22px;
+}
+.ledger .gain .more {
+  font-weight: var(--w-regular);
+  color: var(--c-text);
+}
+.is-phone .sheet-big {
+  font-size: 3rem;
+}
+.is-phone .sheet-actions {
+  justify-content: stretch;
+}
+.is-phone .sheet-actions > button {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
+.is-phone .sheet-actions .is-lead {
+  flex: 1 0 100%;
+  margin-right: 0;
+}
+.is-phone .sheet-actions {
+  flex-wrap: wrap;
+}
+.is-phone .ledger > div {
+  grid-template-columns: 82px minmax(0, 1fr);
+}
