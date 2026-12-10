@@ -805,6 +805,30 @@ class Graph {
     }
   }
 
+  private noteLast = -1;
+
+  /**
+   * One tuned note at `ratio` over the root, folded into the cue register (around 440-880 Hz at
+   * the home root). 'pluck' is a short string-like ping for tuning previews (coalesced to one per
+   * 40 ms, so a drag across frets stays light); 'bell' is a glass bell for a single event.
+   */
+  note(ratio: number, opts: { kind?: 'pluck' | 'bell'; velocity?: number } = {}): void {
+    if (!(ratio > 0) || !Number.isFinite(ratio)) return;
+    const t = this.now() + 0.004;
+    const kind = opts.kind ?? 'pluck';
+    if (kind === 'pluck') {
+      if (t - this.noteLast < 0.04) return;
+      this.noteLast = t;
+    }
+    const mid = foldInto(this.root, 520) / 2;
+    let r = ratio;
+    while (r >= 4) r /= 2;
+    while (r < 1) r *= 2;
+    const v = clamp(opts.velocity ?? 0.8, 0, 1);
+    if (kind === 'pluck') this.shot('ping3', mid * r, this.cueBus, t, 0.2 * v, { group: 'note', max: 4 });
+    else this.shot('glassbell', mid * r, this.cueBus, t, 0.22 * v, { group: 'note', max: 6 });
+  }
+
   private duckDrone(db: number, hold: number, t: number): void {
     glide(this.duck.gain, dbToGain(-db), t, 0.15);
     this.duck.gain.setTargetAtTime(1, t + hold, 0.8);
@@ -1083,6 +1107,9 @@ export function createAudio(opts: AudioEngineOptions = {}): AudioEngine {
     },
     cue(kind: CueKind) {
       g?.cue(kind);
+    },
+    note(ratio: number, opts?: { kind?: 'pluck' | 'bell'; velocity?: number }) {
+      g?.note(ratio, opts);
     },
     get enabled() {
       return st.enabled;

@@ -192,3 +192,7 @@ DC offset: at most 1e-3 in any 1 s window (low partials of strikes), about 1e-4 
 - The cathedral is the dominant cost; if a browser refuses the 32 kHz context, the full chord costs about 3× more.
 - Long `setTargetAtTime` histories are trimmed by the browser; the engine cancels before each new glide, and only touches the graph when a value really changes.
 - `AudioContext.renderCapacity` is shown in the bench when the browser reports it (not in current Edge).
+
+## note(ratio, opts) (added in integration)
+
+`audio.note(ratio, { kind: 'pluck' | 'bell', velocity })` plays one tuned note at `ratio` over the root, folded into the cue register. `'pluck'` (default) is a short string ping for tuning previews, coalesced to one per 40 ms; `'bell'` is a glass bell (the overtone ladder passes the harmonic number, so the 7th harmonic rings a 7/4 above the root).

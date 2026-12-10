@@ -99,6 +99,12 @@ export interface AudioEngine {
   strike(id: VoiceId, velocity?: number): void;
   /** Short musical UI cue, in tune with the current chord. */
   cue(kind: CueKind): void;
+  /**
+   * One tuned note at `ratio` over the root (folded into the cue register). 'pluck' (default) is
+   * a short string ping for tuning previews, coalesced to one per 40 ms; 'bell' is a glass bell,
+   * e.g. an overtone rung bought: pass the harmonic number as the ratio.
+   */
+  note(ratio: number, opts?: { kind?: 'pluck' | 'bell'; velocity?: number }): void;
   readonly enabled: boolean;
   readonly volume: number;
   /** Release everything and close the context if the engine created it. */

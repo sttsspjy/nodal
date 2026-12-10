@@ -100,9 +100,9 @@
       announce = r.message;
       return;
     }
-    // The cue lives here because this panel owns the moment (5.10). No pitch argument exists in
-    // the audio API, so the chord is not transposed to the harmonic.
-    game.audio?.cue('chord');
+    // The cue lives here because this panel owns the moment (5.10): the harmonic itself rings,
+    // transposed to its place in the series (branches ring their rung's harmonic, softer).
+    game.audio?.note(u.harmonic, { kind: 'bell', velocity: u.branch === 0 ? 0.9 : 0.6 });
     grow[id] = (grow[id] ?? 0) + 1;
     if (u.branch !== 0) {
       litLeaf = new Set(litLeaf).add(id);

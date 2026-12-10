@@ -106,7 +106,11 @@
 
   function tuneVoice(id: VoiceId, r: string): void {
     const was = game.s.auto.tune && game.s.upgrades.includes('autoTune');
-    game.act((s) => G.tune(s, id, r), { quiet: true });
+    const res = game.act((s) => G.tune(s, id, r), { quiet: true });
+    if (res.ok) {
+      const [num, den] = r.split('/').map(Number);
+      if (num > 0 && den > 0) game.audio?.note(num / den, { kind: 'pluck', velocity: 0.7 });
+    }
     if (was && !game.s.auto.tune) handStopped = true;
   }
   function setHand(on: boolean): void {
