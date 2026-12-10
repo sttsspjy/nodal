@@ -1,8 +1,8 @@
 <script lang="ts">
   // One monochord string (DESIGN.md 5.9, 13.2): frets at true pitch, a lamp dot for the chosen
-  // ratio. Drag the dot (or press anywhere on the string): it follows the finger, retunes the
-  // voice live as it crosses frets (the audio glides with the engine's tuning portamento), and on
-  // release snaps to the nearest fret with the snap spring (one overshoot). Moving the finger
+  // ratio. Drag the dot (or press anywhere on the string): it follows the finger and plucks each
+  // fret it crosses (a preview only: nothing is tuned, so scrubbing finds no chords), and on
+  // release commits the nearest fret and snaps there with the snap spring. Moving the finger
   // away from the string gears the drag down (half speed at 24 px, a quarter at 48 px), with a
   // lamp thread from dot to finger. Keyboard: Left/Right fret by fret, Home 1/1, End 2/1.
   import { onDestroy, onMount, untrack } from 'svelte';
@@ -19,6 +19,7 @@
     hover = '',
     reduced = false,
     onTune,
+    onPreview,
     onHover,
   }: {
     id: VoiceId;
@@ -28,7 +29,10 @@
     sounding: Set<string>;
     hover?: string;
     reduced?: boolean;
-    onTune: (id: VoiceId, ratio: string) => void;
+    /** Commit a tuning. `heard` is true when the drag already plucked this fret. */
+    onTune: (id: VoiceId, ratio: string, heard?: boolean) => void;
+    /** Pluck a fret while dragging, without tuning anything. */
+    onPreview: (ratio: string) => void;
     onHover: (fret: string | null) => void;
   } = $props();
 
@@ -43,9 +47,13 @@
     const i = frets.findIndex((f) => f.id === ratio);
     return i >= 0 ? i : 0;
   });
+  /** The fret under the finger while dragging, shown in the reading before it is committed. */
+  let near = $state(-1);
+  const shownIndex = $derived(dragging && near >= 0 && near < frets.length ? near : index);
   const cur = $derived(frets[index]);
-  const prev = $derived(index > 0 ? frets[index - 1] : null);
-  const next = $derived(index < frets.length - 1 ? frets[index + 1] : null);
+  const shown = $derived(frets[shownIndex]);
+  const prev = $derived(shownIndex > 0 ? frets[shownIndex - 1] : null);
+  const next = $derived(shownIndex < frets.length - 1 ? frets[shownIndex + 1] : null);
 
   const FOLLOW = tokenSpring('press');
   const SNAP = tokenSpring('snap');
@@ -60,6 +68,7 @@
   let px = 0;
   let py = 0;
   let snapped = -1;
+  let heard = '';
 
   function place(x: number): void {
     if (dotEl) dotEl.style.left = `${x * 100}%`;
@@ -115,11 +124,13 @@
     px = e.clientX - rectLeft;
     py = e.clientY - rectTop;
     snapped = index;
+    near = index;
+    heard = '';
     dragging = true;
     try { stringEl.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
     stringEl.focus({ preventScroll: true });
     dot.to(target, { params: reduced ? REDUCED : FOLLOW });
-    retune();
+    preview();
     e.preventDefault();
   }
 
@@ -140,24 +151,35 @@
     const gear = Math.pow(2, -Math.max(0, away - 4) / 22);
     target = clamp01(target + (dx / width) * gear);
     dot.to(target, { params: reduced ? REDUCED : FOLLOW });
-    retune();
+    preview();
     drawThread();
   }
 
-  function retune(): void {
+  /** Pluck the fret under the finger when it changes (audio only; the engine coalesces). */
+  function preview(): void {
     const i = nearestFret(frets, target);
     if (i === snapped) return;
     snapped = i;
-    if (frets[i].id !== ratio) onTune(id, frets[i].id);
+    near = i;
+    heard = frets[i].id;
+    onPreview(frets[i].id);
   }
 
   function onUp(): void {
     if (!dragging) return;
     dragging = false;
     const i = nearestFret(frets, target);
-    if (frets[i].id !== ratio) onTune(id, frets[i].id);
+    if (frets[i].id !== ratio) onTune(id, frets[i].id, frets[i].id === heard);
     // keep the spring's velocity: the dot is thrown onto its fret and settles like a string
     dot.to(frets[i].x, { params: reduced ? REDUCED : SNAP });
+    drawThread();
+  }
+
+  /** The browser took the gesture (a scroll, say): nothing is tuned, the dot goes back. */
+  function onCancel(): void {
+    if (!dragging) return;
+    dragging = false;
+    dot.to(cur?.x ?? 0, { params: reduced ? REDUCED : SNAP });
     drawThread();
   }
 
@@ -196,7 +218,7 @@
   onpointerdown={onDown}
   onpointermove={onMove}
   onpointerup={onUp}
-  onpointercancel={onUp}
+  onpointercancel={onCancel}
   onpointerleave={() => { if (!dragging) onHover(null); }}
   onkeydown={onKey}
   onfocus={onFocus}
@@ -218,10 +240,10 @@
 </div>
 <span class="reading" class:active aria-hidden="true">
   <span class="nb nd-frac">{prev?.id ?? ''}</span>
-  <span class="now nd-frac">{ratio}</span>
+  <span class="now nd-frac">{shown?.id ?? ratio}</span>
   <span class="nb nd-frac">{next?.id ?? ''}</span>
 </span>
-<span class="rname" class:active aria-hidden="true"><span>{cur?.name ?? ''}</span></span>
+<span class="rname" class:active aria-hidden="true"><span>{shown?.name ?? ''}</span></span>
 
 <style>
   .name {

@@ -6,7 +6,7 @@
   import * as G from '../../../game';
   import type { Figure, Shape } from '../../../game';
   import { game } from '../../game.svelte';
-  import { thumbnail, blit } from './thumbs';
+  import { thumbnail, thumbBucket, blit } from './thumbs';
   import { priceText } from '../shared/format';
 
   const PAGES: Record<Shape, { title: string; fact: string }> = {
@@ -102,7 +102,8 @@
     return off;
   });
 
-  // Cell size for the thumbnails, measured once and on resize (not per frame).
+  // Cell size for the thumbnails: measured once, then on resize after the drag settles (150 ms),
+  // and kept as an 8 px bucket so small changes do not redraw anything.
   let cellPx = $state(0);
   let dpr = $state(1);
   let root: HTMLDivElement | undefined = $state();
@@ -110,13 +111,21 @@
     if (!root) return;
     const measure = () => {
       const c = root?.querySelector<HTMLElement>('.art');
-      if (c) cellPx = Math.round(c.getBoundingClientRect().width);
-      dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      if (c) {
+        const b = thumbBucket(Math.round(c.getBoundingClientRect().width));
+        if (b !== cellPx) cellPx = b;
+      }
+      const d = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      if (d !== dpr) dpr = d;
     };
     measure();
-    const ro = new ResizeObserver(measure);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(t);
+      t = setTimeout(measure, 150);
+    });
     ro.observe(root);
-    return () => ro.disconnect();
+    return () => { clearTimeout(t); ro.disconnect(); };
   });
 
   // The sand colour follows the movement (it is a token); re-read it when the movement changes.

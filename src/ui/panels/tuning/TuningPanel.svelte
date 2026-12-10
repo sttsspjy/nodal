@@ -104,14 +104,20 @@
   // ---- Tuning hand ---------------------------------------------------------------------
   let handStopped = $state(false);
 
-  function tuneVoice(id: VoiceId, r: string): void {
+  function pluck(r: string): void {
+    const [num, den] = r.split('/').map(Number);
+    if (num > 0 && den > 0) game.audio?.note(num / den, { kind: 'pluck', velocity: 0.7 });
+  }
+  /** Commit a tuning (release, key step, tap). `heard`: the drag already plucked this fret. */
+  function tuneVoice(id: VoiceId, r: string, heard = false): void {
     const was = game.s.auto.tune && game.s.upgrades.includes('autoTune');
     const res = game.act((s) => G.tune(s, id, r), { quiet: true });
-    if (res.ok) {
-      const [num, den] = r.split('/').map(Number);
-      if (num > 0 && den > 0) game.audio?.note(num / den, { kind: 'pluck', velocity: 0.7 });
-    }
+    if (res.ok && !heard) pluck(r);
     if (was && !game.s.auto.tune) handStopped = true;
+  }
+  /** While dragging: hear the fret under the finger, tune nothing (review m9). */
+  function previewVoice(r: string): void {
+    pluck(r);
   }
   function setHand(on: boolean): void {
     game.act((s) => G.setAuto(s, 'tune', on));
@@ -291,6 +297,7 @@
               {reduced}
               hover={hoverFret ?? ''}
               onTune={tuneVoice}
+              onPreview={previewVoice}
               onHover={(f) => (hoverFret = f)}
             />
           {/each}
