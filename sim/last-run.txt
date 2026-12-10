@@ -1,0 +1,545 @@
+Nodal pacing simulation (deterministic; seed 0x5eed1)
+
+== attentive ==
+timeline:
+      0:35  feature: modes
+      1:25  voice revealed: Wine glass
+      1:35  new figure #1: square:1:2:1 (mode 1)
+      5:06  new figure #2: square:1:3:0 (mode 2)
+      5:06  feature: tuning
+      5:06  ratio unlocked: 2/1
+      5:10  chord discovered: Octave
+      5:14  voice revealed: Monochord
+      7:28  new figure #3: square:1:3:1 (mode 3)
+      7:28  ratio unlocked: 3/2
+      7:32  chord discovered: Perfect fifth
+      7:32  chord discovered: Perfect fourth
+      7:32  chord discovered: Open fifth
+      7:44  voice revealed: Singing bowl
+      9:01  new figure #4: square:2:3:0 (mode 4)
+      9:25  voice revealed: Organ pipe
+     10:30  new figure #5: square:2:3:1 (mode 5)
+     10:30  ratio unlocked: 4/3
+     10:34  chord discovered: Suspended fourth
+     11:12  voice revealed: Bronze bell
+     12:08  new figure #6: square:1:4:0 (mode 6)
+     14:02  new figure #7: square:1:4:1 (mode 7)
+     17:34  new figure #8: square:2:4:0 (mode 8)
+     18:02  feature: ringOut
+     18:02  ring out available
+     19:07  feature: overtones
+     19:07  RING OUT #1: +3 overtones after a 19:07 run
+     19:07  upgrade: Second harmonic (h2)
+     19:07  upgrade: Bow arm (arm1)
+     29:57  new figure #9: square:2:4:1 (mode 9)
+     30:01  RING OUT #2: +8 overtones after a 10:54 run
+     30:01  upgrade: Third harmonic (h3)
+     30:01  upgrade: Workshop hands (autoWorkshop)
+     36:57  RING OUT #3: +16 overtones after a 6:55 run
+     36:57  upgrade: Rosin (rosin)
+     36:57  upgrade: Fourth harmonic (h4)
+     40:21  new figure #10: square:3:4:0 (mode 10)
+     42:29  RING OUT #4: +28 overtones after a 5:32 run
+     42:29  upgrade: Sympathetic strings (sympathetic)
+     42:29  upgrade: Mode finder (autoModes)
+     50:27  RING OUT #5: +33 overtones after a 7:58 run
+     50:27  ratio unlocked: 5/4
+     50:27  ratio unlocked: 6/5
+     50:27  ratio unlocked: 5/3
+     50:27  ratio unlocked: 8/5
+     50:27  upgrade: Fifth harmonic (h5)
+     50:37  chord discovered: Major triad
+     50:37  chord discovered: Minor triad
+     50:41  chord discovered: Major sixth chord
+     52:39  new figure #11: square:3:4:1 (mode 11)
+     54:43  RING OUT #6: +47 overtones after a 4:16 run
+     54:43  upgrade: Koenig’s workshop (workshopVoices)
+     56:32  RING OUT #7: +55 overtones after a 1:49 run
+     56:32  upgrade: Tuning hand (autoTune)
+     58:20  RING OUT #8: +55 overtones after a 1:48 run
+     58:20  upgrade: Sixth harmonic (h6)
+     58:48  new figure #12: square:1:5:0 (mode 12)
+     59:48  RING OUT #9: +80 overtones after a 1:27 run
+     59:48  upgrade: Steadier arm (arm2)
+   1:01:20  RING OUT #10: +82 overtones after a 1:32 run
+   1:01:20  upgrade: Rich overtones (resonantOvertones)
+   1:02:00  RING OUT #11: +103 overtones after a 0:39 run
+   1:02:00  ratio unlocked: 7/4
+   1:02:00  ratio unlocked: 7/6
+   1:02:00  ratio unlocked: 7/5
+   1:02:00  ratio unlocked: 8/7
+   1:02:00  upgrade: Seventh harmonic (h7)
+   1:02:04  chord discovered: Harmonic seventh
+   1:02:04  chord discovered: Septimal diminished
+   1:02:04  chord discovered: Septimal minor triad
+   1:02:40  new figure #13: square:1:5:1 (mode 13)
+   1:03:18  rest available
+   1:03:20  feature: stations
+   1:03:20  REST: +149 overtones
+   1:03:20  === MOVEMENT II ===
+   1:03:20  stations: 1
+   1:03:20  upgrade: Seismic array (array)
+   1:04:00  first recording: Evensong
+   1:04:00  voice revealed: Choir
+   1:04:16  new figure #14: circle:1:2 (mode 1)
+   1:05:54  new figure #15: circle:2:0 (mode 2)
+   1:06:11  new figure #16: circle:1:3 (mode 3)
+   1:06:28  new figure #17: circle:2:1 (mode 4)
+   1:07:17  new figure #18: circle:1:4 (mode 5)
+   1:07:20  first recording: Impulse response
+   1:07:21  voice revealed: Cathedral nave
+   1:07:21  stations: 2
+   1:08:28  new figure #19: circle:2:2 (mode 6)
+   1:11:16  new figure #20: circle:3:0 (mode 7)
+   1:14:05  first recording: Whale song
+   1:14:06  voice revealed: Whale song
+   1:17:15  stations: 3
+   1:18:34  RING OUT #12: +309 overtones after a 15:14 run
+   1:18:34  upgrade: Field crew (autoEarth)
+   1:20:34  RING OUT #13: +251 overtones after a 2:00 run
+   1:20:34  upgrade: Eighth harmonic (h8)
+   1:20:34  upgrade: Another station (station3)
+   1:20:34  stations: 4
+   1:22:19  new figure #21: circle:1:5 (mode 8)
+   1:23:27  RING OUT #14: +346 overtones after a 2:53 run
+   1:23:27  ratio unlocked: 9/8
+   1:23:27  ratio unlocked: 9/5
+   1:23:27  ratio unlocked: 16/9
+   1:23:27  ratio unlocked: 9/7
+   1:23:27  ratio unlocked: 10/9
+   1:23:27  upgrade: Ninth harmonic (h9)
+   1:23:29  chord discovered: Minor seventh
+   1:23:32  chord discovered: Stacked fourths
+   1:23:32  chord discovered: Pentatonic
+   1:23:32  chord discovered: Harmonic ninth
+   1:25:01  new figure #22: circle:2:3 (mode 9)
+   1:25:23  first recording: Infrasound
+   1:25:23  voice revealed: Thunderhead
+   1:30:22  new figure #23: circle:1:6 (mode 10)
+   1:30:43  RING OUT #15: +501 overtones after a 7:15 run
+   1:30:43  upgrade: Sound archive (archive)
+   1:36:50  first recording: The hum
+   1:36:50  voice revealed: The Earth’s hum
+   1:36:51  rest available
+   1:36:53  feature: descent
+   1:36:53  REST: +543 overtones
+   1:36:53  === MOVEMENT III ===
+   1:36:56  new figure #24: sphere:1:1 (mode 1)
+   1:36:57  new figure #25: sphere:2:0 (mode 2)
+   1:36:58  new figure #26: sphere:2:2 (mode 3)
+   1:36:58  new figure #27: sphere:3:1 (mode 4)
+   1:36:59  new figure #28: sphere:3:3 (mode 5)
+   1:36:59  new figure #29: sphere:4:0 (mode 6)
+   1:37:00  new figure #30: sphere:4:2 (mode 7)
+   1:37:02  new figure #31: sphere:4:4 (mode 8)
+   1:37:14  new figure #32: sphere:5:1 (mode 9)
+   1:37:22  DESCEND 0 → 2 octaves
+   1:37:22    (+486 overtones, run 0:29)
+   1:37:22  upgrade: Tenth harmonic (h10)
+   1:37:50  DESCEND 2 → 4 octaves
+   1:37:50    (+521 overtones, run 0:27)
+   1:38:42  DESCEND 4 → 6 octaves
+   1:38:42    (+558 overtones, run 0:52)
+   1:38:42  upgrade: The listening Earth (earthVoices)
+   1:38:57  new figure #33: sphere:5:3 (mode 10)
+   1:39:03  DESCEND 6 → 8 octaves
+   1:39:03    (+600 overtones, run 0:20)
+   1:39:03  upgrade: Concert arm (arm3)
+   1:39:30  DESCEND 8 → 10 octaves
+   1:39:30    (+642 overtones, run 0:27)
+   1:40:12  new figure #34: sphere:5:5 (mode 11)
+   1:40:14  DESCEND 10 → 12 octaves
+   1:40:14    (+685 overtones, run 0:44)
+   1:40:14  ratio unlocked: 11/8
+   1:40:14  ratio unlocked: 11/6
+   1:40:14  ratio unlocked: 11/9
+   1:40:14  ratio unlocked: 12/11
+   1:40:14  upgrade: Eleventh harmonic (h11)
+   1:40:18  chord discovered: Neutral triad
+   1:40:18  chord discovered: Otonal hexad
+   1:40:46  DESCEND 12 → 14 octaves
+   1:40:46    (+732 overtones, run 0:32)
+   1:41:48  DESCEND 14 → 16 octaves
+   1:41:48    (+779 overtones, run 1:02)
+   1:41:48  voice revealed: The Sun
+   1:43:47  new figure #35: sphere:6:0 (mode 12)
+   1:44:37  DESCEND 16 → 19 octaves
+   1:44:37    (+852 overtones, run 2:49)
+   1:44:37  upgrade: Observatory (autoSky)
+   1:47:56  DESCEND 19 → 20 octaves
+   1:47:56    (+893 overtones, run 3:19)
+   1:51:37  DESCEND 20 → 21 octaves
+   1:51:37    (+914 overtones, run 3:41)
+   1:55:34  new figure #36: sphere:6:3 (mode 13)
+   1:55:37  DESCEND 21 → 25 octaves
+   1:55:37    (+1020 overtones, run 3:59)
+   1:55:37  upgrade: Twelfth harmonic (h12)
+   1:56:11  DESCEND 25 → 29 octaves
+   1:56:11    (+1122 overtones, run 0:34)
+   1:56:30  new figure #37: sphere:6:6 (mode 14)
+   1:56:47  DESCEND 29 → 34 octaves
+   1:56:47    (+1272 overtones, run 0:36)
+   1:57:41  new figure #38: sphere:7:2 (mode 15)
+   1:58:00  DESCEND 34 → 38 octaves
+   1:58:00    (+1388 overtones, run 1:13)
+   1:58:00  voice revealed: Pulsar
+   1:58:00  upgrade: Long sustain (longSustain)
+   2:00:39  DESCEND 38 → 41 octaves
+   2:00:39    (+2262 overtones, run 2:38)
+   2:03:23  new figure #39: sphere:7:5 (mode 16)
+   2:03:51  DESCEND 41 → 48 octaves
+   2:03:51    (+2577 overtones, run 3:12)
+   2:03:51  ratio unlocked: 13/8
+   2:03:51  ratio unlocked: 13/10
+   2:03:51  ratio unlocked: 16/13
+   2:03:51  upgrade: Thirteenth harmonic (h13)
+   2:03:54  chord discovered: Tridecimal sixth
+   2:04:58  new figure #40: sphere:7:7 (mode 17)
+   2:06:28  DESCEND 48 → 56 octaves
+   2:06:28    (+3010 overtones, run 2:37)
+   2:07:59  new figure #41: sphere:8:0 (mode 18)
+   2:08:01  DESCEND 56 → 57 octaves
+   2:08:01    (+3070 overtones, run 1:32)
+   2:08:01  voice revealed: Perseus B-flat
+   2:08:01  upgrade: Helioseismology (skyVoices)
+   2:10:30  DESCEND 57 → 62 octaves
+   2:10:30    (+3386 overtones, run 2:29)
+   2:12:39  voice revealed: The first sound
+   2:12:45  new figure #42: sphere:8:4 (mode 19)
+   2:14:39  new figure #43: sphere:8:8 (mode 20)
+   2:14:40  DESCEND 62 → 72 octaves
+   2:14:40    (+3972 overtones, run 4:09)
+   2:17:47  DESCEND 72 → 77 octaves
+   2:17:47    (+4347 overtones, run 3:07)
+   2:17:47  upgrade: Fourteenth harmonic (h14)
+   2:17:53  new figure #44: sphere:9:2 (mode 21)
+   2:17:55  new figure #45: sphere:9:4 (mode 22)
+   2:17:59  DESCEND 77 → 89 octaves
+   2:17:59    (+5176 overtones, run 0:12)
+   2:18:15  new figure #46: sphere:9:9 (mode 23)
+   2:19:15  DESCEND 89 → 99 octaves
+   2:19:15    (+5922 overtones, run 1:16)
+   2:21:01  new figure #47: sphere:10:2 (mode 24)
+   2:21:51  DESCEND 99 → 104 octaves
+   2:21:51    (+6340 overtones, run 2:35)
+   2:21:51  ratio unlocked: 15/8
+   2:21:51  ratio unlocked: 16/15
+   2:21:51  ratio unlocked: 45/32
+   2:21:51  upgrade: Fifteenth harmonic (h15)
+   2:21:52  chord discovered: Major seventh
+   2:21:55  chord discovered: The harmonic series
+   2:21:55  ending ready
+   2:21:56  feature: freePlay
+   2:21:56  *** THE FIRST SOUND ***
+checkpoints (every 10 min):
+  10:00  mv1 mode 4  R 143K  run 1.87M  45.4K/s  OT 0/0  upg 0  chords 4  rec 0  depth 0
+  20:00  mv1 mode 1  R 360  run 1,034  52.7/s  OT 0/3  upg 2  chords 5  rec 0  depth 0
+  30:00  mv1 mode 9  R 5.27B  run 181B  1.28B/s  OT 0/3  upg 2  chords 5  rec 0  depth 0
+  40:00  mv1 mode 9  R 894B  run 2.81T  45.6B/s  OT 0/27  upg 6  chords 5  rec 0  depth 0
+  50:00  mv1 mode 10  R 7.23T  run 35T  238B/s  OT 0/55  upg 8  chords 5  rec 0  depth 0
+  1:00:00  mv1 mode 11  R 66.3B  run 40.7T  47.1T/s  OT 40/325  upg 13  chords 8  rec 0  depth 0
+  1:10:00  mv2 mode 6  R 57.3Qa  run 5.21Qi  57Qa/s  OT 44/659  upg 16  chords 11  rec 10  depth 0
+  1:20:00  mv2 mode 6  R 304T  run 2.18Qi  329Qa/s  OT 153/968  upg 17  chords 11  rec 38  depth 0
+  1:30:00  mv2 mode 9  R 246Sx  run 676Sx  3.92Sx/s  OT 0/1,565  upg 20  chords 15  rec 126  depth 0
+  1:40:00  mv3 mode 10  R 12.8Sp  run 200Sp  15.3Sp/s  OT 751/5,416  upg 24  chords 15  rec 428  depth 10
+  1:50:00  mv3 mode 12  R 770Sp  run 131Oc  1.39Oc/s  OT 1,292/9,357  upg 26  chords 17  rec 752  depth 20
+  2:00:00  mv3 mode 15  R 680No  run 257Dc  4.06Dc/s  OT 1,008/15.1K  upg 28  chords 17  rec 1,064  depth 38
+  2:10:00  mv3 mode 18  R 5.83e38  run 5.1e41  6.74e39/s  OT 927/26K  upg 30  chords 18  rec 1,388  depth 57
+  2:20:00  mv3 mode 23  R 1.3e50  run 4.98e53  1.04e52/s  OT 14.7K/48.8K  upg 31  chords 18  rec 1,700  depth 99
+summary:
+  first ring out      19:07
+  Movement II         1:03:20
+  Movement III        1:36:53
+  ending              2:21:56
+  prestiges           15 ring-outs, 2 rests, 25 descents
+  bowing              40% of play time
+  longest gap, any purchase (incl. autobuyers)   1:52 (from 28:04)
+  longest gap, player's own purchase             4:32 (from 44:32)
+  longest gap, new thing (incl. every mode)      4:54 (from 45:33)
+  longest gap, first-time thing only             10:49 (from 19:07)
+  figures seen 50, chords 20, upgrades 32, overtones earned 55.1K
+  cpu 779 ms
+
+== casual ==
+timeline:
+      1:47  feature: modes
+      3:50  voice revealed: Wine glass
+      5:11  new figure #1: square:1:2:1 (mode 1)
+     10:18  new figure #2: square:1:3:0 (mode 2)
+     10:18  feature: tuning
+     10:18  ratio unlocked: 2/1
+     10:21  voice revealed: Monochord
+     11:15  chord discovered: Octave
+     14:36  new figure #3: square:1:3:1 (mode 3)
+     14:36  ratio unlocked: 3/2
+     14:56  voice revealed: Singing bowl
+     15:30  chord discovered: Perfect fifth
+     15:30  chord discovered: Perfect fourth
+     15:30  chord discovered: Open fifth
+     17:19  new figure #4: square:2:3:0 (mode 4)
+     17:55  voice revealed: Organ pipe
+     19:55  new figure #5: square:2:3:1 (mode 5)
+     19:55  ratio unlocked: 4/3
+     20:42  chord discovered: Suspended fourth
+     21:06  voice revealed: Bronze bell
+     22:19  new figure #6: square:1:4:0 (mode 6)
+     25:55  new figure #7: square:1:4:1 (mode 7)
+     30:32  new figure #8: square:2:4:0 (mode 8)
+     31:11  feature: ringOut
+     31:11  ring out available
+     33:15  feature: overtones
+     33:15  RING OUT #1: +3 overtones after a 33:15 run
+     33:15  upgrade: Second harmonic (h2)
+     33:15  upgrade: Bow arm (arm1)
+     52:58  RING OUT #2: +8 overtones after a 19:43 run
+     52:58  upgrade: Third harmonic (h3)
+     52:58  upgrade: Workshop hands (autoWorkshop)
+   1:02:15  new figure #9: square:2:4:1 (mode 9)
+   1:05:07  RING OUT #3: +16 overtones after a 12:08 run
+   1:05:07  upgrade: Rosin (rosin)
+   1:05:07  upgrade: Fourth harmonic (h4)
+   1:13:12  new figure #10: square:3:4:0 (mode 10)
+   1:16:03  RING OUT #4: +28 overtones after a 10:56 run
+   1:16:03  upgrade: Sympathetic strings (sympathetic)
+   1:16:03  upgrade: Mode finder (autoModes)
+   1:28:42  new figure #11: square:3:4:1 (mode 11)
+   1:38:26  RING OUT #5: +46 overtones after a 22:23 run
+   1:38:26  ratio unlocked: 5/4
+   1:38:26  ratio unlocked: 6/5
+   1:38:26  ratio unlocked: 5/3
+   1:38:26  ratio unlocked: 8/5
+   1:38:26  upgrade: Fifth harmonic (h5)
+   1:39:20  chord discovered: Major triad
+   1:39:20  chord discovered: Minor triad
+   1:39:20  chord discovered: Major sixth chord
+   1:43:43  RING OUT #6: +45 overtones after a 5:16 run
+   1:43:43  upgrade: Koenig’s workshop (workshopVoices)
+   1:43:43  upgrade: Tuning hand (autoTune)
+   1:46:57  new figure #12: square:1:5:0 (mode 12)
+   1:47:29  RING OUT #7: +62 overtones after a 3:46 run
+   1:47:29  upgrade: Sixth harmonic (h6)
+   1:49:44  new figure #13: square:1:5:1 (mode 13)
+   1:52:12  rest available
+   1:52:57  feature: stations
+   1:52:57  REST: +102 overtones
+   1:52:57  === MOVEMENT II ===
+   1:52:57  stations: 1
+   1:52:57  upgrade: Steadier arm (arm2)
+   1:53:57  first recording: Evensong
+   1:53:57  voice revealed: Choir
+   1:55:43  new figure #14: circle:1:2 (mode 1)
+   1:59:00  first recording: Impulse response
+   1:59:00  voice revealed: Cathedral nave
+   1:59:00  stations: 2
+   2:00:49  new figure #15: circle:2:0 (mode 2)
+   2:01:35  new figure #16: circle:1:3 (mode 3)
+   2:02:22  new figure #17: circle:2:1 (mode 4)
+   2:03:54  new figure #18: circle:1:4 (mode 5)
+   2:07:02  new figure #19: circle:2:2 (mode 6)
+   2:11:05  first recording: Whale song
+   2:11:05  voice revealed: Whale song
+   2:11:05  stations: 3
+   2:12:31  RING OUT #8: +155 overtones after a 19:34 run
+   2:12:31  upgrade: Rich overtones (resonantOvertones)
+   2:12:31  ratio unlocked: 7/4
+   2:12:31  ratio unlocked: 7/6
+   2:12:31  ratio unlocked: 7/5
+   2:12:31  ratio unlocked: 8/7
+   2:12:31  upgrade: Seventh harmonic (h7)
+   2:13:28  chord discovered: Harmonic seventh
+   2:13:28  chord discovered: Septimal diminished
+   2:13:28  chord discovered: Septimal minor triad
+   2:19:43  new figure #20: circle:3:0 (mode 7)
+   2:23:56  new figure #21: circle:1:5 (mode 8)
+   2:28:45  RING OUT #9: +355 overtones after a 16:13 run
+   2:28:45  upgrade: Seismic array (array)
+   2:28:45  upgrade: Field crew (autoEarth)
+   2:33:06  RING OUT #10: +345 overtones after a 4:21 run
+   2:33:06  upgrade: Eighth harmonic (h8)
+   2:33:36  first recording: Infrasound
+   2:33:36  voice revealed: Thunderhead
+   2:36:23  new figure #22: circle:2:3 (mode 9)
+   2:36:42  RING OUT #11: +408 overtones after a 3:36 run
+   2:36:42  upgrade: Another station (station3)
+   2:36:42  stations: 4
+   2:36:42  ratio unlocked: 9/8
+   2:36:42  ratio unlocked: 9/5
+   2:36:42  ratio unlocked: 16/9
+   2:36:42  ratio unlocked: 9/7
+   2:36:42  ratio unlocked: 10/9
+   2:36:42  upgrade: Ninth harmonic (h9)
+   2:36:44  chord discovered: Minor seventh
+   2:36:57  chord discovered: Stacked fourths
+   2:36:59  chord discovered: Pentatonic
+   2:37:35  chord discovered: Harmonic ninth
+   2:41:17  RING OUT #12: +494 overtones after a 4:35 run
+   2:41:17  upgrade: Sound archive (archive)
+   2:44:17  new figure #23: circle:1:6 (mode 10)
+   2:45:50  first recording: The hum
+   2:45:51  voice revealed: The Earth’s hum
+   2:46:09  rest available
+   2:46:48  feature: descent
+   2:46:48  REST: +545 overtones
+   2:46:48  === MOVEMENT III ===
+   2:46:51  new figure #24: sphere:1:1 (mode 1)
+   2:46:52  new figure #25: sphere:2:0 (mode 2)
+   2:46:53  new figure #26: sphere:2:2 (mode 3)
+   2:46:53  new figure #27: sphere:3:1 (mode 4)
+   2:46:54  new figure #28: sphere:3:3 (mode 5)
+   2:46:54  new figure #29: sphere:4:0 (mode 6)
+   2:46:55  new figure #30: sphere:4:2 (mode 7)
+   2:46:56  new figure #31: sphere:4:4 (mode 8)
+   2:47:09  new figure #32: sphere:5:1 (mode 9)
+   2:47:43  DESCEND 0 → 4 octaves
+   2:47:43    (+520 overtones, run 0:55)
+   2:47:43  upgrade: Tenth harmonic (h10)
+   2:48:40  new figure #33: sphere:5:3 (mode 10)
+   2:49:26  DESCEND 4 → 8 octaves
+   2:49:26    (+611 overtones, run 1:43)
+   2:49:26  upgrade: Concert arm (arm3)
+   2:51:11  DESCEND 8 → 10 octaves
+   2:51:11    (+653 overtones, run 1:45)
+   2:53:44  new figure #34: sphere:5:5 (mode 11)
+   2:53:50  DESCEND 10 → 12 octaves
+   2:53:50    (+690 overtones, run 2:38)
+   2:53:50  upgrade: The listening Earth (earthVoices)
+   2:54:36  DESCEND 12 → 14 octaves
+   2:54:36    (+735 overtones, run 0:46)
+   2:56:28  DESCEND 14 → 16 octaves
+   2:56:28    (+791 overtones, run 1:51)
+   2:56:28  voice revealed: The Sun
+   2:56:28  ratio unlocked: 11/8
+   2:56:28  ratio unlocked: 11/6
+   2:56:28  ratio unlocked: 11/9
+   2:56:28  ratio unlocked: 12/11
+   2:56:28  upgrade: Eleventh harmonic (h11)
+   2:56:32  chord discovered: Neutral triad
+   2:57:27  chord discovered: Otonal hexad
+   2:57:58  new figure #35: sphere:6:0 (mode 12)
+   2:59:06  DESCEND 16 → 19 octaves
+   2:59:06    (+869 overtones, run 2:38)
+   3:01:48  DESCEND 19 → 20 octaves
+   3:01:48    (+900 overtones, run 2:41)
+   3:01:48  upgrade: Observatory (autoSky)
+   3:05:30  DESCEND 20 → 23 octaves
+   3:05:30    (+968 overtones, run 3:42)
+   3:07:58  new figure #36: sphere:6:3 (mode 13)
+   3:08:13  DESCEND 23 → 28 octaves
+   3:08:13    (+1091 overtones, run 2:43)
+   3:09:35  new figure #37: sphere:6:6 (mode 14)
+   3:10:00  DESCEND 28 → 33 octaves
+   3:10:00    (+1244 overtones, run 1:47)
+   3:10:00  upgrade: Twelfth harmonic (h12)
+   3:11:05  new figure #38: sphere:7:2 (mode 15)
+   3:11:51  DESCEND 33 → 38 octaves
+   3:11:51    (+1397 overtones, run 1:51)
+   3:11:51  voice revealed: Pulsar
+   3:15:56  new figure #39: sphere:7:5 (mode 16)
+   3:16:23  DESCEND 38 → 44 octaves
+   3:16:23    (+1611 overtones, run 4:31)
+   3:16:23  upgrade: Long sustain (longSustain)
+   3:19:19  new figure #40: sphere:7:7 (mode 17)
+   3:19:51  DESCEND 44 → 51 octaves
+   3:19:51    (+2765 overtones, run 3:28)
+   3:25:10  DESCEND 51 → 56 octaves
+   3:25:10    (+3044 overtones, run 5:19)
+   3:25:10  ratio unlocked: 13/8
+   3:25:10  ratio unlocked: 13/10
+   3:25:10  ratio unlocked: 16/13
+   3:25:10  upgrade: Thirteenth harmonic (h13)
+   3:26:00  chord discovered: Tridecimal sixth
+   3:26:54  new figure #41: sphere:8:0 (mode 18)
+   3:27:44  DESCEND 56 → 58 octaves
+   3:27:44    (+3170 overtones, run 2:33)
+   3:27:44  voice revealed: Perseus B-flat
+   3:30:34  DESCEND 58 → 59 octaves
+   3:30:34    (+3235 overtones, run 2:50)
+   3:30:34  upgrade: Helioseismology (skyVoices)
+   3:33:32  voice revealed: The first sound
+   3:33:42  new figure #42: sphere:8:4 (mode 19)
+   3:34:14  DESCEND 59 → 69 octaves
+   3:34:14    (+3782 overtones, run 3:40)
+   3:35:53  new figure #43: sphere:8:8 (mode 20)
+   3:38:56  DESCEND 69 → 77 octaves
+   3:38:56    (+4350 overtones, run 4:42)
+   3:38:56  upgrade: Fourteenth harmonic (h14)
+   3:39:03  new figure #44: sphere:9:2 (mode 21)
+   3:39:05  new figure #45: sphere:9:4 (mode 22)
+   3:39:54  DESCEND 77 → 94 octaves
+   3:39:54    (+5507 overtones, run 0:58)
+   3:40:04  new figure #46: sphere:9:9 (mode 23)
+   3:42:24  DESCEND 94 → 102 octaves
+   3:42:24    (+6137 overtones, run 2:30)
+   3:43:25  new figure #47: sphere:10:2 (mode 24)
+   3:45:46  DESCEND 102 → 106 octaves
+   3:45:46    (+6497 overtones, run 3:22)
+   3:45:46  ratio unlocked: 15/8
+   3:45:46  ratio unlocked: 16/15
+   3:45:46  ratio unlocked: 45/32
+   3:45:46  upgrade: Fifteenth harmonic (h15)
+   3:45:47  chord discovered: Major seventh
+   3:45:50  chord discovered: The harmonic series
+   3:45:50  ending ready
+   3:46:40  feature: freePlay
+   3:46:40  *** THE FIRST SOUND ***
+checkpoints (every 10 min):
+  10:00  mv1 mode 1  R 690  run 1,399  7/s  OT 0/0  upg 0  chords 0  rec 0  depth 0
+  20:00  mv1 mode 5  R 850K  run 4.05M  72.1K/s  OT 0/0  upg 0  chords 4  rec 0  depth 0
+  30:00  mv1 mode 7  R 4.07B  run 10.2B  43.8M/s  OT 0/0  upg 0  chords 5  rec 0  depth 0
+  40:00  mv1 mode 4  R 712K  run 2.44M  99.6K/s  OT 0/3  upg 2  chords 5  rec 0  depth 0
+  50:00  mv1 mode 8  R 18.1B  run 92.6B  640M/s  OT 0/3  upg 2  chords 5  rec 0  depth 0
+  1:00:00  mv1 mode 7  R 8.76B  run 16.5B  365M/s  OT 0/11  upg 4  chords 5  rec 0  depth 0
+  1:10:00  mv1 mode 8  R 33.7B  run 107B  3.92B/s  OT 0/27  upg 6  chords 5  rec 0  depth 0
+  1:20:00  mv1 mode 9  R 313B  run 2.23T  27.6B/s  OT 0/55  upg 8  chords 5  rec 0  depth 0
+  1:30:00  mv1 mode 11  R 478B  run 82.2T  348B/s  OT 0/55  upg 8  chords 5  rec 0  depth 0
+  1:40:00  mv1 mode 9  R 944B  run 2.2T  99.3B/s  OT 26/101  upg 9  chords 8  rec 0  depth 0
+  1:50:00  mv1 mode 13  R 186T  run 28.8Qa  516T/s  OT 3/208  upg 12  chords 8  rec 0  depth 0
+  2:00:00  mv2 mode 1  R 558B  run 2.41T  12.3B/s  OT 25/310  upg 13  chords 8  rec 6  depth 0
+  2:10:00  mv2 mode 6  R 66.8Qa  run 3.46Qi  33.2Qa/s  OT 25/310  upg 13  chords 8  rec 22  depth 0
+  2:20:00  mv2 mode 7  R 51.9Qa  run 27.9Qi  1.14Qi/s  OT 0/465  upg 15  chords 11  rec 54  depth 0
+  2:30:00  mv2 mode 7  R 85.6Qa  run 42.4Qi  4.3Qi/s  OT 5/820  upg 17  chords 11  rec 86  depth 0
+  2:40:00  mv2 mode 9  R 4.31Sx  run 435Sx  3.57Sx/s  OT 8/1,573  upg 20  chords 15  rec 162  depth 0
+  2:50:00  mv3 mode 10  R 44Sx  run 10.2Sp  1.04Sp/s  OT 78/3,743  upg 23  chords 15  rec 494  depth 8
+  3:00:00  mv3 mode 12  R 97.6Sp  run 29.9Oc  1.42Oc/s  OT 1,416/7,481  upg 25  chords 17  rec 850  depth 19
+  3:10:00  mv3 mode 14  R 277Oc  run 1.09Dc  42.5No/s  OT 2,375/10.4K  upg 26  chords 17  rec 1,214  depth 28
+  3:20:00  mv3 mode 14  R 1.27Dc  run 2.85Dc  1.55Dc/s  OT 3,392/17.5K  upg 28  chords 17  rec 1,570  depth 51
+  3:30:00  mv3 mode 18  R 1.14e36  run 7.73e40  1.03e39/s  OT 4,606/23.7K  upg 29  chords 18  rec 1,934  depth 58
+  3:40:00  mv3 mode 22  R 1e46  run 1.39e50  7.77e50/s  OT 6,480/40.5K  upg 31  chords 18  rec 2,290  depth 94
+summary:
+  first ring out      33:15
+  Movement II         1:52:57
+  Movement III        2:46:48
+  ending              3:46:40
+  prestiges           12 ring-outs, 2 rests, 22 descents
+  bowing              0% of play time
+  longest gap, any purchase (incl. autobuyers)   3:00 (from 1:25:42)
+  longest gap, player's own purchase             12:44 (from 1:25:42)
+  longest gap, new thing (incl. every mode)      9:44 (from 1:28:42)
+  longest gap, first-time thing only             19:43 (from 33:15)
+  figures seen 50, chords 20, upgrades 32, overtones earned 53.2K
+  cpu 312 ms
+
+== idle ==
+summary:
+  first ring out      44:00
+  Movement II         2:22:00
+  Movement III        3:20:00
+  ending              5:16:00
+  prestiges           12 ring-outs, 2 rests, 20 descents
+  bowing              0% of play time
+  longest gap, any purchase (incl. autobuyers)   2:47 (from 1:50:00)
+  longest gap, player's own purchase             14:00 (from 1:50:00)
+  longest gap, new thing (incl. every mode)      11:13 (from 1:52:47)
+  longest gap, first-time thing only             26:00 (from 44:00)
+  figures seen 50, chords 20, upgrades 32, overtones earned 56K
+  cpu 330 ms
+
+targets:
+  [ok] attentive ending 2h15-2h45: 2:21:56
+  [ok] first ring out 15-25 min: 19:07
+  [ok] Movement II 50-70 min: 1:03:20
+  [ok] Movement III 1h35-1h55: 1:36:53
+  [ok] gap without purchase <= 2 min: 1:52 (from 28:04)
+  [ok] gap without a new thing <= 5 min: 4:54 (from 45:33)
+  [ok] casual ending 3-4 h: 3:46:40
+  [ok] idle player finishes (not stuck): 5:16:00
