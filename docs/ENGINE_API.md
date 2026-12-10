@@ -35,7 +35,10 @@ localStorage.setItem('nodal', G.serialize(state, Date.now()));
   frame and action; derive views from selectors that read the counter.
 - **Determinism.** Same state + same calls = same result, for any frame size: 1/60 s frames,
   0.5 s ticks and one 12-hour tick agree (see GAME.md §12 for the tolerance).
-- **Numbers** are always finite and ≤ 1e300. Use `format()` for display.
+- **Numbers** in the state are always finite and ≤ 1e300 (`MAX_NUMBER`). Prices (`voiceCost`,
+  `modeCost`, view fields `cost1`, `cost10`, `costMax`, `nextCost`) are `Infinity` once they pass
+  that ceiling: unaffordable, never bought (only reachable in very long free play). `format()`
+  shows `∞`. Use `format()` for display.
 - **Figures** use the PLATE_API convention: pass `currentFigure(state)` (or an event's `figure`)
   straight to `plate.setFigure()`. Station coordinates are plate coordinates (x right, y down,
   inside the unit disc), so `plate.clientToPlate()` output goes straight into `placeStation()`.
@@ -107,7 +110,9 @@ All validate first and change nothing on failure.
 | `production(state)` | `Rates`: `{ global, voices: Record<VoiceId, number>, voiceTotal, bowFull, bowNow, total }` per second. |
 | `multipliers(state)` | `MultBreakdown`: `upgrades, modes, consonance, heldChords, foundChords, movement, recordings, depth, coda, total`. |
 | `visibleVoices(state)` | `VoiceView[]`: revealed voices of movements reached, plus one teaser (`revealed: false`, `unlockHint`). |
-| `voiceView(state, id, rates?)` | `VoiceView`: `owned, ratio, cost1, cost10, maxCount, costMax, canBuy1, canBuy10, unitRate, rate, share, nextMilestone, milestoneMult, level, flavor, hz, hzLabel, unlockHint, isNew`. |
+| `voiceView(state, id, rates?)` | `VoiceView`: `owned, ratio, cost1, cost10, maxCount, costMax, canBuy1, canBuy10, unitRate, rate, share, nextMilestone, milestoneMult` (total so far), `milestoneStep` (×2 or ×2.5 per milestone), `level, flavor, hz, hzLabel, unlockHint, isNew` (true from reveal until first owned, by hand or by an autobuyer). |
+| `milestoneMultiplier(state)` | What each voice milestone multiplies by now (2, or 2.5 after the 10th harmonic). |
+| `movementMultiplier(movement)` | Permanent production multiplier of a movement: 1, 3, 10 (`MOVEMENT_MULT`). |
 | `voiceLevel(owned)` | Audio level 0..1 for a count. |
 | `currentFigure(state)` | The figure on the plate now. |
 | `modeView(state)` | `ModeView`: `mode, figure, nextFigure, nextCost, canBuy, perMode, total, unlocked`. |
@@ -117,7 +122,7 @@ All validate first and change nothing on failure.
 | `palette(state)` | `RatioView[]`: unlocked ratios `{ id, name, value, cents, isNew }`, low to high. |
 | `chordView(state)` | `ChordView`: `notes, integers, label ("4:5:6"), harmonicity, consonanceMult, heldMult, foundMult, held, chords` (every named chord with `found, held, formable, hint, bonuses, isNew`). |
 | `upgradesView(state)` | `UpgradeView[]`: every node with `status` and `affordable` (layout: `harmonic`, `branch`). |
-| `prestigeView(state)` | `PrestigeView`: `ringOutGain, canRingOut, nextOvertoneAt, threshold, overtones, canRest, rest` (requirements with `checks` and log `progress`). |
+| `prestigeView(state)` | `PrestigeView`: `ringOutGain, canRingOut, nextOvertoneAt, threshold, overtones, canRest, movementMult` (current movement), `rest` (requirements with `checks`, log `progress`, `nextMovement`, `nextMovementMult`: show "×3" / "×10" from this). |
 | `depthView(state)` | `DepthView`: `depth, maxDepth, reachable, canDescend, nextThreshold, progress, perOctave, fundamentalHz, landmarks`. |
 | `fundamentalHz(state)` | Display frequency: middle C / 2^depth. |
 | `audioRootHz(state, homeHz = 110)` | Root for `audio.setFundamental`: 110 Hz / 2^depth. |
@@ -137,9 +142,11 @@ All validate first and change nothing on failure.
 |---|---|
 | `computeRates(state)` | Same as `production`. |
 | `globalMultiplier(state)` | `multipliers(state).total`. |
-| `voiceCost(state, id, count = 1)` | Cost of the next `count` units. |
-| `maxAffordable(state, id, budget = resonance)` | Units the budget buys. |
-| `modeCost(state)` | Cost of the next mode. |
+| `voiceCost(state, id, count = 1)` | Cost of the next `count` units (`Infinity` beyond `MAX_NUMBER`). |
+| `maxAffordable(state, id, budget = resonance)` | Units the budget buys (never units priced beyond the ceiling). |
+| `modeCost(state)` | Cost of the next mode (`Infinity` beyond `MAX_NUMBER`). |
+| `price(x)` | The price rule: `x` below `MAX_NUMBER`, else `Infinity`. |
+| `getMods(state)`, `Mods` | Everything the owned upgrades change: `mult, voiceMult, modeAdd, chordAlphaAdd, milestoneMult, bowFracAdd, arm, sustain, autos, offlineEfficiency, stationsAdd, stationSpeed, recordingMult, depthAdd, overtoneMult, startResonance`. |
 | `ringOutGain(state)` | Overtones a ring-out would give now. |
 | `reachableDepth(state)` | Depth a descent would reach now. |
 | `depthThreshold(d)` | Run resonance needed for depth d. |
@@ -181,16 +188,18 @@ All validate first and change nothing on failure.
 ## Content and constants (`config.ts`)
 
 `VOICES`, `VOICE_BY_ID` (name, costs, flavour, hz), `CHORDS`, `UPGRADES`, `PHENOMENA`,
-`RATIO_NAMES`, `MILESTONES`, `OFFLINE` (`capSeconds`, `baseEfficiency`), `AUTOSAVE_MS` (15000),
-`DESCENT`, `MIDDLE_C_HZ`, `SERIES_ON_ROOT` (the ending chord), `SAVE_VERSION`.
+`RATIO_NAMES`, `MILESTONES`, `MILESTONE_MULT` (base ×2 per milestone), `OFFLINE` (`capSeconds`,
+`baseEfficiency`), `AUTOSAVE_MS` (15000), `DESCENT`, `MIDDLE_C_HZ`, `SERIES_ON_ROOT` (the ending
+chord), `SAVE_VERSION`, `REST` (each Rest's requirements), `MOVEMENT_MULT` (1 / 3 / 10),
+`MODE_MULT` (base ×2 per mode), `CODA_MULT` (×10 in free play), `MAX_NUMBER` (1e300).
 
 ## Debug (`debug.ts`)
 
 | Export | Description |
 |---|---|
 | `debugGrant(state, { resonance?, overtones?, recordings?, depth? })` | Add resources. |
-| `debugJumpTo(point, seed?)` | A new state at `JUMP_POINTS`: `start, tuning, firstRingOut, movement2, movement3, perseus, ending` (ready to play), `freePlay`. Fast-simulates the bot (up to ~1-2 s CPU for late points). |
-| `JUMP_POINTS`, `JumpPoint`, `Grant` | |
+| `debugJumpTo(point, seed?)` | A new state at `JUMP_POINTS`: `start, tuning, firstRingOut, movement2, movement3, perseus, ending` (ready to play), `freePlay`. Fast-simulates the bot (up to ~1-2 s CPU for late points). Events are cleared and only the bot's `UNSEEN_KEPT_AFTER_JUMP` (3) most recent "new" badges are kept. |
+| `JUMP_POINTS`, `JumpPoint`, `Grant`, `UNSEEN_KEPT_AFTER_JUMP` | |
 
 The bot itself (`Player`, `autoplay`, `ATTENTIVE`, `CASUAL`, `IDLE`) lives in
 `src/game/autoplay.ts` and is used by the sim, tests and `debugJumpTo`; the UI does not need it.

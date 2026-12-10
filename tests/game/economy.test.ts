@@ -10,9 +10,10 @@ describe('cost monotonicity', () => {
       for (let n = 0; n <= 3000; n += 7) {
         s.voices[v.id].owned = n;
         const c = voiceCost(s, v.id, 1);
-        expect(Number.isFinite(c)).toBe(true);
-        if (c < 1e300) expect(c).toBeGreaterThan(prev);
-        else expect(c).toBeGreaterThanOrEqual(prev);
+        // finite and increasing, or Infinity ("beyond counting": never affordable)
+        expect(Number.isNaN(c)).toBe(false);
+        if (Number.isFinite(c)) expect(c).toBeGreaterThan(prev);
+        else expect(c).toBe(Infinity);
         prev = c;
       }
       s.voices[v.id].owned = 5;
@@ -54,8 +55,9 @@ describe('cost monotonicity', () => {
       let prev = 0;
       for (let k = 0; k < 400; k++) {
         const c = modeCostAt(mv, k);
-        expect(Number.isFinite(c)).toBe(true);
-        if (c < 1e300) expect(c).toBeGreaterThan(prev);
+        expect(Number.isNaN(c)).toBe(false);
+        if (Number.isFinite(c)) expect(c).toBeGreaterThan(prev);
+        else expect(c).toBe(Infinity);
         prev = c;
       }
     }

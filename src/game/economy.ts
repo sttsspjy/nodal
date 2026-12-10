@@ -351,31 +351,41 @@ export function computeRates(state: GameState): Rates {
 // ---------------------------------------------------------------------------
 // Costs
 
+/**
+ * A price. Prices at or beyond MAX_NUMBER are Infinity ("unaffordable"), never clamped:
+ * a clamped price would equal a clamped balance and become buyable.
+ */
+export function price(x: number): number {
+  return x < MAX_NUMBER ? Math.max(0, x) : Infinity;
+}
+
+/** Cost of the next `count` units; Infinity when beyond MAX_NUMBER (unaffordable). */
 export function voiceCost(state: GameState, id: VoiceId, count = 1): number {
   const def = VOICE_BY_ID[id];
   const owned = state.voices[id].owned;
   const first = def.baseCost * Math.pow(def.growth, owned);
-  if (count <= 1) return safe(first);
-  return safe((first * (Math.pow(def.growth, count) - 1)) / (def.growth - 1));
+  if (count <= 1) return price(first);
+  return price((first * (Math.pow(def.growth, count) - 1)) / (def.growth - 1));
 }
 
 /** How many of a voice the given budget buys (geometric series inverted). */
 export function maxAffordable(state: GameState, id: VoiceId, budget = state.resonance): number {
   const def = VOICE_BY_ID[id];
   const first = def.baseCost * Math.pow(def.growth, state.voices[id].owned);
-  if (!(budget >= first) || !Number.isFinite(first)) return 0;
+  if (!(budget >= first) || !(first < MAX_NUMBER)) return 0;
   const g = def.growth;
   let k = Math.floor(Math.log1p((budget * (g - 1)) / first) / Math.log(g));
   if (!Number.isFinite(k) || k < 0) k = 0;
   k = Math.min(k, 100000);
   // guard float error
-  while (k > 0 && (first * (Math.pow(g, k) - 1)) / (g - 1) > budget) k--;
+  while (k > 0 && !(price((first * (Math.pow(g, k) - 1)) / (g - 1)) <= budget)) k--;
   return k;
 }
 
+/** Cost of mode k+1 from mode k; Infinity when beyond MAX_NUMBER (unaffordable). */
 export function modeCostAt(mv: Movement, k: number): number {
   const c = MODE_CURVE[mv];
-  return safe(c.base * Math.pow(c.a, k) * Math.pow(c.b, (k * (k - 1)) / 2));
+  return price(c.base * Math.pow(c.a, k) * Math.pow(c.b, (k * (k - 1)) / 2));
 }
 
 /** Cost of the next mode (from the current one). */

@@ -25,6 +25,11 @@ export function addFeature(state: GameState, f: FeatureId): void {
   markUnseen(state, `feature:${f}`);
 }
 
+export function clearUnseen(state: GameState, key: string): void {
+  const i = state.unseen.indexOf(key);
+  if (i >= 0) state.unseen.splice(i, 1);
+}
+
 export function markUnseen(state: GameState, key: string): void {
   if (!state.unseen.includes(key)) state.unseen.push(key);
   if (state.unseen.length > 200) state.unseen.splice(0, state.unseen.length - 200);
@@ -56,6 +61,7 @@ export function buyVoiceInternal(state: GameState, id: VoiceId, count: number, a
   const before = v.owned;
   state.resonance = safe(Math.max(0, state.resonance - cost));
   v.owned += count;
+  if (before === 0) clearUnseen(state, `voice:${id}`);
   state.stats.purchases++;
   if (!auto) state.stats.manualPurchases++;
   const mBefore = milestoneCount(before);

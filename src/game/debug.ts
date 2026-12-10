@@ -32,6 +32,9 @@ export function debugGrant(state: GameState, g: Grant): void {
   checkUnlocks(state);
 }
 
+/** "New" badges kept by debugJumpTo (the most recent unlocks). */
+export const UNSEEN_KEPT_AFTER_JUMP = 3;
+
 export const JUMP_POINTS = ['start', 'tuning', 'firstRingOut', 'movement2', 'movement3', 'perseus', 'ending', 'freePlay'] as const;
 export type JumpPoint = (typeof JUMP_POINTS)[number];
 
@@ -58,5 +61,7 @@ export function debugJumpTo(point: JumpPoint, seed = 0x5eed1): GameState {
   }
   s.bow.pressure = 0;
   s.events = [];
+  // The bot never looks at badges; keep only its three most recent unlocks as "new".
+  s.unseen = s.unseen.slice(-UNSEEN_KEPT_AFTER_JUMP);
   return s;
 }

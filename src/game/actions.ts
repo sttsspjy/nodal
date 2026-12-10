@@ -17,6 +17,10 @@ import { AUTO_KEYS } from './types';
 function fail(reason: FailReason, message: string): ActionResult {
   return { ok: false, reason, message };
 }
+
+function need(cost: number, what = 'Resonance'): string {
+  return Number.isFinite(cost) ? `Need ${format(cost)} ${what}.` : 'That costs more than can be counted.';
+}
 const OK: ActionResult = { ok: true };
 
 export type BuyAmount = 1 | 10 | 'max';
@@ -29,16 +33,16 @@ export function buyVoice(state: GameState, id: VoiceId, amount: BuyAmount = 1): 
   let count: number;
   if (amount === 'max') {
     count = maxAffordable(state, id);
-    if (count < 1) return fail('cannot-afford', `Need ${format(voiceCost(state, id))} Resonance.`);
+    if (count < 1) return fail('cannot-afford', need(voiceCost(state, id)));
   } else if (amount === 1 || amount === 10) {
     count = amount;
     const cost = voiceCost(state, id, count);
-    if (cost > state.resonance) return fail('cannot-afford', `Need ${format(cost)} Resonance.`);
+    if (!(cost <= state.resonance)) return fail('cannot-afford', need(cost));
   } else {
     return fail('invalid-argument', 'Amount must be 1, 10 or "max".');
   }
   const got = buyVoiceInternal(state, id, count, false);
-  if (got < 1) return fail('cannot-afford', `Need ${format(voiceCost(state, id, count))} Resonance.`);
+  if (got < 1) return fail('cannot-afford', need(voiceCost(state, id, count)));
   checkUnlocks(state);
   return { ok: true, detail: `${got}` };
 }
@@ -47,8 +51,8 @@ export function buyVoice(state: GameState, id: VoiceId, amount: BuyAmount = 1): 
 export function buyMode(state: GameState): ActionResult {
   if (!hasFeature(state, 'modes')) return fail('locked', 'The plate has not found its first mode yet.');
   const cost = modeCost(state);
-  if (cost > state.resonance) return fail('cannot-afford', `Need ${format(cost)} Resonance.`);
-  buyModeInternal(state, false);
+  if (!(cost <= state.resonance)) return fail('cannot-afford', need(cost));
+  if (!buyModeInternal(state, false)) return fail('cannot-afford', need(cost));
   checkUnlocks(state);
   return OK;
 }

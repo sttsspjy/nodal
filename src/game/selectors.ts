@@ -1,8 +1,8 @@
 // Read-only views for the UI. None of these mutate the state.
 
 import {
-  CHORDS, CHORD_BY_ID, DESCENT, MIDDLE_C_HZ, MILESTONES, OVERTONE, PHENOMENA, PHENOMENON_BY_ID, RATIO_NAMES, REST,
-  SERIES_ON_ROOT, STATIONS, UPGRADES, VOICES, VOICE_BY_ID, type ChordDef, type UpgradeDef,
+  CHORDS, CHORD_BY_ID, DESCENT, MIDDLE_C_HZ, MILESTONES, MOVEMENT_MULT, OVERTONE, PHENOMENA, PHENOMENON_BY_ID,
+  RATIO_NAMES, REST, SERIES_ON_ROOT, STATIONS, UPGRADES, VOICES, VOICE_BY_ID, type ChordDef, type UpgradeDef,
 } from './config';
 import { availablePhenomena, canRest, earthFigure, endingReady, hasFeature } from './core';
 import {
@@ -54,8 +54,10 @@ export interface VoiceView {
   /** Share of voice production, 0..1. */
   share: number;
   nextMilestone: number | null;
-  /** Current milestone multiplier for this voice. */
+  /** Current milestone multiplier for this voice (milestoneStep ^ milestones reached). */
   milestoneMult: number;
+  /** What each milestone multiplies by (×2, ×2.5 after the 10th harmonic). */
+  milestoneStep: number;
   /** Audio level 0..1 derived smoothly from owned. */
   level: number;
   flavor: string;
@@ -64,6 +66,16 @@ export interface VoiceView {
   /** For unrevealed voices: what reveals it. */
   unlockHint: string;
   isNew: boolean;
+}
+
+/** What each voice milestone multiplies by right now (×2, or ×2.5 after the 10th harmonic). */
+export function milestoneMultiplier(state: GameState): number {
+  return getMods(state).milestoneMult;
+}
+
+/** Permanent production multiplier of a movement (×1, ×3, ×10): what a Rest raises it to. */
+export function movementMultiplier(movement: Movement): number {
+  return MOVEMENT_MULT[movement];
 }
 
 export function voiceLevel(owned: number): number {
@@ -117,6 +129,7 @@ export function voiceView(state: GameState, id: VoiceId, rates: Rates = computeR
     share: rates.voiceTotal > 0 ? rates.voices[id] / rates.voiceTotal : 0,
     nextMilestone: next,
     milestoneMult: Math.pow(getMods(state).milestoneMult, milestoneCount(v.owned)),
+    milestoneStep: getMods(state).milestoneMult,
     level: voiceLevel(v.owned),
     flavor: def.flavor,
     hz: def.hz,
@@ -350,7 +363,13 @@ export interface PrestigeView {
   threshold: number;
   overtones: number;
   canRest: boolean;
-  rest: null | { runEarned: number; voice: VoiceId; capture?: PhenomenonId; progress: number; checks: { label: string; done: boolean }[] };
+  rest: null | {
+    runEarned: number; voice: VoiceId; capture?: PhenomenonId; progress: number; checks: { label: string; done: boolean }[];
+    /** The movement the Rest leads to, and its permanent production multiplier (×3, ×10). */
+    nextMovement: Movement; nextMovementMult: number;
+  };
+  /** Permanent production multiplier of the current movement. */
+  movementMult: number;
 }
 
 export function prestigeView(state: GameState): PrestigeView {
@@ -363,7 +382,8 @@ export function prestigeView(state: GameState): PrestigeView {
       { label: `Earn ${fmt(rule.runEarned)} Resonance in one run`, done: state.runEarned >= rule.runEarned },
     ];
     if (rule.capture) checks.unshift({ label: `Record ${PHENOMENON_BY_ID[rule.capture].name.toLowerCase()}`, done: state.captures[rule.capture] >= 1 });
-    restInfo = { ...rule, progress: logProgress(state.runEarned, rule.runEarned), checks };
+    const nextMovement = (state.movement + 1) as Movement;
+    restInfo = { ...rule, progress: logProgress(state.runEarned, rule.runEarned), checks, nextMovement, nextMovementMult: MOVEMENT_MULT[nextMovement] };
   }
   return {
     ringOutGain: gain,
@@ -373,6 +393,7 @@ export function prestigeView(state: GameState): PrestigeView {
     overtones: state.overtones,
     canRest: canRest(state),
     rest: restInfo,
+    movementMult: MOVEMENT_MULT[state.movement],
   };
 }
 
@@ -573,7 +594,11 @@ export function logProgress(cur: number, target: number): number {
 export function goals(state: GameState): Goal[] {
   const out: Goal[] = [];
   const rate = computeRates(state).total;
-  const etaTo = (target: number, cur: number) => (cur >= target ? 0 : rate > 0 ? (target - cur) / rate : null);
+  const etaTo = (target: number, cur: number) => {
+    if (cur >= target) return 0;
+    const t = rate > 0 ? (target - cur) / rate : NaN;
+    return Number.isFinite(t) ? t : null;
+  };
   if (state.ended) out.push({ id: 'freePlay', label: 'Free play: keep descending, collect every figure', progress: 1, eta: null });
   if (endingReady(state)) out.push({ id: 'ending', label: 'Sound the first note', progress: 1, eta: 0 });
   if (state.movement === 3 && !state.ended) {
