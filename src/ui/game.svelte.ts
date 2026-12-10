@@ -93,6 +93,10 @@ export interface UiState {
    *   per-second rate is hidden while the override is set.
    */
   readoutOverride: ReadoutOverride | null;
+  /** Saving is off for this visit (a debug link or hook was used). */
+  savingOff: boolean;
+  /** Another tab took over the save: this one has stopped and offers "Play here". */
+  elsewhere: boolean;
 }
 
 export interface ReadoutOverride {
@@ -136,6 +140,8 @@ class GameHandle {
     captionOverride: null,
     roomDim: 0,
     readoutOverride: null,
+    savingOff: false,
+    elsewhere: false,
   });
 
   /**

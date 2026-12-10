@@ -207,6 +207,7 @@
   class:is-intro={intro}
   class:has-sheet={!!game.ui.sheet}
   data-ceremony={ceremony}
+  inert={game.ui.elsewhere}
   bind:this={app}
 >
   <div class="room-shade" style="opacity: {Math.max(0, -game.ui.roomDim).toFixed(3)}" aria-hidden="true"></div>

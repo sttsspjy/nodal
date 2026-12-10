@@ -12,6 +12,10 @@
 //   ?nointro        skip the intro on a fresh game.
 //
 // window.__nodal = { game, G, jump(point), grant(obj | number), speed(n), bow(on), fps(ms) }
+//
+// Any of these that changes the game (jump, fresh, grant, speed, sheet, and the jump/grant/speed
+// hooks) turns saving off for the visit, so a debug link can never write into a real save.
+// ?tab and ?nointro only change what is shown.
 
 import * as G from '../game';
 import type { Tab, SheetKind } from './game.svelte';
@@ -51,8 +55,9 @@ function parse(): DebugParams {
 
 export const params: DebugParams = parse();
 
-/** Writes are disabled for jumps, fresh games and ?nosave. */
-export const savingDisabled = params.nosave || params.fresh || params.jump !== null;
+/** Writes are disabled for every parameter that changes the game (see the header). */
+export const savingDisabled =
+  params.nosave || params.fresh || params.jump !== null || params.grant > 0 || params.speed !== 1 || params.sheet !== null;
 
 /** Mutable time multiplier (window.__nodal.speed(n) changes it). */
 export const clock = { speed: params.speed };

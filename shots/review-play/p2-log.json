@@ -1,0 +1,4320 @@
+{
+ "maxGap": 16,
+ "gapStart": 5,
+ "log": [
+  {
+   "t": 5,
+   "feature": "bow"
+  },
+  {
+   "t": 6,
+   "voiceRevealed": "fork"
+  },
+  {
+   "t": 7,
+   "res": "2.1",
+   "run": "2.1",
+   "rate": "0.34",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 1
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.62,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 11,
+   "res": "4.6",
+   "run": "4.6",
+   "rate": "0.67",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 1
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 14,
+   "res": "7.1",
+   "run": "7.1",
+   "rate": "0.67",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 1
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 18,
+   "res": "9.7",
+   "run": "9.7",
+   "rate": "0.66",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 1
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 23,
+   "res": "1.3",
+   "run": "12.5",
+   "rate": "0.51",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 2
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.64,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 26,
+   "res": "4.4",
+   "run": "15.6",
+   "rate": "0.85",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 2
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 30,
+   "res": "7.6",
+   "run": "18.8",
+   "rate": "0.87",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 2
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 33,
+   "res": "10.7",
+   "run": "21.9",
+   "rate": "0.86",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 2
+   },
+   "feats": [
+    "bow"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 36,
+   "feature": "modes"
+  },
+  {
+   "t": 38,
+   "res": "1.6",
+   "run": "25.4",
+   "rate": "0.74",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 3
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.72,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 41,
+   "res": "5.5",
+   "run": "29.2",
+   "rate": "1.1",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 3
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 45,
+   "res": "9.3",
+   "run": "33",
+   "rate": "1",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 3
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 49,
+   "res": "13.1",
+   "run": "36.8",
+   "rate": "1",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 3
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 53,
+   "res": "3.3",
+   "run": "41.1",
+   "rate": "0.85",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 4
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.68,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 56,
+   "res": "7.6",
+   "run": "45.4",
+   "rate": "1.2",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 4
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 60,
+   "res": "12.1",
+   "run": "49.9",
+   "rate": "1.2",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 4
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 64,
+   "res": "1.1",
+   "run": "54.6",
+   "rate": "1.2",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 5
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.84,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 67,
+   "res": "6.3",
+   "run": "59.8",
+   "rate": "1.4",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 5
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 71,
+   "res": "11.4",
+   "run": "64.9",
+   "rate": "1.4",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 5
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 75,
+   "res": "16.5",
+   "run": "70",
+   "rate": "1.4",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 5
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 79,
+   "res": "4.5",
+   "run": "75.7",
+   "rate": "1.4",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 6
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.83,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 81,
+   "voiceRevealed": "glass"
+  },
+  {
+   "t": 82,
+   "res": "10.7",
+   "run": "81.8",
+   "rate": "1.6",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 6,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 86,
+   "res": "16.5",
+   "run": "87.6",
+   "rate": "1.6",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 6,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 90,
+   "res": "3.1",
+   "run": "94",
+   "rate": "1.4",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 7,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.76,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 94,
+   "res": "9.6",
+   "run": "100",
+   "rate": "1.8",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 7,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 97,
+   "res": "16.4",
+   "run": "107",
+   "rate": "1.8",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 7,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 1,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 102,
+   "res": "2.1",
+   "run": "115",
+   "rate": "1.3",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 8,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.57,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 106,
+   "res": "9.2",
+   "run": "122",
+   "rate": "2",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 8,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 109,
+   "res": "16.5",
+   "run": "129",
+   "rate": "2",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 8,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 113,
+   "res": "23.7",
+   "run": "136",
+   "rate": "2",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 8,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 117,
+   "res": "6.8",
+   "run": "144",
+   "rate": "1.7",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 9,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.75,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 121,
+   "res": "14.7",
+   "run": "152",
+   "rate": "2.1",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 9,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.96,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 124,
+   "res": "22.4",
+   "run": "160",
+   "rate": "2.2",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 9,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 128,
+   "res": "2.8",
+   "run": "168",
+   "rate": "2.1",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 10,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.87,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 131,
+   "res": "11.2",
+   "run": "176",
+   "rate": "2.3",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 10,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 135,
+   "res": "20",
+   "run": "185",
+   "rate": "2.3",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 10,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 139,
+   "res": "28.5",
+   "run": "193",
+   "rate": "2.3",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 10,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.96,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 143,
+   "res": "6.8",
+   "run": "203",
+   "rate": "2.1",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 11,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.75,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 146,
+   "res": "15.8",
+   "run": "212",
+   "rate": "2.6",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 11,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 1,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 150,
+   "res": "24.8",
+   "run": "221",
+   "rate": "2.5",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 11,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 154,
+   "res": "34",
+   "run": "230",
+   "rate": "2.5",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 11,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 157,
+   "res": "9.2",
+   "run": "240",
+   "rate": "2.3",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 12,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.8,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 161,
+   "res": "18.9",
+   "run": "250",
+   "rate": "2.7",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 12,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 165,
+   "res": "28.6",
+   "run": "259",
+   "rate": "2.7",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 12,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 168,
+   "res": "38.4",
+   "run": "269",
+   "rate": "2.7",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 12,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 172,
+   "res": "10.1",
+   "run": "280",
+   "rate": "2.5",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 13,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.82,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 176,
+   "res": "20.6",
+   "run": "290",
+   "rate": "2.8",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 13,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.96,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 179,
+   "res": "31.3",
+   "run": "301",
+   "rate": "2.9",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 13,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 183,
+   "res": "42.3",
+   "run": "312",
+   "rate": "2.9",
+   "mov": 1,
+   "mode": 0,
+   "ot": 0,
+   "owned": {
+    "fork": 13,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 187,
+   "res": "4.8",
+   "run": "325",
+   "rate": "5.1",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 13,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.84,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 191,
+   "res": "25.7",
+   "run": "345",
+   "rate": "5.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 13,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 195,
+   "res": "4.3",
+   "run": "368",
+   "rate": "5.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 14,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.86,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 198,
+   "res": "26.5",
+   "run": "390",
+   "rate": "6.1",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 14,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 202,
+   "res": "48.5",
+   "run": "412",
+   "rate": "6.1",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 14,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 206,
+   "res": "24.8",
+   "run": "437",
+   "rate": "5.2",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 15,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.7,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 210,
+   "res": "49.2",
+   "run": "461",
+   "rate": "6.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 15,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 214,
+   "res": "20.4",
+   "run": "487",
+   "rate": "5.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 16,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.81,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 217,
+   "res": "45",
+   "run": "512",
+   "rate": "6.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 16,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 222,
+   "res": "14",
+   "run": "542",
+   "rate": "5.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 17,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.72,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 225,
+   "res": "41.1",
+   "run": "569",
+   "rate": "7.3",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 17,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 230,
+   "res": "3.2",
+   "run": "600",
+   "rate": "6.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 18,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.84,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 233,
+   "res": "31.8",
+   "run": "629",
+   "rate": "7.7",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 18,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 237,
+   "res": "59.7",
+   "run": "657",
+   "rate": "7.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 18,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 241,
+   "res": "13",
+   "run": "687",
+   "rate": "6.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 19,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.78,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 244,
+   "res": "41.7",
+   "run": "716",
+   "rate": "8.1",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 19,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 248,
+   "res": "70.7",
+   "run": "745",
+   "rate": "8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 19,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 252,
+   "res": "15.2",
+   "run": "775",
+   "rate": "7.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 20,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.84,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 255,
+   "res": "46",
+   "run": "806",
+   "rate": "8.4",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 20,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 259,
+   "res": "76.7",
+   "run": "837",
+   "rate": "8.2",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 20,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.95,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 263,
+   "res": "13.2",
+   "run": "870",
+   "rate": "7.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 21,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.81,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 267,
+   "res": "44.6",
+   "run": "901",
+   "rate": "8.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 21,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 270,
+   "res": "76.9",
+   "run": "933",
+   "rate": "8.7",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 21,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 274,
+   "res": "3.1",
+   "run": "968",
+   "rate": "7.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 22,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.8,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 278,
+   "res": "37.8",
+   "run": "1,002",
+   "rate": "9.2",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 22,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 282,
+   "res": "70.8",
+   "run": "1,035",
+   "rate": "9.2",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 22,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 285,
+   "res": "103",
+   "run": "1,068",
+   "rate": "9.2",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 22,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 289,
+   "res": "17.9",
+   "run": "1,103",
+   "rate": "8.4",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 23,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.83,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 293,
+   "res": "52.1",
+   "run": "1,138",
+   "rate": "9.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 23,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 296,
+   "res": "86.6",
+   "run": "1,172",
+   "rate": "9.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 23,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 300,
+   "res": "121",
+   "run": "1,207",
+   "rate": "9.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 23,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 304,
+   "res": "25.2",
+   "run": "1,246",
+   "rate": "7.7",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 24,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.65,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 308,
+   "res": "60",
+   "run": "1,281",
+   "rate": "9.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 24,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 311,
+   "res": "95.8",
+   "run": "1,317",
+   "rate": "9.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 24,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 315,
+   "res": "131",
+   "run": "1,353",
+   "rate": "9.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 24,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 319,
+   "res": "20.4",
+   "run": "1,393",
+   "rate": "17.3",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 25,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.82,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 322,
+   "res": "89.9",
+   "run": "1,463",
+   "rate": "19.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 25,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 326,
+   "res": "159",
+   "run": "1,533",
+   "rate": "19.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 25,
+    "glass": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 328,
+   "voiceRevealed": "string"
+  },
+  {
+   "t": 330,
+   "res": "68",
+   "run": "1,611",
+   "rate": "17.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 26,
+    "glass": 0,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.77,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 333,
+   "res": "140",
+   "run": "1,683",
+   "rate": "20.4",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 26,
+    "glass": 0,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 338,
+   "res": "32.6",
+   "run": "1,766",
+   "rate": "18.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 27,
+    "glass": 0,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.8,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 341,
+   "res": "108",
+   "run": "1,842",
+   "rate": "21",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 27,
+    "glass": 0,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 345,
+   "res": "184",
+   "run": "1,918",
+   "rate": "21.2",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 27,
+    "glass": 0,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 349,
+   "res": "72.3",
+   "run": "2,005",
+   "rate": "20.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 27,
+    "glass": 1,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.76,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 353,
+   "res": "159",
+   "run": "2,093",
+   "rate": "24",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 27,
+    "glass": 1,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 356,
+   "res": "39.3",
+   "run": "2,186",
+   "rate": "22.4",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 28,
+    "glass": 1,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.85,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 360,
+   "res": "127",
+   "run": "2,274",
+   "rate": "24.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 28,
+    "glass": 1,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 364,
+   "res": "216",
+   "run": "2,363",
+   "rate": "24.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 28,
+    "glass": 1,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 366,
+   "res": "54.9",
+   "run": "2,429",
+   "rate": "23.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 28,
+    "glass": 2,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.77,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 370,
+   "res": "158",
+   "run": "2,533",
+   "rate": "27.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 28,
+    "glass": 2,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 374,
+   "res": "32.2",
+   "run": "2,645",
+   "rate": "24.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 29,
+    "glass": 2,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.79,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 378,
+   "res": "133",
+   "run": "2,747",
+   "rate": "28.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 29,
+    "glass": 2,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 381,
+   "res": "235",
+   "run": "2,848",
+   "rate": "28.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 29,
+    "glass": 2,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 385,
+   "res": "83.3",
+   "run": "2,957",
+   "rate": "29",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 29,
+    "glass": 3,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.87,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 389,
+   "res": "195",
+   "run": "3,069",
+   "rate": "31.3",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 29,
+    "glass": 3,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 392,
+   "res": "48.9",
+   "run": "3,190",
+   "rate": "28.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 30,
+    "glass": 3,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.83,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 396,
+   "res": "163",
+   "run": "3,304",
+   "rate": "32.3",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 30,
+    "glass": 3,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 400,
+   "res": "281",
+   "run": "3,422",
+   "rate": "32",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 30,
+    "glass": 3,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 404,
+   "res": "123",
+   "run": "3,560",
+   "rate": "28.2",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 30,
+    "glass": 4,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.64,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 408,
+   "res": "253",
+   "run": "3,691",
+   "rate": "35",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 30,
+    "glass": 4,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 412,
+   "res": "103",
+   "run": "3,840",
+   "rate": "29.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 31,
+    "glass": 4,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.71,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 416,
+   "res": "233",
+   "run": "3,970",
+   "rate": "36",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 31,
+    "glass": 4,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 420,
+   "res": "40.6",
+   "run": "4,113",
+   "rate": "31.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 32,
+    "glass": 4,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.78,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 424,
+   "res": "185",
+   "run": "4,258",
+   "rate": "36.7",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 32,
+    "glass": 4,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 427,
+   "res": "318",
+   "run": "4,390",
+   "rate": "36.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 32,
+    "glass": 4,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 431,
+   "res": "132",
+   "run": "4,543",
+   "rate": "32.4",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 32,
+    "glass": 5,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.68,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 435,
+   "res": "273",
+   "run": "4,683",
+   "rate": "39.5",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 32,
+    "glass": 5,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 439,
+   "res": "52.7",
+   "run": "4,838",
+   "rate": "35.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 33,
+    "glass": 5,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.8,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 442,
+   "res": "201",
+   "run": "4,987",
+   "rate": "39.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 33,
+    "glass": 5,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.96,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 446,
+   "res": "349",
+   "run": "5,136",
+   "rate": "39.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 33,
+    "glass": 5,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 451,
+   "res": "155",
+   "run": "5,326",
+   "rate": "32",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 33,
+    "glass": 6,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.48,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 455,
+   "res": "332",
+   "run": "5,503",
+   "rate": "42.9",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 33,
+    "glass": 6,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 460,
+   "res": "109",
+   "run": "5,702",
+   "rate": "36.3",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 34,
+    "glass": 6,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.69,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 464,
+   "res": "296",
+   "run": "5,888",
+   "rate": "43.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 34,
+    "glass": 6,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 469,
+   "res": "45.9",
+   "run": "6,077",
+   "rate": "38.8",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 34,
+    "glass": 7,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.69,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 472,
+   "res": "230",
+   "run": "6,261",
+   "rate": "46.1",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 34,
+    "glass": 7,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.96,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 477,
+   "res": "425",
+   "run": "6,456",
+   "rate": "45.6",
+   "mov": 1,
+   "mode": 1,
+   "ot": 0,
+   "owned": {
+    "fork": 34,
+    "glass": 7,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.94,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 480,
+   "feature": "tuning"
+  },
+  {
+   "t": 481,
+   "res": "30.7",
+   "run": "6,661",
+   "rate": "80.6",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 34,
+    "glass": 7,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.75,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 485,
+   "res": "384",
+   "run": "7,015",
+   "rate": "94.5",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 34,
+    "glass": 7,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 488,
+   "res": "277",
+   "run": "7,380",
+   "rate": "85.9",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 35,
+    "glass": 7,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.83,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 492,
+   "res": "159",
+   "run": "7,762",
+   "rate": "88",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 35,
+    "glass": 8,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.77,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 496,
+   "res": "522",
+   "run": "8,125",
+   "rate": "101",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 35,
+    "glass": 8,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 500,
+   "res": "402",
+   "run": "8,533",
+   "rate": "92.4",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 36,
+    "glass": 8,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.82,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 504,
+   "res": "242",
+   "run": "8,943",
+   "rate": "93.4",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 36,
+    "glass": 9,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.75,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 508,
+   "res": "69",
+   "run": "9,362",
+   "rate": "98.5",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 37,
+    "glass": 9,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.81,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 512,
+   "res": "490",
+   "run": "9,783",
+   "rate": "108",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 37,
+    "glass": 9,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.96,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 516,
+   "res": "322",
+   "run": "10.3K",
+   "rate": "102",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 37,
+    "glass": 10,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.79,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 520,
+   "res": "114",
+   "run": "10.7K",
+   "rate": "105",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 38,
+    "glass": 10,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.82,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 524,
+   "res": "543",
+   "run": "11.1K",
+   "rate": "115",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 38,
+    "glass": 10,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.95,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 528,
+   "res": "268",
+   "run": "11.6K",
+   "rate": "107",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 38,
+    "glass": 11,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.78,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 531,
+   "res": "721",
+   "run": "12.1K",
+   "rate": "123",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 38,
+    "glass": 11,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 535,
+   "res": "486",
+   "run": "12.6K",
+   "rate": "107",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 39,
+    "glass": 11,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.75,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 539,
+   "res": "158",
+   "run": "13.1K",
+   "rate": "110",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 40,
+    "glass": 11,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.77,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 543,
+   "res": "612",
+   "run": "13.5K",
+   "rate": "126",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 40,
+    "glass": 11,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 547,
+   "res": "310",
+   "run": "14.1K",
+   "rate": "108",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 40,
+    "glass": 12,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.67,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 551,
+   "res": "786",
+   "run": "14.6K",
+   "rate": "133",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 40,
+    "glass": 12,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 555,
+   "res": "401",
+   "run": "15.1K",
+   "rate": "123",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 41,
+    "glass": 12,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.86,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 559,
+   "res": "886",
+   "run": "15.6K",
+   "rate": "134",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 41,
+    "glass": 12,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.98,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 563,
+   "res": "535",
+   "run": "16.2K",
+   "rate": "109",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 41,
+    "glass": 13,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.58,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 567,
+   "res": "1,032",
+   "run": "16.7K",
+   "rate": "140",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 41,
+    "glass": 13,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 571,
+   "res": "594",
+   "run": "17.3K",
+   "rate": "116",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 42,
+    "glass": 13,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.68,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 576,
+   "res": "122",
+   "run": "17.9K",
+   "rate": "122",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 42,
+    "glass": 14,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.69,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 580,
+   "res": "688",
+   "run": "18.5K",
+   "rate": "144",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 42,
+    "glass": 14,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.96,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 584,
+   "res": "133",
+   "run": "19.1K",
+   "rate": "126",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 43,
+    "glass": 14,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.73,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 588,
+   "res": "678",
+   "run": "19.6K",
+   "rate": "149",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 43,
+    "glass": 14,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.99,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 591,
+   "res": "1,240",
+   "run": "20.2K",
+   "rate": "147",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 43,
+    "glass": 14,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 595,
+   "res": "576",
+   "run": "20.8K",
+   "rate": "135",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 43,
+    "glass": 15,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.78,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 599,
+   "res": "1,157",
+   "run": "21.4K",
+   "rate": "153",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 43,
+    "glass": 15,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.97,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  },
+  {
+   "t": 603,
+   "res": "518",
+   "run": "22K",
+   "rate": "131",
+   "mov": 1,
+   "mode": 2,
+   "ot": 0,
+   "owned": {
+    "fork": 44,
+    "glass": 15,
+    "string": 0
+   },
+   "feats": [
+    "bow",
+    "modes",
+    "tuning"
+   ],
+   "depth": 0,
+   "rec": 0,
+   "amp": 0.72,
+   "tab": "voices",
+   "sheet": null,
+   "cer": null
+  }
+ ],
+ "evs": [
+  {
+   "rt": 5,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 1,
+   "auto": false,
+   "t": 6.4467000000000265
+  },
+  {
+   "rt": 21,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 2,
+   "auto": false,
+   "t": 22.274100000000306
+  },
+  {
+   "rt": 35,
+   "type": "featureUnlocked",
+   "feature": "modes",
+   "t": 37.088900000000926
+  },
+  {
+   "rt": 36,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 3,
+   "auto": false,
+   "t": 37.36390000000095
+  },
+  {
+   "rt": 51,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 4,
+   "auto": false,
+   "t": 52.57040000000398
+  },
+  {
+   "rt": 62,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 5,
+   "auto": false,
+   "t": 63.53040000000615
+  },
+  {
+   "rt": 77,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 6,
+   "auto": false,
+   "t": 78.3285000000094
+  },
+  {
+   "rt": 80,
+   "type": "voiceRevealed",
+   "id": "glass",
+   "t": 81.29140000001006
+  },
+  {
+   "rt": 88,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 7,
+   "auto": false,
+   "t": 89.76770000001194
+  },
+  {
+   "rt": 100,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 8,
+   "auto": false,
+   "t": 101.71520000001462
+  },
+  {
+   "rt": 115,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 9,
+   "auto": false,
+   "t": 116.7259000000178
+  },
+  {
+   "rt": 126,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 10,
+   "auto": false,
+   "t": 127.73580000002028
+  },
+  {
+   "rt": 141,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 11,
+   "auto": false,
+   "t": 142.63400000001548
+  },
+  {
+   "rt": 156,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 12,
+   "auto": false,
+   "t": 157.27780000001002
+  },
+  {
+   "rt": 170,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 13,
+   "auto": false,
+   "t": 171.90910000000406
+  },
+  {
+   "rt": 185,
+   "type": "modeReached",
+   "mode": 1,
+   "firstTime": true,
+   "auto": false,
+   "t": 187.07389999999836
+  },
+  {
+   "rt": 193,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 14,
+   "auto": false,
+   "t": 194.53759999999602
+  },
+  {
+   "rt": 204,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 15,
+   "auto": false,
+   "t": 205.7141999999926
+  },
+  {
+   "rt": 212,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 16,
+   "auto": false,
+   "t": 213.4360999999899
+  },
+  {
+   "rt": 220,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 17,
+   "auto": false,
+   "t": 221.41659999998723
+  },
+  {
+   "rt": 228,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 18,
+   "auto": false,
+   "t": 229.36359999998453
+  },
+  {
+   "rt": 239,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 19,
+   "auto": false,
+   "t": 240.65279999998054
+  },
+  {
+   "rt": 250,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 20,
+   "auto": false,
+   "t": 251.6585999999767
+  },
+  {
+   "rt": 261,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 21,
+   "auto": false,
+   "t": 262.85189999998363
+  },
+  {
+   "rt": 272,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 22,
+   "auto": false,
+   "t": 273.99120000001574
+  },
+  {
+   "rt": 287,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 23,
+   "auto": false,
+   "t": 288.86000000005794
+  },
+  {
+   "rt": 302,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 24,
+   "auto": false,
+   "t": 303.92060000010355
+  },
+  {
+   "rt": 317,
+   "type": "milestone",
+   "id": "fork",
+   "owned": 25,
+   "mult": 2,
+   "t": 318.6019000001498
+  },
+  {
+   "rt": 317,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 25,
+   "auto": false,
+   "t": 318.6019000001498
+  },
+  {
+   "rt": 328,
+   "type": "voiceRevealed",
+   "id": "string",
+   "t": 329.3078000001758
+  },
+  {
+   "rt": 328,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 26,
+   "auto": false,
+   "t": 329.6828000001766
+  },
+  {
+   "rt": 336,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 27,
+   "auto": false,
+   "t": 337.33400000019935
+  },
+  {
+   "rt": 347,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 1,
+   "auto": false,
+   "t": 348.7065000002338
+  },
+  {
+   "rt": 355,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 28,
+   "auto": false,
+   "t": 356.2410000002531
+  },
+  {
+   "rt": 366,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 2,
+   "auto": false,
+   "t": 366.0507000002848
+  },
+  {
+   "rt": 374,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 29,
+   "auto": false,
+   "t": 373.92690000030433
+  },
+  {
+   "rt": 384,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 3,
+   "auto": false,
+   "t": 384.8244000003363
+  },
+  {
+   "rt": 392,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 30,
+   "auto": false,
+   "t": 392.20870000035717
+  },
+  {
+   "rt": 403,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 4,
+   "auto": false,
+   "t": 403.7439000003893
+  },
+  {
+   "rt": 411,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 31,
+   "auto": false,
+   "t": 411.71170000041104
+  },
+  {
+   "rt": 419,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 32,
+   "auto": false,
+   "t": 419.3795000004349
+  },
+  {
+   "rt": 431,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 5,
+   "auto": false,
+   "t": 431.09380000046815
+  },
+  {
+   "rt": 438,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 33,
+   "auto": false,
+   "t": 438.59900000048697
+  },
+  {
+   "rt": 450,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 6,
+   "auto": false,
+   "t": 450.7551000005159
+  },
+  {
+   "rt": 459,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 34,
+   "auto": false,
+   "t": 459.5273000005381
+  },
+  {
+   "rt": 468,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 7,
+   "auto": false,
+   "t": 468.31600000056403
+  },
+  {
+   "rt": 480,
+   "type": "modeReached",
+   "mode": 2,
+   "firstTime": true,
+   "auto": false,
+   "t": 480.49290000059375
+  },
+  {
+   "rt": 480,
+   "type": "featureUnlocked",
+   "feature": "tuning",
+   "t": 480.49290000059375
+  },
+  {
+   "rt": 480,
+   "type": "ratioUnlocked",
+   "ratio": "2/1",
+   "t": 480.49290000059375
+  },
+  {
+   "rt": 488,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 35,
+   "auto": false,
+   "t": 488.2773000006145
+  },
+  {
+   "rt": 492,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 8,
+   "auto": false,
+   "t": 492.3030000006262
+  },
+  {
+   "rt": 500,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 36,
+   "auto": false,
+   "t": 499.8624000006467
+  },
+  {
+   "rt": 504,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 9,
+   "auto": false,
+   "t": 503.8547000006562
+  },
+  {
+   "rt": 507,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 37,
+   "auto": false,
+   "t": 507.78030000066775
+  },
+  {
+   "rt": 516,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 10,
+   "auto": false,
+   "t": 515.927400000666
+  },
+  {
+   "rt": 520,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 38,
+   "auto": false,
+   "t": 519.8613000006535
+  },
+  {
+   "rt": 527,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 11,
+   "auto": false,
+   "t": 527.4624000006706
+  },
+  {
+   "rt": 535,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 39,
+   "auto": false,
+   "t": 535.2636000006984
+  },
+  {
+   "rt": 539,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 40,
+   "auto": false,
+   "t": 539.314200000713
+  },
+  {
+   "rt": 547,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 12,
+   "auto": false,
+   "t": 547.173800000741
+  },
+  {
+   "rt": 555,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 41,
+   "auto": false,
+   "t": 554.9540000007685
+  },
+  {
+   "rt": 563,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 13,
+   "auto": false,
+   "t": 563.0678000007974
+  },
+  {
+   "rt": 571,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 42,
+   "auto": false,
+   "t": 571.1023000008253
+  },
+  {
+   "rt": 575,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 14,
+   "auto": false,
+   "t": 575.6112000008399
+  },
+  {
+   "rt": 583,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 43,
+   "auto": false,
+   "t": 583.7083000008683
+  },
+  {
+   "rt": 595,
+   "type": "voiceBought",
+   "id": "glass",
+   "count": 1,
+   "owned": 15,
+   "auto": false,
+   "t": 595.0475000009072
+  },
+  {
+   "rt": 603,
+   "type": "voiceBought",
+   "id": "fork",
+   "count": 1,
+   "owned": 44,
+   "auto": false,
+   "t": 603.1070000009357
+  }
+ ],
+ "tabs": [
+  "div.plate-hit [48,36 748x748] \"Bow the plate. Hold Space.\"",
+  "button.mode-btn [551,816 245x56] \"Find mode (1, 3), sum. Costs 7,560 resonance. You have 7 percent, enough in 59s.\"",
+  "button.text-btn.settings-btn [1336,32 56x39] \"Settings\"",
+  "button.is-on [871,241 130x34] \"Voices\"",
+  "button. [1001,241 130x34] \"Tuning\"",
+  "button. [1130,241 130x34] \"Overtones\"",
+  "button. [1260,241 130x34] \"Figures\"",
+  "button.is-on [1227,307 54x26] \"×1\"",
+  "button. [1281,307 54x26] \"×10\"",
+  "button. [1335,307 54x26] \"Max\"",
+  "button.voice-btn [856,344 538x61] \"Tuning fork, 1,464, affordable in 8s. 44 owned.\"",
+  "button.voice-btn [856,405 538x61] \"Wine glass, 1,428, affordable in 8s. 15 owned.\"",
+  "button.voice-btn [856,466 538x62] \"Monochord, 4,000, affordable in 29s. 0 owned.\""
+ ],
+ "errors": [],
+ "text": "Mode (1, 2)+\n\nFigure 2. Everything ×2\n\nMode (1, 3)−\n\nFigure 3. Everything ×4\n\nFind mode (1, 3)+\n7,560\nI. The workshop\nmoderato\nSettings\n\n581\n\nresonance\n+119 per second\n\nVoices\nTuning\nOvertones\nFigures\n\n3 of 15 voices heard\n\n×1\n×10\nMax\n1/1\nTuning forkf\n440 Hz, 44 per second. ×2 at 50\n44\n1,464\nin 8s\n1/1\nWine glassff\n440 Hz, 60 per second. ×2 at 25\n15\n1,428\nin 8s\n–\nMonochord\nHalve the string and it sounds an octave higher.\n0\n4,000\nin 29s\nA sound near 220 Hz\nHeard at 32.0K resonance\nin about 2m\nII\n\nThe Earth\n\nFive voices, from 40 Hz to a few millihertz.\n\nIII\nThe sky\nFour voices, from the Sun to the first sound.\n\nBought 1 tuning fork. 44 owned."
+}

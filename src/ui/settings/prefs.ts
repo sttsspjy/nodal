@@ -27,13 +27,31 @@ function read(): Partial<Prefs> {
   }
 }
 
-export function savePrefs(): void {
+function writePrefs(): void {
+  clearTimeout(prefsTimer);
+  prefsTimer = 0;
   try {
     const p: Prefs = { soundOn: game.ui.soundOn, volume: game.ui.volume, reducedMotion: game.ui.reducedMotionSetting };
     localStorage.setItem(PREFS_KEY, JSON.stringify(p));
   } catch {
     /* preferences are a nicety; the save path reports storage trouble */
   }
+}
+
+let prefsTimer = 0;
+let flushOnHide = false;
+
+/** Store the preferences. Debounced (a volume drag calls this per pointermove); flushed on pagehide. */
+export function savePrefs(): void {
+  if (typeof window === 'undefined') return writePrefs();
+  if (!flushOnHide) {
+    flushOnHide = true;
+    window.addEventListener('pagehide', () => {
+      if (prefsTimer) writePrefs();
+    });
+  }
+  clearTimeout(prefsTimer);
+  prefsTimer = window.setTimeout(writePrefs, 250);
 }
 
 const media = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-reduced-motion: reduce)') : null;

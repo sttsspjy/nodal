@@ -19,6 +19,19 @@ export const bow = {
   },
 };
 
+/** Each mounted plate input registers its reset here (see releaseBow). */
+const resets = new Set<() => void>();
+
+/**
+ * Let go of everything (the tab is hidden, the window lost focus): the key, the pointer and
+ * any captured pointer id, so the next press is never swallowed by a pointerup that never came.
+ */
+export function releaseBow(): void {
+  bow.key = false;
+  bow.pointer = false;
+  for (const r of resets) r();
+}
+
 /** Called whenever a bow starts (first bow ends the intro). */
 let onStart: (() => void) | null = null;
 export function onBowStart(fn: () => void): void {
@@ -70,6 +83,18 @@ export function plateInput(node: HTMLElement) {
     bow.pointer = false;
     node.classList.remove('is-bowing');
   };
+  const reset = () => {
+    if (id !== null) {
+      try {
+        if (node.hasPointerCapture(id)) node.releasePointerCapture(id);
+      } catch {
+        /* already gone */
+      }
+    }
+    id = null;
+    node.classList.remove('is-bowing');
+  };
+  resets.add(reset);
   node.addEventListener('pointerdown', down);
   node.addEventListener('pointermove', move);
   node.addEventListener('pointerup', up);
@@ -86,6 +111,7 @@ export function plateInput(node: HTMLElement) {
       node.removeEventListener('pointercancel', up);
       node.removeEventListener('lostpointercapture', up);
       node.removeEventListener('contextmenu', ctx);
+      resets.delete(reset);
       bow.pointer = false;
     },
   };
@@ -112,7 +138,8 @@ export function installKeyboardBow(): () => void {
     const plateFocused = el instanceof HTMLElement && el.dataset.plate === 'hit';
     const keyboardControl =
       el instanceof HTMLElement && el !== document.body && !plateFocused && el.matches(':focus-visible') &&
-      (el.matches('button, [role="button"], [role="tab"], [role="switch"], [role="slider"], a, summary, [tabindex]'));
+      // A container focused by script (tabindex -1: a sheet, the ceremony layer) is not a control.
+      el.matches('button, [role="button"], [role="tab"], [role="switch"], [role="slider"], a[href], summary, [tabindex]:not([tabindex="-1"])');
     if (keyboardControl) return;
     e.preventDefault();
     if (e.repeat) return;
@@ -128,10 +155,7 @@ export function installKeyboardBow(): () => void {
       e.preventDefault();
     }
   };
-  const blur = () => {
-    bow.key = false;
-    bow.pointer = false;
-  };
+  const blur = () => releaseBow();
   window.addEventListener('keydown', keydown);
   window.addEventListener('keyup', keyup);
   window.addEventListener('blur', blur);

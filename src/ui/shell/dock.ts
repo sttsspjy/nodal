@@ -110,6 +110,11 @@ export function installDock(els: DockEls): () => void {
   function enable(on: boolean) {
     if (on === enabled) return;
     enabled = on;
+    // Rotating with a sheet open must not leave the plate force-docked afterwards: the forced
+    // dock follows whether a sheet is open now.
+    const f = on && game.ui.sheet ? 1 : 0;
+    forcer.snap(f);
+    forced = f;
     if (!on) {
       float.style.transform = '';
       lastTransform = '';

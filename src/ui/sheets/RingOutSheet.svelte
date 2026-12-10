@@ -1,18 +1,25 @@
 <script lang="ts">
-  // Ring-out confirm (DESIGN 5.13, 8.1). The ledger is read once, when the sheet opens, so it
-  // does not change under the player's finger while the run keeps earning.
+  // Ring-out confirm (DESIGN 5.13, 8.1). What is kept is read once; the gain and what is lost
+  // follow the run while the sheet is open (it keeps earning), and the ceremony is handed what
+  // the action actually granted.
   import * as G from '../../game';
   import { game } from '../game.svelte';
   import { count, figureLabelHtml, num } from '../format';
   import { press } from '../motion/actions';
+  import { settleCeremony } from './settle';
 
   const s = game.s;
-  const gain = G.prestigeView(s).ringOutGain;
+  const live = $derived.by(() => {
+    game.v;
+    const st = game.s;
+    let voices = 0;
+    for (const id of Object.keys(st.voices) as G.VoiceId[]) voices += st.voices[id].owned;
+    return { gain: G.prestigeView(st).ringOutGain, resonance: st.resonance, voices };
+  });
+  const gain = $derived(live.gain);
   const figures = s.figures.length;
   const chords = s.chords.length;
   const harmonics = s.upgrades.length;
-  let voices = 0;
-  for (const id of Object.keys(s.voices) as G.VoiceId[]) voices += s.voices[id].owned;
   const place = s.movement === 1 ? 'The workshop starts again from one tuning fork.' : s.movement === 2 ? 'The Earth starts again from the first voice.' : 'The sky starts again from the first voice.';
 
   const plural = (n: number, one: string, many: string) => `${count(n)} ${n === 1 ? one : many}`;
@@ -21,18 +28,20 @@
     chords > 0 ? plural(chords, 'chord', 'chords') : '',
     harmonics > 0 ? plural(harmonics, 'harmonic', 'harmonics') : '',
   ].filter(Boolean);
-  const lose = [
-    `${num(s.resonance)} resonance`,
-    plural(voices, 'voice', 'voices'),
-    s.mode > 0 ? `<span style="white-space: nowrap">mode ${figureLabelHtml(G.currentFigure(s))}</span>` : '',
-  ].filter(Boolean);
+  const modeLabel = s.mode > 0 ? `<span style="white-space: nowrap">mode ${figureLabelHtml(G.currentFigure(s))}</span>` : '';
+  const lose = $derived(
+    [`${num(live.resonance)} resonance`, plural(live.voices, 'voice', 'voices'), modeLabel].filter(Boolean),
+  );
 
   function confirm() {
+    // Read at the click, not when the sheet opened: the run kept earning in between.
+    const before = game.s.overtones;
     game.closeSheet();
-    game.startCeremony('ringOut', { overtones: gain });
+    game.startCeremony('ringOut', { overtones: G.prestigeView(game.s).ringOutGain });
     // The ceremony announces "Rang out. N overtones." at 7.2 s, when the gain appears.
     const r = game.act(G.ringOut);
     if (!r.ok) game.endCeremony();
+    else settleCeremony({ overtones: game.s.overtones - before });
   }
 </script>
 

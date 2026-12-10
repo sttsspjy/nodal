@@ -4,11 +4,15 @@
   import { game } from '../game.svelte';
   import { count, mult } from '../format';
   import { press } from '../motion/actions';
+  import { settleCeremony } from './settle';
 
   const s = game.s;
   const from = s.movement;
   const to = (from + 1) as 2 | 3;
-  const gain = G.prestigeView(s).ringOutGain;
+  const gain = $derived.by(() => {
+    game.v;
+    return G.prestigeView(game.s).ringOutGain;
+  });
   // Movement multipliers are ×1, ×3, ×10 (engine MOVEMENT_MULT): the step is what "for good" adds.
   const step = to === 2 ? 3 : 10 / 3;
   const title = from === 1 ? 'End the workshop?' : 'End the Earth?';
@@ -18,10 +22,12 @@
       : 'A Rest is the silence between movements. Every voice falls silent, the disc becomes a sphere, and the sky begins.';
 
   function confirm() {
+    const before = game.s.overtones;
     game.closeSheet();
-    game.startCeremony('rest', { overtones: gain, from, to });
+    game.startCeremony('rest', { overtones: G.prestigeView(game.s).ringOutGain, from, to });
     const r = game.act(G.rest);
     if (!r.ok) game.endCeremony();
+    else settleCeremony({ overtones: game.s.overtones - before });
   }
 </script>
 

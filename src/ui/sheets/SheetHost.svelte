@@ -41,7 +41,15 @@
   });
 
   function closed() {
-    if (game.ui.sheet && game.ui.sheet !== shown) return;
+    if (game.ui.sheet) {
+      // Opened again (the same kind) while this one was leaving: mount it afresh, never leave
+      // the score inert behind a sheet that is not there.
+      if (game.ui.sheet === shown) {
+        serial++;
+        closing = false;
+      }
+      return;
+    }
     shown = null;
     closing = false;
   }

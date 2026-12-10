@@ -21,6 +21,9 @@ let lastVolume = -1;
 let unsub: (() => void) | null = null;
 let lastBuyCue = 0;
 let pendingMilestone: G.VoiceId | null = null;
+/** Silenced while another tab plays (the sound setting itself is untouched). */
+let paused = false;
+let watchedCtx: BaseAudioContext | null = null;
 
 function ensure(): AudioEngine {
   if (!audio) {
@@ -43,19 +46,52 @@ function ensure(): AudioEngine {
   return audio;
 }
 
-/** Install the one-time gesture listeners that create and unlock the engine. */
+function contextState(): string {
+  const c = audio?.debug.context as BaseAudioContext | null | undefined;
+  return c ? (c.state as string) : 'none';
+}
+
+/**
+ * Follow the context: browsers suspend or "interrupt" it (iOS when backgrounded or on a call).
+ * Then the sound is locked again: the caption says so, and the next gesture resumes it.
+ */
+function watchContext(): void {
+  const c = audio?.debug.context as BaseAudioContext | null | undefined;
+  if (!c || c === watchedCtx) return;
+  watchedCtx = c;
+  c.addEventListener('statechange', () => {
+    const running = (c.state as string) === 'running';
+    if (running) {
+      game.ui.audioReady = true;
+      if (game.ui.notice === SOUND_LOCKED) game.ui.notice = null;
+    } else if (game.ui.soundOn && !paused) {
+      // Suspended on purpose when muted (setEnabled(false)); otherwise the browser did it.
+      game.ui.audioReady = false;
+    }
+  });
+}
+
+/**
+ * Gesture listeners that create and unlock the engine. They stay installed (cheap: a state
+ * check) so a context the browser suspended later is resumed by the next tap or key.
+ */
 export function installAudio(): () => void {
   const unlock = () => {
+    if (paused) return;
+    if (audio && game.ui.audioReady && contextState() === 'running') return;
+    if (audio && !game.ui.soundOn) return; // muted on purpose: nothing to resume
     const a = ensure();
     a.unlock()
       .then(() => {
-        game.ui.audioReady = true;
-        if (game.ui.notice === SOUND_LOCKED) game.ui.notice = null;
+        watchContext();
+        if (contextState() === 'running' || !game.ui.soundOn) {
+          game.ui.audioReady = true;
+          if (game.ui.notice === SOUND_LOCKED) game.ui.notice = null;
+        }
       })
       .catch(() => {
         /* the next gesture tries again */
       });
-    if (game.ui.audioReady) remove();
   };
   const remove = () => {
     window.removeEventListener('pointerdown', unlock, true);
@@ -74,11 +110,35 @@ export function installAudio(): () => void {
 
 export const SOUND_LOCKED = 'Sound is off until you tap or press a key.';
 
+/** Stop the bow sound now (the tab is hidden or lost focus; no frame will run to do it). */
+export function releaseAudioBow(): void {
+  if (!audio) return;
+  audio.bow(0);
+  lastBow = 0;
+}
+
+/** Silence everything while another tab plays; give it back when this tab plays again. */
+export function pauseAudio(on: boolean): void {
+  paused = on;
+  if (on) releaseAudioBow();
+  applySettings();
+}
+
+/** The tab is visible again: a context the browser suspended may resume without a gesture. */
+export function resumeAudio(): void {
+  if (!audio || paused || !game.ui.soundOn) return;
+  const c = audio.debug.context as BaseAudioContext | null | undefined;
+  if (c && (c.state as string) !== 'running' && 'resume' in c) {
+    void (c as AudioContext).resume().catch(() => undefined);
+  }
+}
+
 function applySettings(): void {
   if (!audio) return;
-  if (lastEnabled !== game.ui.soundOn) {
-    lastEnabled = game.ui.soundOn;
-    audio.setEnabled(lastEnabled);
+  const want = game.ui.soundOn && !paused;
+  if (lastEnabled !== want) {
+    lastEnabled = want;
+    audio.setEnabled(want);
   }
   if (lastVolume !== game.ui.volume) {
     lastVolume = game.ui.volume;

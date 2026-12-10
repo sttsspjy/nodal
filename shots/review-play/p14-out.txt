@@ -1,0 +1,152 @@
+2s {"t":8418,"res":"1.14e52","run":"1.23e53","rate":"9.76e53","mov":3,"mode":23,"ot":5227,"owned":{"fork":967,"glass":816,"string":706,"bowl":631,"pipe":566,"bell":507,"choir":496,"nave":438,"whale":389,"storm":348,"earth":312,"sun":233,"pulsar":153,"perseus":93,"first":67},"feats":["bow","modes","tuning","ringOut","overtones","stations","descent","freePlay"],"depth":105,"rec":1890,"amp":0.6,"tab":"voices","sheet":null,"cer":"finale"} ended true
+amp after bow in finale 0.6
+95s: ceremony {"kind":"finale","startedAt":5082.10000000149,"data":{}} overlay true
+[shot] shots/review-play/17-finale-95s.png
+[shot] shots/review-play/17-freeplay.png
+free {"t":8517,"res":"8.69e54","run":"7.83e56","rate":"1.63e55","mov":3,"mode":25,"ot":5227,"owned":{"fork":1089,"glass":919,"string":791,"bowl":691,"pipe":611,"bell":545,"choir":538,"nave":477,"whale":425,"storm":382,"earth":347,"sun":272,"pulsar":190,"perseus":126,"first":95},"feats":["bow","modes","tuning","ringOut","overtones","stations","descent","freePlay"],"depth":105,"rec":1950,"amp":0.6,"tab":"voices","sheet":null,"cer":null}
+Drag it, or use the arrow keys, to move it over a bright part of the figure. Enter moves it to the brightest free spot.
+
+Mode (9, 9)
+
+Figure 24. Everything ×1.42B
+
+Mode (10, 5)
+
+Figure 26. Everything ×8.88B
+
+Pentatonic
+
+180 : 192 : 200 : 216 : 220 : 225 : 240 : 252 : 270 : 288 : 300 : 315 : 320 : 324 : 360 Everything ×11. Bow arm at 60%
+
+Find mode (10, 10)
+7.29 × 1058Mode finder on
+The first sound
+senza misura
+Settings
+
+8.821 × 1054
+
+resonance
++1.63 × 1055 per second
+
+Voices
+Depth
+Tuning
+Overtones
+Figures
+
+15 of 15 voices heard
+
+Observatory on
+×1
+×10
+Max
+I
+The workshop
+Six voices, 4,646 owned, under 1 % of the hum. Workshop hands keep buying them.
+II
+The Earth
+Five voices, 2,169 owned, under 1 % of the hum. Field crew keep buying them.
+III
+The sky
+Four voices, from the Sun to the first sound.
+5/3
+The Sunpp
+1.81 × 10−29 Hz, 6.28 × 1049 per second
+272
+2.00 × 1055
+in 1s
+5/4
+Pulsarpp
+1.36 × 10−29 Hz, 2.11 × 1052 per second. ×2.5 at 200
+190
+2.34 × 1055
+in 1s
+10/9
+Perseus B-flatf
+1.21 × 10−29 Hz, 5.59 × 1054 per second
+126
+2.27 × 1055
+in 1s
+1/1
+The first soundff
+1.08 × 10−29 Hz, 5.62 × 1054 per second. ×2.5 at 100
+95
+2.41 × 1055
+in 1s
+
++6,961 overtones and 7 octaves
+
+The fundamental drop
+[shot] shots/review-play/17-freeplay-overtones.png
+[shot] shots/review-play/17-freeplay-figures.png
+FIG: The sphere
+
+26 figures drawn. The Sun rings in millions of these patterns at once.
+
+(1, 0)
+(1, 1)
+(2, 0)
+(2, 2)
+(3, 1)
+(3, 3)
+(4, 0)
+(4, 2)
+(4, 4)
+(5, 1)
+(5, 3)
+(5, 5)
+(6, 0)
+(6, 3)
+(6, 6)
+(7, 2)
+(7, 5)
+(7, 7)
+(8, 0)
+(8, 4)
+(8, 8)
+(9, 2)
+(9, 4)
+(9, 9)
+(10, 2)
+(10, 5)
+Next
+28
+29
+30
+The circular plate
+
+11 figures drawn. Bells and gongs are circular plates, curved.
+
+(1, 1)
+(1, 2)
+(2, 0)
+(1, 3)
+(2, 1)
+(1, 4)
+(2, 2)
+(3, 0)
+(1, 5)
+(2, 3)
+(1, 6)
+12
+13
+14
+15
+16
+17
+18
+19
+20
+The square plate
+
+14 figures drawn. Chladni published the first of these in 1787.
+
+(1, 2)−
+(1, 2)+
+(1, 3)−
+(1, 3)+
+(2, 3)−
+(2, 3)+
+fps free play {"fps":214.5,"worstMs":20.7,"frames":644}
+[]

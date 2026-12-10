@@ -50,8 +50,10 @@ export const PLATE_PALETTES = {
   },
   sky: {
     background: '#12141b',
-    plate: '#0a0c12',
-    sheen: '#5a6890',
+    // dark brushed metal like the workshop plate (design review #2); the old #5a6890
+    // sheen washed the whole sphere into a slate ball and drowned the sand
+    plate: '#12151c',
+    sheen: '#2a3040',
     sand: '#d6dcea',
     sandShade: '#aab2c6',
     ridge: '#f3f6ff',

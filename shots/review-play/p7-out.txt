@@ -1,0 +1,38 @@
+{"t":62,"clock":"1:02","tuned":"1|1|false","chord":"1"}
+{"t":582,"clock":"9:42","tuned":"2|1|false","chord":"1"}
+{"t":767,"clock":"12:47","tuned":"2|2|false","chord":"1:2"}
+{"t":957,"clock":"15:57","tuned":"3|3|false","chord":"2:3:4"}
+{"t":1190,"clock":"19:50","tuned":"4|3|false","chord":"2:3:4"}
+{"t":1477,"clock":"24:37","tuned":"4|4|false","chord":"6:8:9:12"}
+{"t":1791,"clock":"29:51","tuned":"5|4|false","chord":"6:8:9:12"}
+{"t":2568,"clock":"42:48","tuned":"6|4|false","chord":"6:8:9:12"}
+[shot] shots/review-play/09-ro1-sheet.png
+[shot] shots/review-play/09-ro1-cer-500.png
+[shot] shots/review-play/09-ro1-cer-2500.png
+[shot] shots/review-play/09-ro1-cer-5000.png
+[shot] shots/review-play/09-ro1-cer-7600.png
+[shot] shots/review-play/09-ro1-cer-9500.png
+[shot] shots/review-play/09-ro1-cer-12000.png
+{"t":4000,"clock":"66:40","ringOut":1,"gain":3,"runSeconds":3675,"frames":[{"at":500,"cer":"ringOut","ot":3,"res":"10"},{"at":2500,"cer":"ringOut","ot":3,"res":"10"},{"at":5000,"cer":"ringOut","ot":3,"res":"10"},{"at":7600,"cer":"ringOut","ot":3,"res":"10"},{"at":9500,"cer":null,"ot":3,"res":"10"},{"at":12000,"cer":null,"ot":3,"res":"10"}],"ceremonyMs":12391,"after":{"t":4000,"res":"10","run":"0","rate":"0","mov":1,"mode":0,"ot":3,"owned":{"fork":0,"glass":0,"string":0,"bowl":0,"pipe":0,"bell":0},"feats":["bow","modes","tuning","ringOut","overtones"],"depth":0,"rec":0,"amp":0,"tab":"voices","sheet":null,"cer":null}}
+{"t":4000,"clock":"66:40","sheet":"Let it ring out?\n\nEvery voice falls silent and the sand comes to rest. The workshop starts again from one tuning fork.\n\nYou gain\n+3 overtones\nYou keep\n9 figures, 5 chords\nYou lose\n25.2B resonance, 202 voices, mode (2, 4)−\n\nA large bell can hum for minutes after the strike. The hum is the last partial to fade.\n\nNot yet\nLet it ring out"}
+{"t":4042,"clock":"67:22","upgrades":["h2","arm1"],"ot":0}
+[shot] shots/review-play/09-ro1-overtones-after-buy.png
+{"t":4279,"clock":"71:19","tuned":"1|4|false","chord":"1:2"}
+{"t":4518,"clock":"75:18","tuned":"2|4|false","chord":"2:3:4"}
+{"t":4821,"clock":"80:21","tuned":"3|4|false","chord":"6:8:9:12"}
+{"t":5214,"clock":"86:54","tuned":"4|4|false","chord":"6:8:9:12"}
+{"t":5742,"clock":"95:42","tuned":"5|4|false","chord":"6:8:9:12"}
+{"t":6313,"clock":"105:13","tuned":"6|4|false","chord":"6:8:9:12"}
+[shot] shots/review-play/09-ro2-sheet.png
+[shot] shots/review-play/09-ro2-cer-500.png
+[shot] shots/review-play/09-ro2-cer-2500.png
+[shot] shots/review-play/09-ro2-cer-5000.png
+[shot] shots/review-play/09-ro2-cer-7600.png
+[shot] shots/review-play/09-ro2-cer-9500.png
+[shot] shots/review-play/09-ro2-cer-12000.png
+{"t":7212,"clock":"120:12","ringOut":2,"gain":3,"runSeconds":2883,"frames":[{"at":500,"cer":"ringOut","ot":3,"res":"10"},{"at":2500,"cer":"ringOut","ot":3,"res":"10"},{"at":5000,"cer":"ringOut","ot":3,"res":"10"},{"at":7600,"cer":"ringOut","ot":3,"res":"10"},{"at":9500,"cer":"ringOut","ot":3,"res":"10"},{"at":12000,"cer":null,"ot":3,"res":"48.9"}],"ceremonyMs":12285,"after":{"t":7212,"res":"49.7","run":"39.7","rate":"0.16","mov":1,"mode":0,"ot":3,"owned":{"fork":0,"glass":0,"string":0,"bowl":0,"pipe":0,"bell":0},"feats":["bow","modes","tuning","ringOut","overtones"],"depth":0,"rec":0,"amp":0.3,"tab":"voices","sheet":null,"cer":null}}
+{"t":7213,"clock":"120:13","upgrades":[],"ot":3}
+[shot] shots/review-play/09-ro2-overtones-after-buy.png
+{"t":7434,"clock":"123:54","tuned":"2|4|false","chord":"2:3:4"}
+{"t":7791,"clock":"129:51","tuned":"3|4|false","chord":"6:8:9:12"}
+{"t":8187,"clock":"136:27","tuned":"4|4|false","chord":"6:8:9:12"}

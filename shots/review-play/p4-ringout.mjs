@@ -1,0 +1,10 @@
+import { launch, controls, text, st, shot, sleep } from './lib.mjs';
+const { browser, page, errors } = await launch();
+await page.goto('http://127.0.0.1:4100/?jump=firstRingOut', { waitUntil: 'load' });
+await page.waitForTimeout(2000);
+console.log(JSON.stringify(await st(page)));
+await shot(page, '06-firstRingOut');
+console.log((await controls(page)).join('\n'));
+console.log('---TEXT---\n' + (await text(page)));
+console.log(errors);
+await browser.close();

@@ -1,0 +1,12 @@
+import { launch, controls, text, st, shot, hold, sleep } from './lib.mjs';
+const { browser, page } = await launch();
+await page.goto('http://127.0.0.1:4100/?fresh&nosave', { waitUntil: 'load' });
+await page.waitForTimeout(2000);
+console.log(JSON.stringify(await st(page)));
+await hold(page, 400, 400, 3000);
+await page.waitForTimeout(300);
+await shot(page, '02-after-first-bow');
+console.log(JSON.stringify(await st(page)));
+console.log((await controls(page)).join('\n'));
+console.log('---TEXT---\n' + (await text(page)));
+await browser.close();

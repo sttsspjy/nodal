@@ -43,7 +43,7 @@
   onMount(() => {
     opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     measure();
-    if (game.ui.phone) forceDock(true);
+    forceDock(true); // the dock ignores it on desktop
     if (isReduced()) {
       sheet.style.transform = 'none';
       sheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
@@ -58,7 +58,7 @@
     requestAnimationFrame(() => sheet?.focus({ preventScroll: true }));
     return () => {
       y?.stop();
-      if (game.ui.phone) forceDock(false);
+      forceDock(false); // always: the phone may have rotated to desktop width meanwhile
       if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
     };
   });

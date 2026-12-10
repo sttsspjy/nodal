@@ -1,0 +1,11 @@
+import { launch, controls, text, st, shot, sleep } from './lib.mjs';
+const { browser, page } = await launch();
+await page.goto('http://127.0.0.1:4100/?jump=tuning', { waitUntil: 'load' });
+await page.waitForTimeout(1500);
+await page.getByRole('tab', { name: 'Tuning' }).click();
+await page.waitForTimeout(800);
+await shot(page, '04-tuning-tab');
+console.log((await controls(page)).join('\n'));
+console.log('---TEXT---\n' + (await text(page)));
+console.log(await page.evaluate(() => document.querySelector('.frets')?.outerHTML.replace(/svelte-[a-z0-9]+/g,'').slice(0, 4000)));
+await browser.close();

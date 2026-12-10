@@ -1,0 +1,107 @@
+no row for Wine glass
+[shot] shots/review-play/13-m2-capture-1.png
+no row for Bronze bell
+no row for Bronze bell
+[shot] shots/review-play/13-m2-capture-2.png
+no row for Wine glass
+[shot] shots/review-play/13-m2-capture-3.png
+[shot] shots/review-play/13-m2-capture-4.png
+ringOut 1 {"t":6031,"res":"348T","run":"1.13Qa","rate":"8.41T","mov":2,"mode":3,"ot":81,"owned":{"fork":250,"glass":200,"string":150,"bowl":112,"pipe":85,"bell":63,"choir":0,"nave":0,"whale":0,"storm":0,"earth":0},"feats":["bow","modes","tuning","ringOut","overtones","stations"],"depth":0,"rec":76,"amp":0.45,"tab":"stations","sheet":null,"cer":null}
+[shot] shots/review-play/13-m2-capture-5.png
+ringOut 2 {"t":8165,"res":"28.3Qi","run":"634Qi","rate":"113Qi","mov":2,"mode":8,"ot":161,"owned":{"fork":358,"glass":287,"string":233,"bowl":191,"pipe":157,"bell":129,"choir":84,"nave":60,"whale":40,"storm":25,"earth":15},"feats":["bow","modes","tuning","ringOut","overtones","stations"],"depth":0,"rec":220,"amp":0.45,"tab":"stations","sheet":null,"cer":null}
+no row for Monochord
+ringOut 3 {"t":9119,"res":"1.6Sx","run":"1.69Sp","rate":"25.5Sx","mov":2,"mode":10,"ot":38,"owned":{"fork":424,"glass":345,"string":285,"bowl":242,"pipe":206,"bell":174,"choir":133,"nave":105,"whale":81,"storm":61,"earth":42},"feats":["bow","modes","tuning","ringOut","overtones","stations"],"depth":0,"rec":292,"amp":0.45,"tab":"stations","sheet":null,"cer":null}
+no row for Monochord
+state {"t":9200,"res":"27Sx","run":"3.82Sp","rate":"27Sx","mov":2,"mode":10,"ot":38,"owned":{"fork":440,"glass":357,"string":297,"bowl":249,"pipe":210,"bell":177,"choir":137,"nave":108,"whale":84,"storm":64,"earth":45},"feats":["bow","modes","tuning","ringOut","overtones","stations"],"depth":0,"rec":292,"amp":0.45,"tab":"stations","sheet":null,"cer":null}
+events [{"type":"stationCapture","t":3795,"phen":"evensong","first":true,"detail":"a Tallis motet"},{"type":"voiceRevealed","t":3795,"id":"choir"},{"type":"stationCapture","t":3996,"phen":"impulse","first":true,"detail":"a balloon in the crossing"},{"type":"voiceRevealed","t":3996,"id":"nave"},{"type":"stationsAdded","t":3996,"count":2},{"type":"stationCapture","t":4399,"phen":"whalesong","first":true,"detail":"a blue whale, 17 Hz"},{"type":"voiceRevealed","t":4399,"id":"whale"},{"type":"stationCapture","t":5066,"phen":"infrasound","first":true,"detail":"surf on a distant coast"},{"type":"voiceRevealed","t":5066,"id":"storm"},{"type":"prestige","t":5356,"kind":"ringOut","ot":212},{"type":"stationCapture","t":5934,"phen":"hum","first":true,"detail":"mode ₀S₂₉ at 3.7 mHz"},{"type":"voiceRevealed","t":5935,"id":"earth"},{"type":"stationsAdded","t":5935,"count":3},{"type":"stationCapture","t":5990,"phen":"hum","first":false,"detail":"a gravimeter in a mine"},{"type":"upgradeBought","t":5999,"id":"h8"},{"type":"stationCapture","t":6802,"phen":"hum","first":false,"detail":"the hum under a quiet winter"},{"type":"stationCapture","t":6829,"phen":"hum","first":false,"detail":"a gravimeter in a mine"},{"type":"stationCapture","t":6857,"phen":"hum","first":false,"detail":"a gravimeter in a mine"},{"type":"prestige","t":7502,"kind":"ringOut","ot":280},{"type":"stationCapture","t":7686,"phen":"hum","first":false,"detail":"mode ₀S₂₉ at 3.7 mHz"},{"type":"stationCapture","t":8048,"phen":"hum","first":false,"detail":"mode ₀S₂₉ at 3.7 mHz"},{"type":"stationCapture","t":8133,"phen":"hum","first":false,"detail":"the hum under a quiet winter"},{"type":"upgradeBought","t":8135,"id":"autoEarth"},{"type":"prestige","t":8378,"kind":"ringOut","ot":447},{"type":"stationCapture","t":8555,"phen":"hum","first":false,"detail":"a gravimeter in a mine"},{"type":"stationCapture","t":8944,"phen":"hum","first":false,"detail":"a gravimeter in a mine"},{"type":"upgradeBought","t":9021,"id":"station3"},{"type":"stationsAdded","t":9021,"count":4},{"type":"stationCapture","t":9032,"phen":"hum","first":false,"detail":"the hum under a quiet winter"},{"type":"upgradeBought","t":9079,"id":"h9"},{"type":"restReady","t":9170}]
+[shot] shots/review-play/13-m2-rest-ready.png
+rest button 1
+[shot] shots/review-play/13-m2-rest-sheet.png
+sheet: End the Earth?
+
+A Rest is the silence between movements. Every voice falls silent, the disc becomes a sphere, and the sky begins.
+
+You gain
++541 overtones, everything ×3.3 for good, a new plate
+You keep
+every harmonic, figure, chord, ratio and recording
+You lose
+this run
+
+Ernst Chladni showed his plates to Napoleon in 1809; the emperor paid for a French translation of his book.
+
+Not yet
+Rest
+[shot] shots/review-play/13-rest23-1000.png
+1000 rest 3 300
+[shot] shots/review-play/13-rest23-3000.png
+3000 rest 3 300
+[shot] shots/review-play/13-rest23-6000.png
+6000 rest 3 300
+[shot] shots/review-play/13-rest23-9000.png
+9000 rest 3 300
+[shot] shots/review-play/13-rest23-12000.png
+12000 rest 3 300
+[shot] shots/review-play/13-rest23-15000.png
+15000 null 3 5.65Sx
+[shot] shots/review-play/13-rest23-19000.png
+19000 null 3 6.96Sx
+ceremony ms 19285
+[shot] shots/review-play/13-m3-start.png
+after rest {"t":9223,"res":"7.46Sx","run":"55.3Sx","rate":"8.79Sx","mov":3,"mode":8,"ot":580,"owned":{"fork":374,"glass":314,"string":261,"bowl":221,"pipe":186,"bell":157,"choir":114,"nave":89,"whale":66,"storm":47,"earth":30},"feats":["bow","modes","tuning","ringOut","overtones","stations","descent"],"depth":0,"rec":292,"amp":0.45,"tab":"voices","sheet":null,"cer":null}
+Drag it, or use the arrow keys, to move it over a bright part of the figure. Enter moves it to the brightest free spot.
+
+Mode (4, 2)
+
+Figure 8. Everything ×610
+
+Mode (4, 4)
+
+Figure 9. Everything ×1,526
+
+Harmonic ninth
+
+120 : 135 : 144 : 150 : 160 : 168 : 180 : 192 : 200 : 210 : 216 : 240 Everything ×9.6. Bow arm at 45%
+
+Find mode (5, 1)
+7.39 × 1022Mode finder on
+III. The sky
+grave
+Settings
+
+7.498 × 1021
+
+resonance
++8.79 × 1021 per second
+
+Voices
+Depth
+Tuning
+Overtones
+Figures
+
+11 of 15 voices heard
+
+×1
+×10
+Max
+I
+The workshop
+Six voices, 1,513 owned, under 1 % of the hum. Workshop hands keep buying them.
+II
+The Earth
+Five voices, 346 owned, 100 % of the hum. Field crew keep buying them.
+III
+The sky
+Four voices, from the Sun to the first sound.
+A sound near 3 mHz
+Heard 16 octaves below middle C
+
+425 overtones are ready
+
+Every voice falls silent. Figures, chords and overtones stay.
+
+Let it ring out
+
+The Earth rests. III. The sky, grave.
+[]

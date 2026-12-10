@@ -66,5 +66,6 @@ describe('full playthrough', () => {
     expect(checkViews(s)).toEqual([]);
     expect(() => serialize(s)).not.toThrow();
     expect(s.resonance).toBeLessThanOrEqual(1e300);
-  });
+    // A whole simulated playthrough: several seconds of CPU, more when files run in parallel.
+  }, 60_000);
 });

@@ -113,6 +113,13 @@ export function setPlateLook(next: Look, ms: number): void {
 let lastX = -1;
 let lastY = 0;
 
+/** Stop bowing now (the tab is hidden or lost focus; no frame will run to do it). */
+export function releasePlateBow(): void {
+  if (!plate) return;
+  plate.bow(0);
+  lastBow = 0;
+}
+
 /** Called by the loop every frame, after the tick. */
 export function plateFrame(rates: G.Rates): void {
   if (!plate) return;

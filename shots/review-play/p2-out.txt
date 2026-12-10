@@ -1,0 +1,79 @@
+[shot] shots/review-play/10min-feature-bow-5s.png
+[shot] shots/review-play/10min-feature-modes-36s.png
+[shot] shots/review-play/10min-t92.png
+[shot] shots/review-play/10min-t182.png
+[shot] shots/review-play/10min-t273.png
+[shot] shots/review-play/10min-t366.png
+[shot] shots/review-play/10min-t459.png
+[shot] shots/review-play/10min-feature-tuning-480s.png
+[shot] shots/review-play/10min-t551.png
+[shot] shots/review-play/10min-end.png
+maxGap 16 from 5
+[{"t":603,"res":"518","run":"22K","rate":"131","mov":1,"mode":2,"ot":0,"owned":{"fork":44,"glass":15,"string":0},"feats":["bow","modes","tuning"],"depth":0,"rec":0,"amp":0.72,"tab":"voices","sheet":null,"cer":null}]
+5s voiceBought fork
+21s voiceBought fork
+35s featureUnlocked modes
+36s voiceBought fork
+51s voiceBought fork
+62s voiceBought fork
+77s voiceBought fork
+80s voiceRevealed glass
+88s voiceBought fork
+100s voiceBought fork
+115s voiceBought fork
+126s voiceBought fork
+141s voiceBought fork
+156s voiceBought fork
+170s voiceBought fork
+185s modeReached 1
+193s voiceBought fork
+204s voiceBought fork
+212s voiceBought fork
+220s voiceBought fork
+228s voiceBought fork
+239s voiceBought fork
+250s voiceBought fork
+261s voiceBought fork
+272s voiceBought fork
+287s voiceBought fork
+302s voiceBought fork
+317s milestone fork
+317s voiceBought fork
+328s voiceRevealed string
+328s voiceBought fork
+336s voiceBought fork
+347s voiceBought glass
+355s voiceBought fork
+366s voiceBought glass
+374s voiceBought fork
+384s voiceBought glass
+392s voiceBought fork
+403s voiceBought glass
+411s voiceBought fork
+419s voiceBought fork
+431s voiceBought glass
+438s voiceBought fork
+450s voiceBought glass
+459s voiceBought fork
+468s voiceBought glass
+480s modeReached 2
+480s featureUnlocked tuning
+480s ratioUnlocked 2/1
+488s voiceBought fork
+492s voiceBought glass
+500s voiceBought fork
+504s voiceBought glass
+507s voiceBought fork
+516s voiceBought glass
+520s voiceBought fork
+527s voiceBought glass
+535s voiceBought fork
+539s voiceBought fork
+547s voiceBought glass
+555s voiceBought fork
+563s voiceBought glass
+571s voiceBought fork
+575s voiceBought glass
+583s voiceBought fork
+595s voiceBought glass
+603s voiceBought fork

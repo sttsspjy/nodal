@@ -5,25 +5,31 @@
   import { count, duration, durationWords, num } from '../format';
   import { press } from '../motion/actions';
 
-  const r = (game.ui.sheetData ?? null) as G.OfflineReport | null;
-  const away = r ? duration(r.awaySeconds) : '';
-  const eff = r ? r.efficiency : 0.5;
-  const strength = eff >= 1 ? 'at full strength' : eff === 0.5 ? 'at half strength' : `at ${Math.round(eff * 100)} % strength`;
-  const capH = r ? Math.round(r.capSeconds / 3600) : 8;
+  // Reactive on sheetData: a second absence while this sheet is open is merged into the same
+  // report by the loop, and the numbers here follow.
+  const r = $derived((game.ui.sheetData ?? null) as G.OfflineReport | null);
+  const away = $derived(r ? duration(r.awaySeconds) : '');
+  const strength = $derived.by(() => {
+    const eff = r ? r.efficiency : 0.5;
+    return eff >= 1 ? 'at full strength' : eff === 0.5 ? 'at half strength' : `at ${Math.round(eff * 100)} % strength`;
+  });
+  const capH = $derived(r ? Math.round(r.capSeconds / 3600) : 8);
   const place = game.s.movement === 1 ? 'Your workshop' : game.s.movement === 2 ? 'The Earth' : 'The sky';
 
   // Notable things that happened while away (first captures, new voices, chords), in words.
-  const extras: string[] = [];
-  if (r) {
+  const extras = $derived.by(() => {
+    const out: string[] = [];
+    if (!r) return out;
     const firsts = r.events.filter((e) => e.type === 'stationCapture' && e.firstTime) as Extract<G.GameEvent, { type: 'stationCapture' }>[];
-    for (const e of firsts) extras.push(`Recorded ${e.detail}.`);
+    for (const e of firsts) out.push(`Recorded ${e.detail}.`);
     const voices = r.events.filter((e) => e.type === 'voiceRevealed') as Extract<G.GameEvent, { type: 'voiceRevealed' }>[];
-    if (voices.length) extras.push(`New voice${voices.length > 1 ? 's' : ''}: ${voices.map((v) => G.VOICE_BY_ID[v.id].name.toLowerCase()).join(', ')}.`);
+    if (voices.length) out.push(`New voice${voices.length > 1 ? 's' : ''}: ${voices.map((v) => G.VOICE_BY_ID[v.id].name.toLowerCase()).join(', ')}.`);
     const chords = r.events.filter((e) => e.type === 'chordDiscovered') as Extract<G.GameEvent, { type: 'chordDiscovered' }>[];
-    if (chords.length) extras.push(`Found ${chords.map((c) => c.name.toLowerCase()).join(', ')}.`);
-    if (r.modesGained > 0) extras.push(`Found ${count(r.modesGained)} mode${r.modesGained > 1 ? 's' : ''}.`);
-    if (r.recordingsGained > 0 && !firsts.length) extras.push(`${count(r.recordingsGained)} new recordings.`);
-  }
+    if (chords.length) out.push(`Found ${chords.map((c) => c.name.toLowerCase()).join(', ')}.`);
+    if (r.modesGained > 0) out.push(`Found ${count(r.modesGained)} mode${r.modesGained > 1 ? 's' : ''}.`);
+    if (r.recordingsGained > 0 && !firsts.length) out.push(`${count(r.recordingsGained)} new recordings.`);
+    return out;
+  });
 </script>
 
 {#if r}

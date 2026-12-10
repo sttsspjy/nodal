@@ -5,30 +5,44 @@
   import { count, hz, mult, num, waitText } from '../format';
   import { frameRates } from '../loop';
   import { press } from '../motion/actions';
+  import { settleCeremony } from './settle';
 
-  const s = game.s;
-  const d = G.depthView(s);
-  const pv = G.prestigeView(s);
-  const from = d.depth;
-  const to = d.reachable;
-  const oct = to - from;
-  const gain = pv.ringOutGain;
-  let voices = 0;
-  for (const id of Object.keys(s.voices) as G.VoiceId[]) voices += s.voices[id].owned;
-  const hzFrom = d.fundamentalHz;
-  const hzTo = G.MIDDLE_C_HZ / Math.pow(2, to);
+  // The run keeps earning while the sheet is open: the depth reached and the gain follow it.
+  const live = $derived.by(() => {
+    game.v;
+    const s = game.s;
+    const d = G.depthView(s);
+    let voices = 0;
+    for (const id of Object.keys(s.voices) as G.VoiceId[]) voices += s.voices[id].owned;
+    return { d, gain: G.prestigeView(s).ringOutGain, voices, resonance: s.resonance, runEarned: s.runEarned };
+  });
+  const d = $derived(live.d);
+  const from = $derived(d.depth);
+  const to = $derived(d.reachable);
+  const oct = $derived(to - from);
+  const gain = $derived(live.gain);
+  const voices = $derived(live.voices);
+  const hzFrom = $derived(d.fundamentalHz);
+  const hzTo = $derived(G.MIDDLE_C_HZ / Math.pow(2, to));
   const octaves = (n: number) => `${count(n)} octave${n === 1 ? '' : 's'}`;
 
   // One line of patience, only when the next octave is under 5 minutes away at this rate.
-  const rate = frameRates().total;
-  const left = d.nextThreshold - s.runEarned;
-  const patience = rate > 0 && left > 0 && left / rate < 300 ? `Waiting for ${num(d.nextThreshold)} would reach ${to + 1}, ${waitText(left / rate)}.` : '';
+  const patience = $derived.by(() => {
+    const rate = frameRates().total;
+    const left = d.nextThreshold - live.runEarned;
+    return rate > 0 && left > 0 && left / rate < 300 ? `Waiting for ${num(d.nextThreshold)} would reach ${to + 1}, ${waitText(left / rate)}.` : '';
+  });
 
   function confirm() {
+    // Read at the click: the depth reachable and the gain are what the action is about to grant.
+    const s = game.s;
+    const dv = G.depthView(s);
+    const before = s.overtones;
     game.closeSheet();
-    game.startCeremony('descend', { overtones: gain, from, to });
+    game.startCeremony('descend', { overtones: G.prestigeView(s).ringOutGain, from: dv.depth, to: dv.reachable });
     const r = game.act(G.descend);
     if (!r.ok) game.endCeremony();
+    else settleCeremony({ overtones: game.s.overtones - before, from: dv.depth, to: game.s.depth });
   }
 </script>
 
@@ -48,7 +62,7 @@
   </div>
   <div>
     <dt>You lose</dt>
-    <dd class="num">this run: {@html num(s.resonance)} resonance, {@html count(voices)} voice{voices === 1 ? '' : 's'}</dd>
+    <dd class="num">this run: {@html num(live.resonance)} resonance, {@html count(voices)} voice{voices === 1 ? '' : 's'}</dd>
   </div>
 </dl>
 {#if patience}<p class="sheet-note num">{@html patience}</p>{/if}

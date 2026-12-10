@@ -653,18 +653,21 @@ void main() {
   vec2 lp = p - vec2(-0.66, -0.80);
   float broad = 0.42 * exp(-dot(lp, lp) / 1.2) + 0.10 * exp(-dot(lp, lp) / 5.6);
   float sheen = broad * (0.9 + 0.2 * sB) + lobe * (0.25 + 0.75 * sB) * 0.55;
-  vec3 plate = mix(uPlateC * (0.82 + 0.3 * nl), uSheenC, clamp(sheen, 0.0, 1.0)) * (0.955 + 0.09 * sB);
-  plate += uSheenC * max(sheen - 1.0, 0.0);
-  // sphere: night side, limb light
+  // the sphere keeps the plate's material: sheen at most half way to the sheen colour
+  float sheenCap = mix(1.0, 0.5, uSphere);
+  vec3 plate = mix(uPlateC * (0.82 + 0.3 * nl), uSheenC, clamp(sheen, 0.0, sheenCap)) * (0.955 + 0.09 * sB);
+  plate += uSheenC * max(sheen - 1.0, 0.0) * (1.0 - uSphere);
+  // sphere: soft terminator, and only a thin limb rim (<= 8 %)
   if (uSphere > 0.0) {
     float term = smoothstep(-0.15, 0.6, dot(N, Ld));
     plate *= mix(1.0, 0.35 + 0.65 * term, uSphere);
-    float fres = pow(1.0 - max(N.z, 0.0), 3.0);
-    plate += uSheenC * fres * 0.55 * uSphere * (0.4 + 0.6 * term);
+    float fres = pow(1.0 - max(N.z, 0.0), 6.0);
+    plate = mix(plate, uSheenC, fres * 0.08 * uSphere * (0.4 + 0.6 * term));
   }
 
   // vibration glow: faint light where the plate moves most
-  plate += uGlowC * (fa * fa) * uEnergy * 0.075;
+  // (capped: under the bow arm it must not light the metal brighter than the sand)
+  plate += uGlowC * (fa * fa) * min(uEnergy, 0.6) * mix(0.075, 0.025, uSphere);
 
   // ---------- sand
   vec2 u0 = duv(p);

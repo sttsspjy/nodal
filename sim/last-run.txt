@@ -258,7 +258,7 @@ summary:
   longest gap, new thing (incl. every mode)      4:54 (from 45:33)
   longest gap, first-time thing only             10:49 (from 19:07)
   figures seen 50, chords 20, upgrades 32, overtones earned 55.1K
-  cpu 779 ms
+  cpu 1353 ms
 
 == casual ==
 timeline:
@@ -517,7 +517,7 @@ summary:
   longest gap, new thing (incl. every mode)      9:44 (from 1:28:42)
   longest gap, first-time thing only             19:43 (from 33:15)
   figures seen 50, chords 20, upgrades 32, overtones earned 53.2K
-  cpu 312 ms
+  cpu 600 ms
 
 == idle ==
 summary:
@@ -532,7 +532,7 @@ summary:
   longest gap, new thing (incl. every mode)      11:13 (from 1:52:47)
   longest gap, first-time thing only             26:00 (from 44:00)
   figures seen 50, chords 20, upgrades 32, overtones earned 56K
-  cpu 330 ms
+  cpu 578 ms
 
 targets:
   [ok] attentive ending 2h15-2h45: 2:21:56

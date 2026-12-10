@@ -4,7 +4,6 @@
   import { onMount, tick } from 'svelte';
   import { game } from '../game.svelte';
   import { exportCode, importCode } from '../loop';
-  import { savingDisabled } from '../debug';
   import { press } from '../motion/actions';
   import Segmented from '../shell/Segmented.svelte';
   import Switch from './Switch.svelte';
@@ -18,7 +17,7 @@
   });
 
   const savedLine = $derived.by(() => {
-    if (savingDisabled) return 'Saving is off for this visit (a debug link). ';
+    if (game.ui.savingOff) return 'Saving is off for this visit (a debug link). ';
     const at = game.ui.lastSavedAt;
     if (!at) return 'Not saved on this device yet. ';
     const s = Math.max(0, Math.round((now - at) / 1000));

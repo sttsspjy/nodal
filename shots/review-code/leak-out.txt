@@ -1,0 +1,32 @@
+{"label":"t+0s","heapMB":"5.70","nodes":1057,"listeners":99,"docs":2,"t":3908,"res":"1.83e+11","mv":2,"mode":1,"depth":0,"unseen":49,"figures":16,"events":0,"cer":null,"sheet":null}
+{"label":"t+10s","heapMB":"6.13","nodes":1000,"listeners":119,"docs":2,"t":4429,"res":"6.14e+11","mv":2,"mode":3,"depth":0,"unseen":55,"figures":18,"events":0,"cer":null,"sheet":null}
+{"label":"t+20s","heapMB":"6.41","nodes":996,"listeners":119,"docs":2,"t":4942,"res":"1.95e+14","mv":2,"mode":3,"depth":0,"unseen":55,"figures":18,"events":0,"cer":null,"sheet":null}
+{"label":"t+30s","heapMB":"6.03","nodes":1058,"listeners":126,"docs":2,"t":5450,"res":"1.11e+13","mv":2,"mode":4,"depth":0,"unseen":58,"figures":19,"events":0,"cer":null,"sheet":null}
+{"label":"t+40s","heapMB":"6.72","nodes":1228,"listeners":139,"docs":2,"t":6000,"res":"7.64e+13","mv":2,"mode":4,"depth":0,"unseen":60,"figures":19,"events":0,"cer":null,"sheet":null}
+{"label":"t+50s","heapMB":"6.13","nodes":1039,"listeners":139,"docs":2,"t":6511,"res":"2.81e+15","mv":2,"mode":4,"depth":0,"unseen":60,"figures":19,"events":0,"cer":null,"sheet":null}
+{"label":"t+60s","heapMB":"6.02","nodes":1038,"listeners":139,"docs":2,"t":7015,"res":"1.45e+14","mv":2,"mode":5,"depth":0,"unseen":61,"figures":20,"events":0,"cer":null,"sheet":null}
+{"label":"t+70s","heapMB":"6.05","nodes":1032,"listeners":139,"docs":2,"t":7520,"res":"3.33e+14","mv":2,"mode":5,"depth":0,"unseen":61,"figures":20,"events":0,"cer":null,"sheet":null}
+{"label":"t+80s","heapMB":"6.02","nodes":1028,"listeners":139,"docs":2,"t":8023,"res":"3.66e+14","mv":2,"mode":5,"depth":0,"unseen":61,"figures":20,"events":0,"cer":null,"sheet":null}
+{"label":"t+90s","heapMB":"6.20","nodes":1032,"listeners":139,"docs":2,"t":8527,"res":"2.54e+14","mv":2,"mode":5,"depth":0,"unseen":61,"figures":20,"events":0,"cer":null,"sheet":null}
+{"label":"t+100s","heapMB":"6.22","nodes":1040,"listeners":139,"docs":2,"t":9033,"res":"1.67e+15","mv":2,"mode":5,"depth":0,"unseen":61,"figures":20,"events":0,"cer":null,"sheet":null}
+{"label":"t+110s","heapMB":"6.22","nodes":1049,"listeners":139,"docs":2,"t":9538,"res":"8.50e+13","mv":2,"mode":5,"depth":0,"unseen":61,"figures":20,"events":0,"cer":null,"sheet":null}
+{"label":"t+120s","heapMB":"6.17","nodes":1028,"listeners":139,"docs":2,"t":10041,"res":"2.51e+16","mv":2,"mode":5,"depth":0,"unseen":61,"figures":20,"events":0,"cer":null,"sheet":null}
+slope per 10 s: heapMB 0.008 nodes -1.3 listeners 2.5
+{"label":"t+0s","heapMB":"5.26","nodes":679,"listeners":86,"docs":2,"t":5936,"res":"5.35e+23","mv":3,"mode":9,"depth":0,"unseen":85,"figures":35,"events":0,"cer":null,"sheet":null}
+{"label":"t+10s","heapMB":"5.74","nodes":686,"listeners":86,"docs":2,"t":6441,"res":"7.57e+23","mv":3,"mode":10,"depth":0,"unseen":86,"figures":36,"events":0,"cer":null,"sheet":null}
+{"label":"t+20s","heapMB":"5.87","nodes":717,"listeners":86,"docs":2,"t":6949,"res":"5.74e+24","mv":3,"mode":11,"depth":0,"unseen":87,"figures":37,"events":0,"cer":null,"sheet":null}
+{"label":"t+30s","heapMB":"5.64","nodes":703,"listeners":86,"docs":2,"t":7456,"res":"2.47e+25","mv":3,"mode":11,"depth":0,"unseen":87,"figures":37,"events":0,"cer":null,"sheet":null}
+{"label":"t+40s","heapMB":"5.76","nodes":679,"listeners":86,"docs":2,"t":7971,"res":"5.21e+25","mv":3,"mode":11,"depth":0,"unseen":87,"figures":37,"events":0,"cer":null,"sheet":null}
+{"label":"t+50s","heapMB":"5.68","nodes":679,"listeners":86,"docs":2,"t":8475,"res":"1.01e+26","mv":3,"mode":11,"depth":0,"unseen":87,"figures":37,"events":0,"cer":null,"sheet":null}
+{"label":"t+60s","heapMB":"5.77","nodes":686,"listeners":86,"docs":2,"t":8979,"res":"3.97e+26","mv":3,"mode":11,"depth":0,"unseen":87,"figures":37,"events":0,"cer":null,"sheet":null}
+{"label":"t+70s","heapMB":"5.72","nodes":679,"listeners":86,"docs":2,"t":9491,"res":"5.33e+27","mv":3,"mode":11,"depth":0,"unseen":87,"figures":37,"events":0,"cer":null,"sheet":null}
+{"label":"t+80s","heapMB":"6.08","nodes":718,"listeners":86,"docs":2,"t":10030,"res":"2.31e+25","mv":3,"mode":12,"depth":0,"unseen":88,"figures":38,"events":0,"cer":null,"sheet":null}
+{"label":"t+90s","heapMB":"5.97","nodes":718,"listeners":86,"docs":2,"t":10538,"res":"3.46e+26","mv":3,"mode":12,"depth":0,"unseen":88,"figures":38,"events":0,"cer":null,"sheet":null}
+{"label":"t+100s","heapMB":"5.87","nodes":693,"listeners":86,"docs":2,"t":11047,"res":"4.96e+26","mv":3,"mode":12,"depth":0,"unseen":88,"figures":38,"events":0,"cer":null,"sheet":null}
+{"label":"t+110s","heapMB":"6.01","nodes":717,"listeners":86,"docs":2,"t":11553,"res":"1.40e+27","mv":3,"mode":12,"depth":0,"unseen":88,"figures":38,"events":0,"cer":null,"sheet":null}
+{"label":"t+120s","heapMB":"5.91","nodes":687,"listeners":86,"docs":2,"t":12057,"res":"1.21e+27","mv":3,"mode":12,"depth":0,"unseen":88,"figures":38,"events":0,"cer":null,"sheet":null}
+slope per 10 s: heapMB 0.038 nodes 1.3 listeners 0.0
+tab buttons: ["tab-voices","tab-depth","tab-tuning","tab-overtones","tab-figures"]
+{"label":"before","heapMB":"6.22","nodes":689,"listeners":86,"docs":2,"t":5926,"res":"5.01e+23","mv":3,"mode":9,"depth":0,"unseen":85,"figures":35,"events":0,"cer":null,"sheet":null}
+{"label":"after 30","heapMB":"7.17","nodes":1362,"listeners":82,"docs":2,"t":9031,"res":"2.71e+26","mv":3,"mode":11,"depth":0,"unseen":19,"figures":37,"events":0,"cer":null,"sheet":null}
+{"label":"after 60 (back on voices)","heapMB":"7.75","nodes":1316,"listeners":86,"docs":2,"t":12173,"res":"9.21e+26","mv":3,"mode":12,"depth":0,"unseen":19,"figures":38,"events":0,"cer":null,"sheet":null}
