@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Nodal: plate bench</title>
+    <style>
+      :root {
+        --room: #201e1a;
+        --raised: #2a2723;
+        --sunk: #181613;
+        --rule: #38342e;
+        --ink: #ede7db;
+        --ink-2: #a39c90;
+        --lamp: #f4d7a6;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--room); color: var(--ink); }
+      body {
+        font: 420 14px/1.35 ui-sans-serif, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        grid-template-rows: 1fr auto;
+        grid-template-areas: 'stage panel' 'strip panel';
+        overflow: hidden;
+      }
+      .stage { grid-area: stage; position: relative; min-height: 0; }
+      #plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+      #plate:active { cursor: grabbing; }
+      .readout {
+        position: absolute; left: 16px; top: 14px; margin: 0;
+        color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 12px; pointer-events: none;
+      }
+      .hint { position: absolute; left: 16px; bottom: 12px; margin: 0; color: var(--ink-2); font-size: 12px; pointer-events: none; }
+      .strip {
+        grid-area: strip; display: flex; gap: 6px; padding: 10px 16px 14px; overflow-x: auto;
+        border-top: 1px solid var(--rule); background: var(--sunk);
+      }
+      .strip button {
+        flex: none; padding: 6px; border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer;
+        display: grid; justify-items: center; gap: 3px; color: var(--ink-2); font: inherit; font-size: 11px;
+      }
+      .strip button:hover { background: var(--raised); }
+      .strip button[aria-current='true'] { border-color: var(--lamp); color: var(--ink); }
+      .strip button:focus-visible, .panel :focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+      .panel {
+        grid-area: panel; border-left: 1px solid var(--rule); background: var(--raised);
+        padding: 18px 18px 24px; overflow-y: auto; display: grid; align-content: start; gap: 16px;
+      }
+      .panel h1 { margin: 0; font-size: 17px; font-weight: 540; letter-spacing: -0.01em; }
+      .panel p.sub { margin: -10px 0 0; color: var(--ink-2); font-size: 12px; }
+      fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+      legend { padding: 0; margin-bottom: 6px; color: var(--ink-2); font-size: 12px; }
+      .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--sunk); border-radius: 10px; padding: 3px; }
+      .seg label { text-align: center; padding: 6px 0; border-radius: 8px; cursor: pointer; color: var(--ink-2); }
+      .seg input { position: absolute; opacity: 0; pointer-events: none; }
+      .seg label:has(input:checked) { background: var(--raised); color: var(--ink); box-shadow: 0 1px 0 rgb(0 0 0 / 0.35); }
+      .seg label:has(input:focus-visible) { outline: 2px solid var(--lamp); }
+      .row { display: grid; grid-template-columns: 74px 1fr 44px; align-items: center; gap: 10px; }
+      .row span.v { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+      input[type='range'] { width: 100%; accent-color: var(--lamp); }
+      select { width: 100%; background: var(--sunk); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 8px; font: inherit; }
+      .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+      button.act {
+        background: var(--sunk); color: var(--ink); border: 1px solid var(--rule); border-radius: 10px;
+        padding: 7px 12px; font: inherit; font-weight: 540; cursor: pointer;
+      }
+      button.act:hover { border-color: var(--ink-2); }
+      button.act.primary { background: var(--lamp); color: #201e1a; border-color: var(--lamp); }
+      .check { display: flex; gap: 8px; align-items: center; color: var(--ink-2); }
+      .err { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); padding: 24px; text-align: center; }
+      @media (max-width: 760px) {
+        body { grid-template-columns: 1fr; grid-template-rows: 58vh auto auto; grid-template-areas: 'stage' 'strip' 'panel'; overflow: auto; }
+        .panel { border-left: 0; border-top: 1px solid var(--rule); }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="stage" aria-label="Plate">
+      <canvas id="plate" role="img" aria-label="A steel plate dusted with sand"></canvas>
+      <p class="readout" id="readout" aria-live="off"></p>
+      <p class="hint">Hold on the plate (or Space) to bow. K strikes it.</p>
+    </section>
+    <nav class="strip" id="strip" aria-label="Figures"></nav>
+    <aside class="panel" aria-label="Plate controls">
+      <h1>Plate bench</h1>
+      <p class="sub">The renderer on its own, every knob exposed.</p>
+
+      <fieldset>
+        <legend>Plate</legend>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="shape" value="square" checked />Square</label>
+          <label><input type="radio" name="shape" value="circle" />Circle</label>
+          <label><input type="radio" name="shape" value="sphere" />Sphere</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <div class="row"><label for="m">m</label><input id="m" type="range" min="0" max="12" step="1" value="2" /><span class="v" id="mv"></span></div>
+        <div class="row"><label for="n">n</label><input id="n" type="range" min="0" max="12" step="1" value="5" /><span class="v" id="nv"></span></div>
+        <label class="check"><input id="variant" type="checkbox" /> Variant 1 (sum instead of difference)</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Excitation</legend>
+        <div class="row"><label for="drive">Drive</label><input id="drive" type="range" min="0" max="1" step="0.01" value="0.35" /><span class="v" id="drivev"></span></div>
+        <div class="row"><label for="bowlvl">Bow</label><input id="bowlvl" type="range" min="0.1" max="1" step="0.01" value="1" /><span class="v" id="bowlvlv"></span></div>
+        <div class="btns">
+          <button class="act primary" id="kick" type="button">Strike</button>
+          <button class="act" id="scatter" type="button">Scatter sand</button>
+          <button class="act" id="settle" type="button">Settle</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Rendering</legend>
+        <div class="row"><label for="ms">Morph</label><input id="ms" type="range" min="200" max="6000" step="100" value="2200" /><span class="v" id="msv"></span></div>
+        <div class="row"><label for="grains">Grains</label>
+          <select id="grains">
+            <option value="auto">auto</option>
+            <option value="32768">32 768</option>
+            <option value="65536">65 536</option>
+            <option value="131072">131 072</option>
+            <option value="196608">196 608</option>
+            <option value="262144">262 144</option>
+          </select><span></span></div>
+        <div class="row"><label for="palette">Light</label>
+          <select id="palette">
+            <option value="workshop">Workshop lamp</option>
+            <option value="earth">Earth</option>
+            <option value="sky">Sky</option>
+            <option value="finale">First sound</option>
+          </select><span></span></div>
+        <label class="check"><input id="reduced" type="checkbox" /> Reduced motion</label>
+      </fieldset>
+    </aside>
+    <script type="module" src="./plate.ts"></script>
+  </body>
+</html>
