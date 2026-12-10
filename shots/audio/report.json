@@ -1,0 +1,1026 @@
+{
+ "fork": {
+  "name": "fork",
+  "seconds": 24,
+  "peakDb": -11.404700555655381,
+  "peakAt": 12.02040625,
+  "rmsDb": -25.85751652870005,
+  "dc": [
+   9.199301712214947e-8,
+   5.47235831618309e-8
+  ],
+  "dcMax1s": 0.000012627996504306794,
+  "st3sMaxDb": -18.644191291836655,
+  "st3sMinDb": -63.21602518580412,
+  "clicks": [],
+  "aRmsDb": -29.9777605564964,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 0,
+   "120-500": 99.8,
+   "500-2000": 0,
+   "2000-6000": 0.2,
+   "6000-24000": 0
+  },
+  "above12kDb": -71.09083662139845,
+  "segments": [],
+  "about": "minute 1: a single tuning fork fades in, one strike at 12 s, fades out at 18 s (release + teardown)",
+  "preSafetyPeakDb": -11.384611284540656,
+  "preSafetyPeakAt": 12.014406249999999,
+  "realtimeFactor": 44.25594689295493,
+  "wallMs": 542.2999999988824,
+  "maxNodes": 42,
+  "maxOneShots": 1
+ },
+ "singles": {
+  "name": "singles",
+  "seconds": 90,
+  "peakDb": -4.007047645162917,
+  "peakAt": 74.441875,
+  "rmsDb": -22.68939068395314,
+  "dc": [
+   -0.0000010027158384521803,
+   -8.54995453523265e-7
+  ],
+  "dcMax1s": 0.0005407863687723875,
+  "st3sMaxDb": -17.277072177651583,
+  "st3sMinDb": -36.76805136871835,
+  "clicks": [
+   {
+    "t": 72.11,
+    "d2": 0.0041,
+    "ratio": 58.1
+   },
+   {
+    "t": 72.115,
+    "d2": 0.0031,
+    "ratio": 38.6
+   },
+   {
+    "t": 72.12,
+    "d2": 0.0024,
+    "ratio": 28.9
+   },
+   {
+    "t": 72.125,
+    "d2": 0.0021,
+    "ratio": 25.8
+   },
+   {
+    "t": 72.69,
+    "d2": 0.0044,
+    "ratio": 31.2
+   },
+   {
+    "t": 72.695,
+    "d2": 0.0108,
+    "ratio": 60.7
+   },
+   {
+    "t": 72.7,
+    "d2": 0.0066,
+    "ratio": 36.8
+   },
+   {
+    "t": 72.705,
+    "d2": 0.0056,
+    "ratio": 31.6
+   },
+   {
+    "t": 72.71,
+    "d2": 0.0045,
+    "ratio": 25
+   },
+   {
+    "t": 72.715,
+    "d2": 0.0035,
+    "ratio": 19.4
+   },
+   {
+    "t": 72.72,
+    "d2": 0.0026,
+    "ratio": 14.8
+   },
+   {
+    "t": 72.725,
+    "d2": 0.0021,
+    "ratio": 11.1
+   },
+   {
+    "t": 73.275,
+    "d2": 0.0145,
+    "ratio": 61.1
+   },
+   {
+    "t": 73.28,
+    "d2": 0.009,
+    "ratio": 37.7
+   },
+   {
+    "t": 73.285,
+    "d2": 0.0079,
+    "ratio": 33.1
+   },
+   {
+    "t": 73.29,
+    "d2": 0.0054,
+    "ratio": 22.9
+   },
+   {
+    "t": 73.295,
+    "d2": 0.0048,
+    "ratio": 20.3
+   },
+   {
+    "t": 73.3,
+    "d2": 0.0036,
+    "ratio": 15
+   },
+   {
+    "t": 73.305,
+    "d2": 0.0031,
+    "ratio": 12.8
+   },
+   {
+    "t": 73.31,
+    "d2": 0.0026,
+    "ratio": 10.8
+   },
+   {
+    "t": 73.855,
+    "d2": 0.0141,
+    "ratio": 58.7
+   },
+   {
+    "t": 73.86,
+    "d2": 0.0113,
+    "ratio": 43.4
+   },
+   {
+    "t": 73.865,
+    "d2": 0.0093,
+    "ratio": 35.9
+   },
+   {
+    "t": 73.87,
+    "d2": 0.0066,
+    "ratio": 25.6
+   },
+   {
+    "t": 73.875,
+    "d2": 0.0055,
+    "ratio": 21.2
+   },
+   {
+    "t": 73.88,
+    "d2": 0.0039,
+    "ratio": 15.1
+   },
+   {
+    "t": 73.885,
+    "d2": 0.0036,
+    "ratio": 14
+   },
+   {
+    "t": 73.89,
+    "d2": 0.0026,
+    "ratio": 9.7
+   },
+   {
+    "t": 73.895,
+    "d2": 0.0024,
+    "ratio": 9.1
+   },
+   {
+    "t": 74.435,
+    "d2": 0.0064,
+    "ratio": 19.6
+   },
+   {
+    "t": 74.44,
+    "d2": 0.0218,
+    "ratio": 51.5
+   },
+   {
+    "t": 74.445,
+    "d2": 0.0158,
+    "ratio": 37.4
+   },
+   {
+    "t": 74.45,
+    "d2": 0.011,
+    "ratio": 26.1
+   },
+   {
+    "t": 74.455,
+    "d2": 0.0096,
+    "ratio": 22.6
+   },
+   {
+    "t": 74.46,
+    "d2": 0.0078,
+    "ratio": 18.4
+   },
+   {
+    "t": 74.465,
+    "d2": 0.006,
+    "ratio": 14.2
+   },
+   {
+    "t": 74.47,
+    "d2": 0.0047,
+    "ratio": 11
+   },
+   {
+    "t": 74.475,
+    "d2": 0.0037,
+    "ratio": 8.7
+   },
+   {
+    "t": 75.02,
+    "d2": 0.0155,
+    "ratio": 56.8
+   },
+   {
+    "t": 75.025,
+    "d2": 0.0119,
+    "ratio": 43.4
+   },
+   {
+    "t": 75.03,
+    "d2": 0.0078,
+    "ratio": 28.5
+   },
+   {
+    "t": 75.035,
+    "d2": 0.007,
+    "ratio": 25.6
+   },
+   {
+    "t": 75.04,
+    "d2": 0.0049,
+    "ratio": 17.9
+   },
+   {
+    "t": 75.045,
+    "d2": 0.0045,
+    "ratio": 16.5
+   },
+   {
+    "t": 75.05,
+    "d2": 0.0033,
+    "ratio": 11.9
+   },
+   {
+    "t": 75.055,
+    "d2": 0.0028,
+    "ratio": 10.1
+   },
+   {
+    "t": 75.06,
+    "d2": 0.0023,
+    "ratio": 8.5
+   },
+   {
+    "t": 75.6,
+    "d2": 0.0147,
+    "ratio": 60
+   },
+   {
+    "t": 75.605,
+    "d2": 0.0134,
+    "ratio": 48.8
+   },
+   {
+    "t": 75.61,
+    "d2": 0.0094,
+    "ratio": 34.1
+   },
+   {
+    "t": 75.615,
+    "d2": 0.0077,
+    "ratio": 27.8
+   },
+   {
+    "t": 75.62,
+    "d2": 0.0056,
+    "ratio": 20.2
+   },
+   {
+    "t": 75.625,
+    "d2": 0.0047,
+    "ratio": 17
+   },
+   {
+    "t": 75.63,
+    "d2": 0.0034,
+    "ratio": 12.3
+   },
+   {
+    "t": 75.635,
+    "d2": 0.003,
+    "ratio": 10.7
+   },
+   {
+    "t": 76.185,
+    "d2": 0.0118,
+    "ratio": 63.7
+   },
+   {
+    "t": 76.19,
+    "d2": 0.0068,
+    "ratio": 36.7
+   },
+   {
+    "t": 76.195,
+    "d2": 0.0057,
+    "ratio": 30.8
+   },
+   {
+    "t": 76.2,
+    "d2": 0.004,
+    "ratio": 21.6
+   },
+   {
+    "t": 76.205,
+    "d2": 0.0034,
+    "ratio": 18.2
+   },
+   {
+    "t": 76.21,
+    "d2": 0.0028,
+    "ratio": 15.2
+   },
+   {
+    "t": 76.215,
+    "d2": 0.0021,
+    "ratio": 11.2
+   },
+   {
+    "t": 76.765,
+    "d2": 0.0046,
+    "ratio": 54.2
+   },
+   {
+    "t": 76.77,
+    "d2": 0.0033,
+    "ratio": 38.7
+   },
+   {
+    "t": 76.775,
+    "d2": 0.0028,
+    "ratio": 32.9
+   }
+  ],
+  "aRmsDb": -30.391498871908475,
+  "bandsPct": {
+   "0-40": 0.1,
+   "40-120": 53.3,
+   "120-500": 36.4,
+   "500-2000": 10,
+   "2000-6000": 0.1,
+   "6000-24000": 0
+  },
+  "above12kDb": -87.28410609435089,
+  "segments": [
+   {
+    "label": "fork",
+    "rmsDb": -21.9,
+    "aRmsDb": -26.1,
+    "peakDb": -18.3
+   },
+   {
+    "label": "glass",
+    "rmsDb": -23.5,
+    "aRmsDb": -24.6,
+    "peakDb": -14.9
+   },
+   {
+    "label": "string",
+    "rmsDb": -21.2,
+    "aRmsDb": -26.6,
+    "peakDb": -11.8
+   },
+   {
+    "label": "bowl",
+    "rmsDb": -20.1,
+    "aRmsDb": -27.9,
+    "peakDb": -11.2
+   },
+   {
+    "label": "pipe",
+    "rmsDb": -17.1,
+    "aRmsDb": -30.9,
+    "peakDb": -10.8
+   },
+   {
+    "label": "bell",
+    "rmsDb": -19.1,
+    "aRmsDb": -31.3,
+    "peakDb": -11.4
+   },
+   {
+    "label": "choir",
+    "rmsDb": -23.2,
+    "aRmsDb": -24.7,
+    "peakDb": -10.8
+   },
+   {
+    "label": "nave",
+    "rmsDb": -28.3,
+    "aRmsDb": -40.6,
+    "peakDb": -16.2
+   },
+   {
+    "label": "whale",
+    "rmsDb": -20.6,
+    "aRmsDb": -24.2,
+    "peakDb": -13.4
+   },
+   {
+    "label": "storm",
+    "rmsDb": -18.4,
+    "aRmsDb": -36.9,
+    "peakDb": -5.5
+   },
+   {
+    "label": "earth",
+    "rmsDb": -20.1,
+    "aRmsDb": -45.5,
+    "peakDb": -14.7
+   },
+   {
+    "label": "sun",
+    "rmsDb": -21.9,
+    "aRmsDb": -26.1,
+    "peakDb": -13
+   },
+   {
+    "label": "pulsar",
+    "rmsDb": -30.4,
+    "aRmsDb": -32.9,
+    "peakDb": -4
+   },
+   {
+    "label": "perseus",
+    "rmsDb": -17.4,
+    "aRmsDb": -39,
+    "peakDb": -11.9
+   },
+   {
+    "label": "first",
+    "rmsDb": -17.7,
+    "aRmsDb": -30.3,
+    "peakDb": -9.4
+   }
+  ],
+  "about": "each voice alone at level 1 for 4 s (segments for level calibration)",
+  "preSafetyPeakDb": -3.9685344822779185,
+  "preSafetyPeakAt": 74.435875,
+  "realtimeFactor": 26.253609871360165,
+  "wallMs": 3428.0999999996275,
+  "maxNodes": 75,
+  "maxOneShots": 2
+ },
+ "idle": {
+  "name": "idle",
+  "seconds": 10,
+  "peakDb": null,
+  "peakAt": 0,
+  "rmsDb": null,
+  "dc": [
+   0,
+   0
+  ],
+  "dcMax1s": 0,
+  "st3sMaxDb": null,
+  "st3sMinDb": null,
+  "clicks": [],
+  "aRmsDb": null,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 0,
+   "120-500": 0,
+   "500-2000": 0,
+   "2000-6000": 0,
+   "6000-24000": 0
+  },
+  "above12kDb": -200,
+  "segments": [],
+  "about": "benchmark: no voices (master chain + room reverb only), 1 s ticks",
+  "preSafetyPeakDb": null,
+  "preSafetyPeakAt": 0,
+  "realtimeFactor": 77.33952049452728,
+  "wallMs": 129.30000000074506,
+  "maxNodes": 31,
+  "maxOneShots": 0
+ },
+ "bench_fork": {
+  "name": "bench_fork",
+  "seconds": 10,
+  "peakDb": -27.630938774017075,
+  "peakAt": 9.9943125,
+  "rmsDb": -32.76406260914154,
+  "dc": [
+   3.2487697899341584e-7,
+   8.689109236001968e-8
+  ],
+  "dcMax1s": 0.0000028609558939933776,
+  "st3sMaxDb": -32.273149821969064,
+  "st3sMinDb": -33.43069791776672,
+  "clicks": [],
+  "aRmsDb": -36.88283432584026,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 0,
+   "120-500": 100,
+   "500-2000": 0,
+   "2000-6000": 0,
+   "6000-24000": 0
+  },
+  "above12kDb": -127.2926598965741,
+  "segments": [],
+  "about": "benchmark: single fork, 1 s ticks",
+  "preSafetyPeakDb": -27.94727097010158,
+  "preSafetyPeakAt": 1.93375,
+  "realtimeFactor": 32.2061191626409,
+  "wallMs": 310.5,
+  "maxNodes": 39,
+  "maxOneShots": 0
+ },
+ "bench_all15": {
+  "name": "bench_all15",
+  "seconds": 10,
+  "peakDb": -8.703282846410449,
+  "peakAt": 3.8513125,
+  "rmsDb": -19.80747181597377,
+  "dc": [
+   -0.0000402437511831522,
+   -0.000036690085008740427
+  ],
+  "dcMax1s": 0.00015749986097216606,
+  "st3sMaxDb": -18.767524327123347,
+  "st3sMinDb": -20.14734184358247,
+  "clicks": [],
+  "aRmsDb": -25.849007903478032,
+  "bandsPct": {
+   "0-40": 0.1,
+   "40-120": 35.6,
+   "120-500": 39,
+   "500-2000": 25.2,
+   "2000-6000": 0.2,
+   "6000-24000": 0
+  },
+  "above12kDb": -85.51275072105611,
+  "segments": [],
+  "about": "benchmark: all fifteen voices + cathedral, 1 s ticks",
+  "preSafetyPeakDb": -8.683194143484808,
+  "preSafetyPeakAt": 3.8453125,
+  "realtimeFactor": 8.058017727639,
+  "wallMs": 1241,
+  "maxNodes": 266,
+  "maxOneShots": 4
+ },
+ "bench_bow": {
+  "name": "bench_bow",
+  "seconds": 10,
+  "peakDb": -6.97522300004004,
+  "peakAt": 2.44334375,
+  "rmsDb": -18.85000778985271,
+  "dc": [
+   -0.000015803974121809005,
+   -0.00001812758669257164
+  ],
+  "dcMax1s": 0.00015090430714190007,
+  "st3sMaxDb": -18.538560937843563,
+  "st3sMinDb": -18.8062816376655,
+  "clicks": [],
+  "aRmsDb": -22.851383047154414,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 16,
+   "120-500": 43.2,
+   "500-2000": 40.6,
+   "2000-6000": 0.1,
+   "6000-24000": 0
+  },
+  "above12kDb": -81.84427436205127,
+  "segments": [],
+  "about": "benchmark: all fifteen voices + cathedral + bowing, 1 s ticks",
+  "preSafetyPeakDb": -6.955133120281882,
+  "preSafetyPeakAt": 2.43734375,
+  "realtimeFactor": 8.696408383334864,
+  "wallMs": 1149.9000000003725,
+  "maxNodes": 303,
+  "maxOneShots": 4
+ },
+ "strikes": {
+  "name": "strikes",
+  "seconds": 17,
+  "peakDb": -3.7603304452601156,
+  "peakAt": 7.51934375,
+  "rmsDb": -17.400143882640492,
+  "dc": [
+   0.000037159392610192296,
+   0.000044020632281899454
+  ],
+  "dcMax1s": 0.0012082444839179515,
+  "st3sMaxDb": -15.194483022997868,
+  "st3sMinDb": -19.489033240517077,
+  "clicks": [
+   {
+    "t": 4.525,
+    "d2": 0.0273,
+    "ratio": 10.1
+   },
+   {
+    "t": 4.53,
+    "d2": 0.0274,
+    "ratio": 10.1
+   }
+  ],
+  "aRmsDb": -25.918593519088446,
+  "bandsPct": {
+   "0-40": 0.3,
+   "40-120": 52.1,
+   "120-500": 43.7,
+   "500-2000": 3.5,
+   "2000-6000": 0.4,
+   "6000-24000": 0
+  },
+  "above12kDb": -42.40534505241551,
+  "segments": [
+   {
+    "label": "fork",
+    "rmsDb": -17.7,
+    "aRmsDb": -21.8,
+    "peakDb": -12.3
+   },
+   {
+    "label": "glass",
+    "rmsDb": -20.6,
+    "aRmsDb": -23.9,
+    "peakDb": -10.1
+   },
+   {
+    "label": "string",
+    "rmsDb": -19.6,
+    "aRmsDb": -24.7,
+    "peakDb": -9.2
+   },
+   {
+    "label": "bowl",
+    "rmsDb": -18.4,
+    "aRmsDb": -25.2,
+    "peakDb": -8.2
+   },
+   {
+    "label": "pipe",
+    "rmsDb": -19.1,
+    "aRmsDb": -30,
+    "peakDb": -7.3
+   },
+   {
+    "label": "bell",
+    "rmsDb": -19.2,
+    "aRmsDb": -25.6,
+    "peakDb": -8.6
+   },
+   {
+    "label": "choir",
+    "rmsDb": -18,
+    "aRmsDb": -26.3,
+    "peakDb": -6.7
+   },
+   {
+    "label": "nave",
+    "rmsDb": -22.3,
+    "aRmsDb": -28,
+    "peakDb": -3.8
+   },
+   {
+    "label": "whale",
+    "rmsDb": -17,
+    "aRmsDb": -25.7,
+    "peakDb": -7.2
+   },
+   {
+    "label": "storm",
+    "rmsDb": -18.3,
+    "aRmsDb": -25.9,
+    "peakDb": -5.4
+   },
+   {
+    "label": "earth",
+    "rmsDb": -13.3,
+    "aRmsDb": -33.2,
+    "peakDb": -3.9
+   },
+   {
+    "label": "sun",
+    "rmsDb": -15.3,
+    "aRmsDb": -20.9,
+    "peakDb": -6.1
+   },
+   {
+    "label": "pulsar",
+    "rmsDb": -22,
+    "aRmsDb": -27.6,
+    "peakDb": -3.8
+   },
+   {
+    "label": "perseus",
+    "rmsDb": -14.2,
+    "aRmsDb": -29.7,
+    "peakDb": -5.7
+   },
+   {
+    "label": "first",
+    "rmsDb": -14.6,
+    "aRmsDb": -30,
+    "peakDb": -4.3
+   }
+  ],
+  "about": "one strike per voice per second over silence",
+  "preSafetyPeakDb": -3.17034163232031,
+  "preSafetyPeakAt": 7.51334375,
+  "realtimeFactor": 24.418270611853938,
+  "wallMs": 696.2000000011176,
+  "maxNodes": 57,
+  "maxOneShots": 9
+ },
+ "movement1": {
+  "name": "movement1",
+  "seconds": 30,
+  "peakDb": -8.502247438381728,
+  "peakAt": 11.30328125,
+  "rmsDb": -19.541033334928308,
+  "dc": [
+   0.000001262769599755605,
+   7.291321332255999e-7
+  ],
+  "dcMax1s": 0.00008572567068040371,
+  "st3sMaxDb": -17.860304518144304,
+  "st3sMinDb": -24.492761721701942,
+  "clicks": [],
+  "aRmsDb": -23.596523570621205,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 11.1,
+   "120-500": 70.5,
+   "500-2000": 18.2,
+   "2000-6000": 0.3,
+   "6000-24000": 0
+  },
+  "above12kDb": -86.11770062314119,
+  "segments": [],
+  "about": "six workshop voices enter every 2 s; glass retuned 5/4 -> 6/5 at 16 s; string up at 20 s; pipe out at 24 s",
+  "preSafetyPeakDb": -8.48215730053568,
+  "preSafetyPeakAt": 11.297281250000001,
+  "realtimeFactor": 25.57108762356923,
+  "wallMs": 1173.2000000011176,
+  "maxNodes": 120,
+  "maxOneShots": 3
+ },
+ "all15": {
+  "name": "all15",
+  "seconds": 30,
+  "peakDb": -5.65360554111575,
+  "peakAt": 14.58778125,
+  "rmsDb": -17.597153124858682,
+  "dc": [
+   -0.0000023615256572763127,
+   -0.000011384857135514418
+  ],
+  "dcMax1s": 0.00022888421639800073,
+  "st3sMaxDb": -16.72630791176306,
+  "st3sMinDb": -18.32510579625215,
+  "clicks": [],
+  "aRmsDb": -23.07943586242213,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 19.3,
+   "120-500": 52.2,
+   "500-2000": 28.3,
+   "2000-6000": 0.2,
+   "6000-24000": 0
+  },
+  "above12kDb": -84.88478990011998,
+  "segments": [],
+  "about": "all fifteen voices enter 0.25 s apart at level 0.8 and hold",
+  "preSafetyPeakDb": -5.633516709361973,
+  "preSafetyPeakAt": 14.581781249999999,
+  "realtimeFactor": 8.37778212181208,
+  "wallMs": 3580.9000000003725,
+  "maxNodes": 267,
+  "maxOneShots": 4
+ },
+ "bow": {
+  "name": "bow",
+  "seconds": 24,
+  "peakDb": -6.076560953748459,
+  "peakAt": 13.776375,
+  "rmsDb": -21.798626296740938,
+  "dc": [
+   -8.275433598707119e-7,
+   -4.1289604268968105e-7
+  ],
+  "dcMax1s": 0.00008770265802741051,
+  "st3sMaxDb": -17.870600469007268,
+  "st3sMinDb": -27.533124923334643,
+  "clicks": [],
+  "aRmsDb": -24.624080116075213,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 0,
+   "120-500": 64.1,
+   "500-2000": 35.8,
+   "2000-6000": 0.1,
+   "6000-24000": 0
+  },
+  "above12kDb": -69.10865161100435,
+  "segments": [],
+  "about": "fork + string; bow 0->0.8 at 2-3 s, held to 6 s, released; varying pressure 10-17 s, released, ring-down",
+  "preSafetyPeakDb": -6.056470030269589,
+  "preSafetyPeakAt": 13.770375000000001,
+  "realtimeFactor": 31.599736668861095,
+  "wallMs": 759.5,
+  "maxNodes": 91,
+  "maxOneShots": 0
+ },
+ "buys": {
+  "name": "buys",
+  "seconds": 26,
+  "peakDb": -3.6139245111771015,
+  "peakAt": 18.01809375,
+  "rmsDb": -17.155587130839645,
+  "dc": [
+   0.0000024062161548779563,
+   6.518113928345534e-7
+  ],
+  "dcMax1s": 0.00012458183243870734,
+  "st3sMaxDb": -14.866478432865001,
+  "st3sMinDb": -18.330886888139492,
+  "clicks": [],
+  "aRmsDb": -21.265385026155986,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 13,
+   "120-500": 55.3,
+   "500-2000": 31.5,
+   "2000-6000": 0.2,
+   "6000-24000": 0
+  },
+  "above12kDb": -57.83354305579341,
+  "segments": [
+   {
+    "label": "drone",
+    "rmsDb": -18.7,
+    "aRmsDb": -23.4,
+    "peakDb": -9.1
+   },
+   {
+    "label": "buy x20",
+    "rmsDb": -16.4,
+    "aRmsDb": -18.5,
+    "peakDb": -4.7
+   },
+   {
+    "label": "mode",
+    "rmsDb": -16.4,
+    "aRmsDb": -20,
+    "peakDb": -6
+   },
+   {
+    "label": "unlock",
+    "rmsDb": -16.4,
+    "aRmsDb": -18.8,
+    "peakDb": -4.3
+   },
+   {
+    "label": "chord",
+    "rmsDb": -17.2,
+    "aRmsDb": -20.3,
+    "peakDb": -5.2
+   },
+   {
+    "label": "deny",
+    "rmsDb": -17.1,
+    "aRmsDb": -22.6,
+    "peakDb": -5.3
+   },
+   {
+    "label": "prestige",
+    "rmsDb": -16.2,
+    "aRmsDb": -22.2,
+    "peakDb": -3.6
+   }
+  ],
+  "about": "movement I chord; 20 buys in 2 s at 3-5 s; mode 7 s; unlock 10 s; chord 13 s; deny x3 16 s; prestige 18 s",
+  "preSafetyPeakDb": -2.541363715182119,
+  "preSafetyPeakAt": 18.01209375,
+  "realtimeFactor": 16.16312321273531,
+  "wallMs": 1608.5999999996275,
+  "maxNodes": 168,
+  "maxOneShots": 21
+ },
+ "finale": {
+  "name": "finale",
+  "seconds": 28,
+  "peakDb": -3.5080600994563356,
+  "peakAt": 6.919375,
+  "rmsDb": -15.672527118688793,
+  "dc": [
+   -0.00005591874443260687,
+   -0.00003077284758910537
+  ],
+  "dcMax1s": 0.0008070834800601005,
+  "st3sMaxDb": -13.223130898841974,
+  "st3sMinDb": -17.52075681765506,
+  "clicks": [],
+  "aRmsDb": -21.60487863963796,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 24.3,
+   "120-500": 47.4,
+   "500-2000": 28.2,
+   "2000-6000": 0.1,
+   "6000-24000": 0
+  },
+  "above12kDb": -66.60037792354161,
+  "segments": [],
+  "about": "all fifteen voices, then the finale cue at 6 s (auto-bow swell, rolled 3-octave chord, cathedral bloom), bow by hand at 20-23 s",
+  "preSafetyPeakDb": -1.890120185240007,
+  "preSafetyPeakAt": 6.913375,
+  "realtimeFactor": 6.8486449466777835,
+  "wallMs": 4088.4000000003725,
+  "maxNodes": 354,
+  "maxOneShots": 24
+ },
+ "descent": {
+  "name": "descent",
+  "seconds": 32,
+  "peakDb": -7.080096765153811,
+  "peakAt": 10.92390625,
+  "rmsDb": -19.223054884078703,
+  "dc": [
+   -0.000007076048641465604,
+   -0.000004913446435239166
+  ],
+  "dcMax1s": 0.0002946309801191092,
+  "st3sMaxDb": -17.637430153226596,
+  "st3sMinDb": -21.81198859310509,
+  "clicks": [],
+  "aRmsDb": -27.412190385939738,
+  "bandsPct": {
+   "0-40": 0,
+   "40-120": 58.1,
+   "120-500": 30.9,
+   "500-2000": 10.8,
+   "2000-6000": 0.2,
+   "6000-24000": 0
+  },
+  "above12kDb": -88.3866663902213,
+  "segments": [],
+  "about": "Earth chord; root 110 -> 55 (4 s) -> 27.5 (9 s) -> 13.75 (14 s) -> 6.875 (18 s) -> 1.72 (22 s), then up to 98 Hz (27 s)",
+  "preSafetyPeakDb": -7.060007047553513,
+  "preSafetyPeakAt": 10.91790625,
+  "realtimeFactor": 12.175633513434697,
+  "wallMs": 2628.199999999255,
+  "maxNodes": 143,
+  "maxOneShots": 3
+ },
+ "toggle": {
+  "name": "toggle",
+  "seconds": 20,
+  "peakDb": -3.995604430218745,
+  "peakAt": 8.04525,
+  "rmsDb": -18.232107071003643,
+  "dc": [
+   -0.000003121858835220337,
+   -0.000006415034644305706
+  ],
+  "dcMax1s": 0.0004720592629164457,
+  "st3sMaxDb": -17.03079347120504,
+  "st3sMinDb": -18.99124712783101,
+  "clicks": [],
+  "aRmsDb": -20.82079531652599,
+  "bandsPct": {
+   "0-40": 0.1,
+   "40-120": 15,
+   "120-500": 35.2,
+   "500-2000": 49.4,
+   "2000-6000": 0.3,
+   "6000-24000": 0
+  },
+  "above12kDb": -54.44586153983767,
+  "segments": [],
+  "about": "click hunt: voices switched on/off and retuned every 0.3 s for 14 s, buys interleaved",
+  "preSafetyPeakDb": -3.94433892151891,
+  "preSafetyPeakAt": 8.03925,
+  "realtimeFactor": 7.608034083995931,
+  "wallMs": 2628.7999999988824,
+  "maxNodes": 281,
+  "maxOneShots": 10
+ }
+}

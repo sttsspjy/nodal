@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nodal — hum bench</title>
+    <style>
+      :root {
+        --plate: #1e2327;
+        --inset: #272d31;
+        --edge: #343b40;
+        --sand: #d9caa2;
+        --sand-dim: #8e8670;
+        --verdigris: #6fa597;
+        --bronze: #b98a4a;
+        --serif: 'Sitka Text', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--plate); color: var(--sand); }
+      body {
+        font: 16px/1.45 var(--serif);
+        font-variant-numeric: tabular-nums;
+        min-height: 100vh;
+        background:
+          radial-gradient(120% 80% at 20% 0%, #252b30 0%, transparent 60%),
+          var(--plate);
+      }
+      h1 { font-weight: 400; font-size: 1.6rem; letter-spacing: 0.01em; margin: 0; }
+      h2 { font-weight: 400; font-size: 1.15rem; margin: 0 0 0.4rem; color: var(--sand); }
+      p { margin: 0; }
+      .dim { color: var(--sand-dim); }
+      header {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 2rem;
+        padding: 1.4rem 2rem 1rem; border-bottom: 1px solid var(--edge);
+      }
+      header .grow { flex: 1; }
+      main {
+        display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 2rem;
+        padding: 1.5rem 2rem 3rem; max-width: 1280px;
+      }
+      @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 1rem; } header { padding: 1rem; } }
+      section { margin-bottom: 1.6rem; }
+      label { cursor: pointer; }
+      input[type='range'] { accent-color: var(--verdigris); width: 100%; }
+      input[type='checkbox'] { accent-color: var(--verdigris); width: 1.05rem; height: 1.05rem; margin: 0; }
+      select, button {
+        font: inherit; color: var(--sand); background: var(--inset); border: 1px solid var(--edge);
+        border-radius: 3px; padding: 0.25rem 0.6rem;
+      }
+      select { font-variant-numeric: diagonal-fractions; }
+      button { cursor: pointer; }
+      button:hover { border-color: var(--sand-dim); }
+      button:active { background: #2f363b; }
+      :focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+
+      /* the bow plate: the one loud element on the page */
+      #plate {
+        --p: 0;
+        position: relative; aspect-ratio: 1; width: 100%; border-radius: 6px; touch-action: none; user-select: none;
+        border: 1px solid var(--edge); cursor: grab; overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 50%, rgba(185, 138, 74, calc(var(--p) * 0.55)) 0%, transparent 70%),
+          linear-gradient(160deg, #2b3237, #1b1f22);
+      }
+      #plate::before {
+        content: ''; position: absolute; inset: -8px;
+        background-image:
+          radial-gradient(rgba(217, 202, 162, 0.55) 0.7px, transparent 1.1px),
+          radial-gradient(rgba(217, 202, 162, 0.35) 0.6px, transparent 1px);
+        background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
+        transform: translate(calc(var(--jx) * 1px), calc(var(--jy) * 1px));
+        opacity: calc(0.55 + var(--p) * 0.45);
+      }
+      #plate .hint { position: absolute; left: 1rem; bottom: 0.9rem; right: 1rem; color: var(--sand-dim); }
+      #plate.down { cursor: grabbing; }
+      #plate .meter { position: absolute; left: 1rem; top: 0.9rem; }
+
+      .row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem 0.9rem; align-items: center; }
+      .cues { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      canvas#spec { width: 100%; height: 120px; display: block; background: var(--inset); border-radius: 4px; border: 1px solid var(--edge); }
+      dl.readout { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 1rem; margin: 0.5rem 0 0; }
+      dl.readout dt { color: var(--sand-dim); }
+      dl.readout dd { margin: 0; }
+
+      .movement { margin-bottom: 1.4rem; }
+      .voice {
+        display: grid; grid-template-columns: 1.4rem minmax(9rem, 12rem) 5.2rem 1fr 4.6rem; gap: 0.8rem;
+        align-items: center; padding: 0.42rem 0.2rem; border-bottom: 1px solid #2a3035;
+      }
+      .voice .name { white-space: nowrap; }
+      .voice.on .name { color: var(--sand); }
+      .voice:not(.on) .name { color: var(--sand-dim); }
+      .voice .lvl { display: flex; gap: 0.6rem; align-items: center; }
+      .voice .lvl output { width: 2.4rem; text-align: right; color: var(--sand-dim); }
+      @media (max-width: 560px) {
+        .voice { grid-template-columns: 1.4rem 1fr 5rem; }
+        .voice .lvl { grid-column: 2 / 4; }
+        .voice button { grid-column: 1 / 4; justify-self: start; }
+      }
+      .presets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
+      @media (prefers-reduced-motion: reduce) { #plate::before { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>The hum bench</h1>
+      <p class="dim grow">Every voice, cue and the bowed plate of Nodal's audio engine, live.</p>
+      <label class="row" style="grid-template-columns: auto auto"><input type="checkbox" id="enabled" checked /> Sound on</label>
+      <label style="display: flex; gap: 0.6rem; align-items: center; min-width: 200px">Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" /></label>
+    </header>
+    <main>
+      <div>
+        <section>
+          <div id="plate" tabindex="0" role="button" aria-label="Bow the plate: hold, higher is harder">
+            <span class="meter dim" id="pressure">Bow pressure 0.00</span>
+            <p class="hint">Hold to bow. Higher on the plate presses harder. Space bows too.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Fundamental</h2>
+          <input type="range" id="root" min="-6" max="1" step="0.01" value="0" aria-label="Fundamental, octaves from 110 Hz" />
+          <div class="row" style="grid-template-columns: 1fr auto auto">
+            <p id="rootLabel">110.0 Hz</p>
+            <button id="octDown">Octave down</button>
+            <button id="octUp">Octave up</button>
+          </div>
+        </section>
+        <section>
+          <h2>Cues</h2>
+          <div class="cues" id="cues"></div>
+        </section>
+        <section>
+          <h2>Output</h2>
+          <canvas id="spec" width="760" height="240" aria-label="Live spectrum, 20 Hz to 16 kHz"></canvas>
+          <dl class="readout" id="readout"></dl>
+          <div class="row" style="grid-template-columns: auto 1fr; margin-top: 0.6rem">
+            <button id="bench">Measure CPU</button>
+            <p class="dim" id="benchOut">Renders 4 s of the current state offline and times it.</p>
+          </div>
+        </section>
+      </div>
+      <div>
+        <div id="voices"></div>
+        <section>
+          <h2>Presets</h2>
+          <div class="presets" id="presets"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./audio.ts"></script>
+  </body>
+</html>
