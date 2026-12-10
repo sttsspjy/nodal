@@ -8,18 +8,29 @@
 
   let resEl: HTMLParagraphElement;
   let rateEl: HTMLSpanElement;
+  let unitEl: HTMLSpanElement;
 
   onMount(() => {
     let lastRes = '';
     let lastRate = '';
+    let lastMode = ''; // '' = the real readout; otherwise "tone|unit" of game.ui.readoutOverride
     resEl.innerHTML = lastRes = num(readout.shown, 'long');
     rateEl.innerHTML = lastRate = rate(readout.rate, true);
     return onFrame(() => {
-      const r = num(readout.shown, 'long');
+      const o = readout.over;
+      const mode = o ? `${o.tone}|${o.unit ?? ''}` : '';
+      if (mode !== lastMode) {
+        lastMode = mode;
+        resEl.classList.toggle('is-overtone', o?.tone === 'overtone');
+        unitEl.textContent = o?.unit ?? 'resonance';
+        rateEl.style.visibility = o ? 'hidden' : '';
+      }
+      const r = o ? o.html : num(readout.shown, 'long');
       if (r !== lastRes) {
         resEl.innerHTML = r;
         lastRes = r;
       }
+      if (o) return;
       const t = rate(readout.rate, true);
       if (t !== lastRate) {
         rateEl.innerHTML = t;
@@ -31,7 +42,7 @@
 
 <div class="readout" data-anchor="readout" aria-live="off">
   <p class="res num" bind:this={resEl}></p>
-  <p class="rate"><span class="unit">resonance</span><span class="num" bind:this={rateEl}></span></p>
+  <p class="rate"><span class="unit" bind:this={unitEl}>resonance</span><span class="num" bind:this={rateEl}></span></p>
 </div>
 
 <style>
@@ -45,6 +56,9 @@
     letter-spacing: var(--track-readout);
     margin-left: -4px; /* optical: the 1 has side bearing */
     white-space: nowrap;
+  }
+  .res:global(.is-overtone) {
+    color: var(--c-overtone);
   }
   .rate {
     margin-top: 12px;

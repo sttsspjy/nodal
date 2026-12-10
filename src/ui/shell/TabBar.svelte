@@ -36,7 +36,7 @@
   }
 </script>
 
-<div class="tabbar" class:is-five={tabs.length >= 5} role="tablist" aria-label="Sections" style="--n: {tabs.length}">
+<div class="tabbar" data-anchor="tabbar" class:is-five={tabs.length >= 5} role="tablist" aria-label="Sections" style="--n: {tabs.length}">
   {#each tabs as t, i (t.id)}
     <button
       bind:this={buttons[i]}

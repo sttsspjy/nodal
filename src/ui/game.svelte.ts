@@ -80,6 +80,27 @@ export interface UiState {
   captionOverride: { title: string; sub?: string; lamp?: boolean } | null;
   /** Room light offset, -1..0 (a descent dims the room 3 % per octave). Ceremonies may write it. */
   roomDim: number;
+  /**
+   * Replaces the resonance readout (and the phone's docked readout) while set: a ceremony's
+   * "+14 overtones" in the readout's place (DESIGN 6.3 at 7.2 s, 13.4, 13.5). Ceremonies may
+   * write it; set it back to null when done (the real number then returns).
+   * - `text`: shown in place of the number, as plain text.
+   * - `value`: if given, the number rolls up from 0 to it with the number spring and is shown
+   *   as `{prefix}{count}` (prefix defaults to "+"); `text` is then ignored. Assigning a new
+   *   value to the same object rolls on from where it is.
+   * - `tone`: 'overtone' draws it in bronze, 'ink' in the text colour.
+   * - `unit`: replaces the italic "resonance" under the number (e.g. "overtones"); the
+   *   per-second rate is hidden while the override is set.
+   */
+  readoutOverride: ReadoutOverride | null;
+}
+
+export interface ReadoutOverride {
+  text: string;
+  tone: 'overtone' | 'ink';
+  value?: number;
+  prefix?: string;
+  unit?: string;
 }
 
 type Listener = (e: GameEvent) => void;
@@ -114,6 +135,7 @@ class GameHandle {
     dock: 0,
     captionOverride: null,
     roomDim: 0,
+    readoutOverride: null,
   });
 
   /**
@@ -210,7 +232,7 @@ class GameHandle {
    * (ringOut / rest / descend / playFirstSound), so the bridges stop driving the plate first.
    * The Ceremonies component plays it and calls endCeremony(); a safety timer ends it anyway.
    */
-  startCeremony(kind: CeremonyKind, data?: Record<string, unknown>, safetyMs = kind === 'finale' ? 90_000 : 20_000): void {
+  startCeremony(kind: CeremonyKind, data?: Record<string, unknown>, safetyMs = kind === 'finale' ? 15 * 60_000 : 20_000): void {
     this.ui.ceremony = { kind, startedAt: performance.now(), data };
     if (this.#ceremonyTimer) clearTimeout(this.#ceremonyTimer);
     this.#ceremonyTimer = setTimeout(() => this.endCeremony(), safetyMs);

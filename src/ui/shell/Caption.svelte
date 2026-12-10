@@ -133,7 +133,7 @@
   {#if showHint}
     <p class="hint">Hold on the plate to bow it. Space works too.</p>
   {:else if override}
-    <div class="cap-override">
+    <div class="cap-override" data-anchor="caption-override">
       <p class="cap-title" class:is-lamp={override.lamp}>{override.title}</p>
       {#if override.sub}<p class="cap-sub">{override.sub}</p>{/if}
     </div>

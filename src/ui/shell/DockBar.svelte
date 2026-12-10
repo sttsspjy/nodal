@@ -9,6 +9,7 @@
   import { readout } from './readout';
 
   let resEl: HTMLSpanElement;
+  let unitEl: HTMLSpanElement;
   const shown = $derived(game.ui.dock > 0.02);
   const goal = $derived.by(() => {
     game.v;
@@ -18,9 +19,17 @@
 
   onMount(() => {
     let last = '';
+    let lastMode = '';
     return onFrame(() => {
       if (game.ui.dock <= 0.02) return;
-      const t = num(readout.shown, 'long');
+      const o = readout.over; // a ceremony's "+14 overtones" (game.ui.readoutOverride)
+      const mode = o ? `${o.tone}|${o.unit ?? ''}` : '';
+      if (mode !== lastMode) {
+        lastMode = mode;
+        resEl.classList.toggle('is-overtone', o?.tone === 'overtone');
+        unitEl.textContent = o?.unit ?? 'resonance';
+      }
+      const t = o ? o.html : num(readout.shown, 'long');
       if (t !== last) {
         resEl.innerHTML = t;
         last = t;
@@ -29,9 +38,9 @@
   });
 </script>
 
-<div class="dockbar" style="opacity: {Math.max(0, (game.ui.dock - 0.55) / 0.45).toFixed(3)}" aria-hidden={!shown}>
+<div class="dockbar" data-anchor="dockbar" style="opacity: {Math.max(0, (game.ui.dock - 0.55) / 0.45).toFixed(3)}" aria-hidden={!shown}>
   <p class="d-res num" bind:this={resEl}></p>
-  <p class="d-sub"><span class="unit">resonance</span>{#if goal}<span class="goal">{goal}</span>{/if}</p>
+  <p class="d-sub"><span class="unit" bind:this={unitEl}>resonance</span>{#if goal}<span class="goal">{goal}</span>{/if}</p>
 </div>
 
 <style>
@@ -62,6 +71,9 @@
     letter-spacing: var(--track-small);
     white-space: nowrap;
     overflow: hidden;
+  }
+  .d-res:global(.is-overtone) {
+    color: var(--c-overtone);
   }
   .unit {
     font-family: var(--font-serif);

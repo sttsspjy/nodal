@@ -30,9 +30,9 @@
   function confirm() {
     game.closeSheet();
     game.startCeremony('ringOut', { overtones: gain });
+    // The ceremony announces "Rang out. N overtones." at 7.2 s, when the gain appears.
     const r = game.act(G.ringOut);
-    if (r.ok) game.announce(`Rang out. ${r.detail} overtone${r.detail === '1' ? '' : 's'}.`);
-    else game.endCeremony();
+    if (!r.ok) game.endCeremony();
   }
 </script>
 

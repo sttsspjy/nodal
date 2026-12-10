@@ -5,6 +5,11 @@
 // loop stops; on return the time away is applied (the offline report if it was over a minute).
 // Progress is saved every G.AUTOSAVE_MS, on hide and on pagehide; a refused write shows the
 // save-failed line and keeps trying.
+//
+// While a ceremony plays the engine stands still (the plate and the sound are frozen, so the
+// state must not drift from them: no autobought modes, no purchases). The time is held and
+// applied in one tick on the first frame after the ceremony, before the bridges resync. A save
+// made meanwhile is stamped that much earlier, so a reload counts the held time as time away.
 
 import * as G from '../game';
 import { game } from './game.svelte';
@@ -40,6 +45,9 @@ let last = 0;
 let lastRes = 0;
 let hiddenAt = 0;
 let writesBlocked = savingDisabled;
+/** Game seconds held back during a ceremony, and the same span in wall-clock ms (for saves). */
+let heldSeconds = 0;
+let heldWallMs = 0;
 let rates: G.Rates = G.production(game.s);
 let started = false;
 
@@ -51,10 +59,15 @@ export function frameRates(): G.Rates {
 // ---------------------------------------------------------------------------
 // Save
 
+/** The save stamp: now, less any time a ceremony is holding back (it is still owed). */
+function saveStamp(): number {
+  return Date.now() - heldWallMs;
+}
+
 function save(): boolean {
   if (writesBlocked || game.ui.intro) return false;
   try {
-    const now = Date.now();
+    const now = saveStamp();
     localStorage.setItem(SAVE_KEY, G.serialize(game.s, now));
     game.ui.lastSavedAt = now;
     if (game.ui.notice === SAVE_FAILED) game.ui.notice = null;
@@ -102,6 +115,18 @@ function catchUp(seconds: number): void {
   }
 }
 
+/** The ceremony is over: apply the time it held, at full strength, quietly (no burst of cues). */
+function releaseHeld(): void {
+  const seconds = heldSeconds;
+  heldSeconds = 0;
+  heldWallMs = 0;
+  if (!(seconds > 0)) return;
+  G.setBow(game.s, 0);
+  G.tick(game.s, seconds);
+  emitQuiet();
+  game.bump();
+}
+
 // ---------------------------------------------------------------------------
 // The frame
 
@@ -112,9 +137,16 @@ function frame(now: number): void {
   const dt = Math.min(raw, 0.25) * clock.speed;
   const s = game.s;
   const cer = game.ui.ceremony;
-  G.setBow(s, cer && cer.kind !== 'finale' ? 0 : bow.pressure);
+  // Before `discrete` is measured, so the held gain rolls in the readout like any other jump.
+  if (!cer && heldSeconds > 0) releaseHeld();
   const discrete = s.resonance - lastRes;
-  G.tick(s, dt);
+  if (cer) {
+    heldSeconds += dt;
+    heldWallMs += Math.min(raw, 0.25) * 1000;
+  } else {
+    G.setBow(s, bow.pressure);
+    G.tick(s, dt);
+  }
   const events = G.drainEvents(s);
   if (events.length) game.emit(events);
   game.bump();
@@ -153,6 +185,8 @@ function stopFrames(): void {
 
 /** Replace the whole state (erase, import, jump). The bridges resync on the next frame. */
 function replace(next: G.GameState): void {
+  heldSeconds = 0; // time held for the old state does not belong to the new one
+  heldWallMs = 0;
   G.drainEvents(next);
   game.replaceState(next);
   audioResync();
@@ -187,7 +221,7 @@ export function importCode(text: string): string | null {
 }
 
 export function exportCode(): string {
-  return G.exportSave(game.s, Date.now());
+  return G.exportSave(game.s, saveStamp());
 }
 
 function jump(point: G.JumpPoint): void {
@@ -287,7 +321,11 @@ export function boot(): void {
     } else {
       const away = hiddenAt ? (Date.now() - hiddenAt) / 1000 : 0;
       hiddenAt = 0;
-      catchUp(away);
+      if (game.ui.ceremony && away > 0) {
+        // Still mid-ceremony: the time away joins the held time and is applied when it ends.
+        heldSeconds += away;
+        heldWallMs += away * 1000;
+      } else catchUp(away);
       startFrames();
     }
   });

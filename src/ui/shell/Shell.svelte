@@ -216,7 +216,7 @@
     <Stage />
   </section>
 
-  <section class="score" aria-label="The music">
+  <section class="score" data-anchor="score" aria-label="The music">
     <div class="score-body" inert={scoreInert}>
       {#if intro}
         <Intro />

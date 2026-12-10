@@ -6,17 +6,50 @@
 // `true + lag`, and only the lag springs: a jump of D adds −D to the lag, which rolls to 0.
 // During a ceremony (ring out, rest, descent) the number holds still; afterwards it rolls.
 
-import { game } from '../game.svelte';
+import { game, type ReadoutOverride } from '../game.svelte';
 import { onFrame } from '../loop';
 import { Spring, springParams } from '../motion/spring';
 import { isReduced } from '../motion/reduced';
+import { count } from '../format';
+
+export interface ShownOverride {
+  html: string;
+  tone: 'overtone' | 'ink';
+  unit: string | null;
+}
 
 export const readout = {
   /** The value to show this frame. */
   shown: 0,
   /** Resonance per second right now (includes bowing). */
   rate: 0,
+  /** game.ui.readoutOverride, resolved for this frame (rolled number, escaped text), or null. */
+  over: null as ShownOverride | null,
 };
+
+const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+let ovSrc: ReadoutOverride | null = null;
+let ovSpring: Spring | null = null;
+
+function resolveOverride(dt: number): ShownOverride | null {
+  const o = game.ui.readoutOverride;
+  if (!o) {
+    ovSrc = null;
+    ovSpring = null;
+    return null;
+  }
+  const v = o.value;
+  if (typeof v === 'number' && Number.isFinite(v)) {
+    if (o !== ovSrc || !ovSpring) ovSpring = new Spring(0, springParams('number'), 1e-3);
+    if (ovSpring.target !== v) ovSpring.target = v;
+    if (isReduced()) ovSpring.snap(v);
+    else ovSpring.step(dt);
+  } else ovSpring = null;
+  ovSrc = o;
+  const html = ovSpring ? esc(o.prefix ?? '+') + count(Math.round(ovSpring.value)) : esc(o.text ?? '');
+  return { html, tone: o.tone === 'overtone' ? 'overtone' : 'ink', unit: o.unit ?? null };
+}
 
 let spring: Spring | null = null;
 let frozen: number | null = null;
@@ -49,4 +82,5 @@ onFrame((f) => {
   const v = real + spring.value;
   readout.shown = Math.max(0, v);
   readout.rate = f.rates.total;
+  readout.over = resolveOverride(dtReal);
 });
