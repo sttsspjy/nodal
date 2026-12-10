@@ -594,6 +594,7 @@
     transform: none;
   }
   .mk.is-lifted svg {
+    /* DESIGN 13.3: "the marker lifts to 18 px and gets a soft shadow" */
     filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.55));
   }
   .trk {
@@ -634,7 +635,9 @@
     font-weight: var(--w-medium);
     line-height: 1;
     color: var(--ink);
-    text-shadow: 0 0 3px var(--room), 0 0 2px var(--room);
+    /* a room-coloured halo so sand never cuts the digit (a stroke, not a shadow) */
+    -webkit-text-stroke: 3px rgb(from var(--room) r g b / 0.75);
+    paint-order: stroke fill;
     pointer-events: none;
     transition: transform var(--dur-snap) var(--ease-snap);
   }
@@ -657,7 +660,6 @@
     padding: 5px 9px 5px 8px;
     border-radius: 6px;
     background: rgb(from var(--room) r g b / 0.8);
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
     white-space: nowrap;
     font-size: 13px;
     line-height: 1;

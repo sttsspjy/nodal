@@ -231,7 +231,7 @@
     width: 100%;
     height: 40px;
     padding: 0 10px 0 6px;
-    border-radius: 7px;
+    border-radius: var(--r-row);
     text-align: left;
   }
   .tm-item:hover {

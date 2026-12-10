@@ -3,11 +3,16 @@
   // movements, a descent, and the first sound. Mounted by the shell at the app root, above
   // everything; it plays whatever `game.ui.ceremony` names and always ends with endCeremony().
   //
-  // Division of labour with the shell: the shell steps the score back (to ink-3, or out), keeps
-  // the Depth tab in view during a descent, shades the room from `roomDim`, and changes the light
-  // (`setLook` + the plate palette at 5.0 s of a Rest and 20 s of the finale). This layer owns the
-  // sound and the sand while a ceremony plays, and sets the words of the moment on top: the
-  // overtones gained in the readout's place, a movement's title card, the finale's chord and lines.
+  // Division of labour with the shell: the shell makes the score inert, keeps the Depth tab in
+  // view during a descent and shades the room from `roomDim`. This layer does the rest.
+  //
+  // How it draws: one fixed layer over the window. A veil in the room's colour (darkened with the
+  // room) dims everything except holes: always the plate; during a descent also the Depth tab's
+  // sounding line and readout, the subject. The score steps back to ink-3 (a ring-out, a descent)
+  // or out altogether (a Rest, the finale) without the shell having to know. The words of the
+  // moment are set on top: the overtones gained in the readout's place, a movement's title card,
+  // the finale's chord and lines. The light changes here too, on the ceremony's own clock
+  // (`setLook` + the plate palette at 5.0 s of a Rest, from 20 s of the finale).
   //
   // The bridges stand back during every ceremony but the finale; there they keep running, so the
   // finale re-asserts its chord and drive after them every frame. Nothing here needs a plate or
@@ -16,12 +21,14 @@
   import * as G from '../../game';
   import { game, type Ceremony, type CeremonyKind } from '../game.svelte';
   import { onFrame, frameRates } from '../loop';
+  import { setLook, type Look } from '../motion/look';
+  import { setPlateLook } from '../bridge/plate';
   import { SpringValue } from '../motion/spring';
   import { count } from '../format';
   import { descentShow } from './shared.svelte';
   import { PASSING, octavesLabel } from './copy';
   import {
-    Timeline, highestFirst, ringingOut, idleDrive, clamp01, plateBox, columnBox, readoutBox,
+    Timeline, highestFirst, ringingOut, idleDrive, clamp01, smooth, plateBox, columnBox, readoutBox,
     MOVEMENT_CARD, FINALE_COPY, type Box, type Voice,
   } from './ceremony';
 
@@ -43,6 +50,13 @@
   let plateAt = $state<Box | null>(null);
   let col = $state<Box>({ x: 0, y: 0, w: 0, h: 0 });
   let canSkip = $state(false);
+  let veilA = $state(0);
+  let veilMs = $state(400);
+  let holes = $state<{ x: number; y: number; w: number; h: number; r: number }[]>([]);
+  /** Phone: the tab bar's strip, which the ceremony takes over (the Skip sits there). */
+  let band = $state<Box | null>(null);
+  /** The veil darkens with the room, so the room's dimming reads through it. */
+  const veilFill = $derived(`color-mix(in srgb, var(--room), #000 ${(Math.max(0, -game.ui.roomDim) * 100).toFixed(1)}%)`);
 
   type Gain = { box: Box; font: number; dock: boolean; on: boolean; html: string };
   let gain = $state<Gain | null>(null);
@@ -65,6 +79,9 @@
   let hidden: Animation[] = [];
   let timers: number[] = [];
   let measureTick = 0;
+  let holeKind: 'plate' | 'descend' = 'plate';
+  /** 0 = the workshop's square plate, 1 = a disc or sphere; a Rest morphs between them. */
+  let holeRound = 1;
 
   const plate = () => game.plate;
   const audio = () => game.audio;
@@ -81,7 +98,8 @@
     const at = c?.startedAt;
     untrack(() => {
       if (c && at !== current?.startedAt) begin(c);
-      else if (!c && current && !leaving) external();
+      // ended by someone else (the safety timer); our own endGame() lets the coda play out
+      else if (!c && current && !leaving && !ended) external();
     });
   });
 
@@ -98,6 +116,10 @@
     cardStep = 0;
     fin = { entered: -1, title: false, p1: false, p2: false, button: false };
     plateHit = false;
+    holeKind = 'plate';
+    // The plate that is on screen now: during a Rest the engine has already moved on, so the
+    // workshop's square is still showing when the Earth begins.
+    holeRound = c.kind === 'rest' ? (game.s.movement === 2 ? 0 : 1) : game.s.movement === 1 ? 0 : 1;
     prevFocus = document.activeElement;
     kind = c.kind;
     tl = new Timeline(c.startedAt);
@@ -133,6 +155,8 @@
     tl?.stop();
     offFrame?.();
     offFrame = null;
+    veilMs = ms;
+    veilA = 0;
     if (gain) gain = { ...gain, on: false };
     showReadout(Math.min(ms, 600));
     if (cardStep > 0) cardStep = 3;
@@ -161,6 +185,9 @@
     leaving = false;
     gain = null;
     card = null;
+    holes = [];
+    band = null;
+    veilA = 0;
     const back = prevFocus as HTMLElement | null;
     prevFocus = null;
     const lost = !document.activeElement || document.activeElement === document.body;
@@ -210,12 +237,72 @@
   // ---------------------------------------------------------------------------------------------
   // Shared pieces
 
+  function veilTo(a: number, ms: number) {
+    veilMs = ms;
+    // two frames: the layer must be painted at 0 before the transition can run
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (!leaving) veilA = a;
+      }),
+    );
+  }
+
+  function holeFor(el: Element | null, padX: number, padY: number, r: number) {
+    if (!el) return null;
+    const b = el.getBoundingClientRect();
+    if (b.width < 2 || b.height < 2 || b.bottom < 0 || b.top > vh) return null;
+    return { x: b.left - padX, y: b.top - padY, w: b.width + 2 * padX, h: b.height + 2 * padY, r };
+  }
+
   function measure() {
     if (!kind) return;
     vw = window.innerWidth;
     vh = window.innerHeight;
-    plateAt = plateBox(game.plate);
-    col = columnBox(plateAt, phone);
+    const pb = plateBox(game.plate);
+    plateAt = pb;
+    col = columnBox(pb, phone);
+    const hs: { x: number; y: number; w: number; h: number; r: number }[] = [];
+    if (pb) {
+      const pad = pb.w < 120 ? 3 : 6;
+      const w = pb.w + 2 * pad;
+      // square (the machined corner) → disc, through the superellipse the plate itself morphs by
+      hs.push({ x: pb.x - pad, y: pb.y - pad, w, h: pb.h + 2 * pad, r: 3 + pad + (w / 2 - 3 - pad) * holeRound });
+    }
+    if (holeKind === 'descend') {
+      // the subject: the Depth tab's depth and sounding line, the readout, and the caption
+      // while it names a landmark
+      for (const el of document.querySelectorAll('[data-cer-hole]')) {
+        const h = holeFor(el, 14, 8, 12);
+        if (h) hs.push(h);
+      }
+      const ro = holeFor(document.querySelector('[data-anchor="readout"]'), 14, 8, 12);
+      if (ro) hs.push(ro);
+      if (game.ui.captionOverride) {
+        const cap = holeFor(document.querySelector('.stage .caption .cap-override'), 12, 8, 12);
+        if (cap) hs.push(cap);
+      }
+    }
+    holes = hs;
+    const tb = phone ? document.querySelector('.tabbar')?.getBoundingClientRect() : null;
+    band = tb && tb.height > 0 && tb.top < vh ? { x: tb.left, y: tb.top, w: tb.width, h: tb.height } : null;
+  }
+
+  /** The movement's light changes: tokens and plate palette together (DESIGN 2.3, 13.5, 13.6). */
+  function changeLight(look: Look, ms: number) {
+    if (reduced || ms <= 0) {
+      // Reduced motion: the light changes inside a 400 ms dip of the whole page.
+      document.querySelector<HTMLElement>('.app')?.animate([{ opacity: 1 }, { opacity: 0.15, offset: 0.5 }, { opacity: 1 }], {
+        duration: 400,
+        easing: 'ease-in-out',
+      });
+      later(200, () => {
+        setLook(look, 0);
+        setPlateLook(look, 0);
+      });
+      return;
+    }
+    setLook(look, ms);
+    setPlateLook(look, ms);
   }
 
   /** The readout (or, on a phone with the plate docked, the dock's readout) steps aside. */
@@ -276,6 +363,9 @@
     const d0 = idleDrive(snapTotal);
     label = 'Letting it ring out';
     game.announce('Letting it ring out.');
+    veilTo(0.58, reduced ? 200 : 400);
+    // On a phone the plate comes back to full size: its sweep is half the moment.
+    scrollHome();
     let swept = false;
     let silent = false;
     let told = false;
@@ -328,15 +418,23 @@
     const d0 = idleDrive(snapTotal);
     label = mv === 2 ? 'The workshop rests' : 'The Earth rests';
     game.announce(def.rested);
+    // The whole column fades out, not to ink-3: the movement is over.
+    veilTo(1, reduced ? 400 : 600);
     scrollHome();
     let morphed = false;
+    let morphAt = 0;
     let silent = false;
-    const morph = () => {
+    const morph = (ms: number) => {
       if (morphed) return;
       morphed = true;
-      // The light changes in the shell at the same moment (setLook + plate palette, 2.4 s).
+      morphAt = tl?.t ?? 5;
       plate()?.setFigure(G.currentFigure(game.s), { ms: 2400 });
       plate()?.setDrive(0.3);
+      changeLight(def.look, ms);
+      if (reduced || ms <= 0) {
+        holeRound = 1;
+        measure();
+      }
     };
     tl!.every((t) => {
       if (t < 4.2) audio()?.setVoices(ringingOut(ordered, t, 0, 2.2, 0.7));
@@ -345,8 +443,13 @@
         audio()?.setVoices([]);
       }
       if (!morphed) plate()?.setDrive(d0 * Math.exp(-t / 1.8));
+      else if (holeRound < 1) {
+        // the hole in the veil rounds with the plate: square → superellipse → disc
+        holeRound = smooth((t - morphAt) / 2.4);
+        measure();
+      }
     });
-    tl!.at(5.0, morph);
+    tl!.at(5.0, () => morph(2400));
     tl!.at(7.4, () => {
       card = def;
       cardStep = 1;
@@ -362,7 +465,7 @@
     });
     finish = () => {
       audio()?.setVoices([]);
-      morph();
+      morph(reduced ? 0 : 900);
     };
   }
 
@@ -393,6 +496,11 @@
     descentShow.to = to;
     descentShow.depth = from;
     descentShow.active = true;
+    // The score fades to ink-3 except the subject (the shell switches to the Depth tab first).
+    holeKind = 'descend';
+    veilTo(0.58, reduced ? 200 : 400);
+    later(140, measure);
+    later(420, measure);
     // The voices ring out fast; then the floor of the sound drops an octave at a time.
     audio()?.setVoices([]);
 
@@ -425,6 +533,7 @@
           audio()?.cue('unlock');
           game.ui.captionOverride = { title: PASSING[L], lamp: true };
           game.announce(PASSING[L]);
+          later(60, measure);
         }
       }
     });
@@ -464,6 +573,7 @@
   function finale() {
     label = FINALE_COPY.title;
     plateHit = true;
+    veilTo(1, reduced ? 400 : 1200);
     scrollHome();
     audio()?.cue('finale');
     game.announce('The first sound.');
@@ -511,7 +621,14 @@
         fin = { ...fin, entered: i };
       });
     });
-    // 20-28 s: the light warms to the finale palette (the shell does it, on the same clock).
+    // 20-28 s: starlight warms to 3000 K, the colour of the lamp the game began with.
+    let warmed = false;
+    const warm = (ms: number) => {
+      if (warmed) return;
+      warmed = true;
+      changeLight('finale', ms);
+    };
+    tl!.at(20, () => warm(8000));
     tl!.at(28, () => (fin = { ...fin, title: true }));
     tl!.at(32, () => (fin = { ...fin, p1: true }));
     tl!.at(36, () => (fin = { ...fin, p2: true }));
@@ -520,6 +637,7 @@
       void tick().then(() => keepBtn?.focus({ preventScroll: true }));
     });
     finish = () => {
+      warm(reduced ? 0 : 1200);
       audio()?.setVoices(full);
       if (!figure) plate()?.setFigure({ shape: 'sphere', m: 16, n: 16 }, { ms: 1800 });
       plate()?.setDrive(idleDrive(frameRates().total));
@@ -608,8 +726,26 @@
       ? `left:${col.x}px;top:${col.y}px;width:${col.w}px;`
       : `left:${col.x}px;top:${centreY}px;width:${blockW}px;transform:translateY(-50%);`,
   );
+  /**
+   * Where "Skip" sits: in the gutter beside the plate's lower right corner on a desktop; on a
+   * phone just under the plate, right-aligned (the caption's right side is empty there).
+   */
+  const skipStyle = $derived.by(() => {
+    const p = plateAt;
+    if (phone) {
+      // in the tab bar's place, which the ceremony has taken over
+      const b = band;
+      return b
+        ? `left:50%;top:${b.y + 10}px;transform:translateX(-50%);`
+        : `left:50%;bottom:calc(10px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);`;
+    }
+    if (!p) return 'right:40px;bottom:20px;';
+    const gap = col.x - (p.x + p.w);
+    if (gap >= 48) return `left:${p.x + p.w + gap / 2}px;top:${p.y + p.h - 44}px;transform:translateX(-50%);`;
+    return `right:${Math.max(6, vw - (p.x + p.w) - 8)}px;top:${Math.min(vh - 120, p.y + p.h + 2)}px;`;
+  });
   // "8 : 9 : … : 16" fills the column at most, serif 40 on a desktop.
-  const ratioSize = $derived(Math.max(18, Math.min(phone ? 30 : 40, (blockW - 4) / 13.6)));
+  const ratioSize = $derived(Math.max(18, Math.min(phone ? 30 : 40, (blockW - 4) / 15.2)));
 </script>
 
 {#if kind}
@@ -624,6 +760,35 @@
     aria-label={label}
     tabindex="-1"
   >
+    <svg
+      class="veil"
+      width={vw}
+      height={vh}
+      viewBox="0 0 {vw} {vh}"
+      style:opacity={veilA}
+      style:transition-duration="{veilMs}ms"
+      aria-hidden="true"
+    >
+      <defs>
+        <!-- The holes' edges are feathered so the veil never draws a line of its own. -->
+        <filter id="nd-cer-feather" filterUnits="userSpaceOnUse" x="0" y="0" width={vw} height={vh}>
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <mask id="nd-cer-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={vw} height={vh}>
+          <rect width={vw} height={vh} fill="#fff" />
+          <g filter="url(#nd-cer-feather)">
+            {#each holes as h, i (i)}<rect x={h.x} y={h.y} width={h.w} height={h.h} rx={h.r} fill="#000" />{/each}
+          </g>
+        </mask>
+      </defs>
+      <rect class="veil-fill" width={vw} height={vh} mask="url(#nd-cer-mask)" style:fill={veilFill} />
+    </svg>
+
+    {#if band}
+      <!-- Phone: the tab bar steps aside while the ceremony plays. -->
+      <i class="band" style:left="{band.x}px" style:top="{band.y}px" style:width="{band.w}px" style:height="{band.h}px" style:background={veilFill} style:opacity={veilA > 0 ? 1 : 0}></i>
+    {/if}
+
     <!-- Catches the tap that skips; in the finale the plate stays playable through it. -->
     <svg class="hit" width={vw} height={vh} aria-hidden="true">
       <!-- svelte-ignore a11y_no_static_element_interactions (Space, Enter, Escape and the Skip button do the same) -->
@@ -659,7 +824,7 @@
       <div class="fin" style={blockStyle}>
         <p class="fin-ratio" style:font-size="{ratioSize}px" aria-label="8 : 9 : 10 : 11 : 12 : 13 : 14 : 15 : 16">
           {#each SERIES as k, i (k)}<span class="fin-k" class:is-in={fin.entered >= i} class:is-lit={fin.entered === i}
-              >{#if i > 0}<span class="fin-colon">&#8202;:&#8202;</span>{/if}<span class="fin-n">{k}</span></span
+              >{#if i > 0}<span class="fin-colon">&#8201;:&#8201;</span>{/if}<span class="fin-n">{k}</span></span
             >{/each}
         </p>
         <div class="fin-words" aria-live="polite">
@@ -676,7 +841,10 @@
     {/if}
 
     {#if canSkip}
-      <button type="button" class="skip text-btn" onclick={skip}>Skip</button>
+      <!-- Beside the plate's lower corner, in the gutter, so it never lies over the score's words. -->
+      <div class="skip-at" style={skipStyle}>
+        <button type="button" class="skip text-btn" onclick={skip}>Skip</button>
+      </div>
     {/if}
   </div>
 {/if}
@@ -688,6 +856,21 @@
     z-index: var(--z-ceremony);
     pointer-events: none;
     outline: none;
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    transition-property: opacity;
+    transition-timing-function: linear;
+    will-change: opacity;
+  }
+  .veil-fill {
+    /* the same curve as the shell's room shade, so the dimming reads through the veil */
+    transition: fill 1500ms ease-in-out;
+  }
+  .band {
+    position: absolute;
+    transition: opacity 400ms linear, background-color 1500ms ease-in-out;
   }
   .hit {
     position: absolute;
@@ -838,7 +1021,7 @@
     transition-duration: 200ms;
   }
   .fin-colon {
-    color: var(--c-locked);
+    color: var(--c-text-muted);
   }
   .fin-words {
     margin-top: 34px;
@@ -912,19 +1095,16 @@
     transition: none;
   }
 
-  .skip {
+  .skip-at {
     position: absolute;
-    right: var(--gutter);
-    bottom: 22px;
-    pointer-events: auto;
-    padding: 12px 6px;
     animation: nd-skip-in 600ms linear;
   }
-  .is-phone .skip {
-    right: 16px;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  .skip {
+    pointer-events: auto;
+    min-height: var(--hit);
+    padding: 0 8px;
   }
-  .is-reduced .skip {
+  .is-reduced .skip-at {
     animation: none;
   }
   @keyframes nd-skip-in {

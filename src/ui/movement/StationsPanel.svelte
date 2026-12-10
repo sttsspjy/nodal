@@ -378,7 +378,7 @@
     font-weight: var(--w-medium);
     color: var(--lamp);
     letter-spacing: var(--track-small);
-    border-radius: 6px;
+    border-radius: var(--r-row);
   }
   .sr-move:hover {
     color: color-mix(in oklab, var(--lamp), white 14%);

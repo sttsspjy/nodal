@@ -55,7 +55,8 @@
   const deepest = $derived(Math.max(view.depth, view.reachable, shown));
   const D = $derived(game.s.ended || deepest > 58 ? Math.max(60, Math.ceil((deepest + 6) / 4) * 4) : 60);
   let budget = $state(276);
-  const PX = $derived(Math.min(4.6, Math.max(144, Math.min(276, budget)) / D));
+  // never under 1.6 px an octave, so middle C and the Sun keep a row each when the line runs deep
+  const PX = $derived(Math.min(4.6, Math.max(1.6, Math.max(144, Math.min(276, budget)) / D)));
   let dpEl: HTMLDivElement | undefined = $state();
   let headEl: HTMLDivElement | undefined = $state();
   let firstEl: HTMLDivElement | undefined = $state();
@@ -95,7 +96,7 @@
         passed: shown >= m.depth - 1e-6,
         voiceDot: m.voice ? !!revealed[m.voice] : false,
         // the lamp number takes the gutter when the player is this close to a landmark
-        hideNum: Math.abs(shown - m.depth) * PX < 13,
+        hideNum: Math.abs(shown - m.depth) * PX < 16,
       };
     }),
   );
@@ -142,15 +143,15 @@
 </script>
 
 <div class="dp" class:is-descending={descending} bind:this={dpEl}>
-  <div class="dp-head" bind:this={headEl}>
+  <div class="dp-head" bind:this={headEl} data-cer-hole>
     <p class="dp-depth">
       <span class="dp-num num">{shownInt}</span><span class="dp-unit">{octavesLabel(shownInt)} below middle C</span>
     </p>
-    <p class="dp-hz"><span class="num">{@html hzNow.html}</span><span class="dp-dot" aria-hidden="true">·</span><span class="dp-period">{periodNow}</span></p>
+    <p class="dp-hz"><span class="num">{@html hzNow.html}</span><span class="dp-dot" aria-hidden="true">·</span><span class="dp-period">{@html periodNow}</span></p>
     {#if goal}<p class="dp-goal">{goal.label}</p>{/if}
   </div>
 
-  <div class="sounding" style:height="{H}px" role="img" aria-label={label}>
+  <div class="sounding" style:height="{H}px" role="img" aria-label={label} data-cer-hole>
     <i class="sd-line" style:top="{y(0)}px" style:height="{y(D) - y(0)}px"></i>
     {#each ticks as d (d)}<i class="sd-tick" style:top="{y(d)}px"></i>{/each}
 
@@ -160,7 +161,7 @@
       <p class="sd-row" class:is-ahead={!m.passed} style:top="{y(m.depth)}px">
         <span class="sd-name">{#if m.voiceDot}<i class="vdot" aria-hidden="true"></i>{/if}{m.name}</span>
         <span class="sd-hz num">{@html m.hz.html}</span>
-        <span class="sd-per">{m.period}</span>
+        <span class="sd-per">{@html m.period}</span>
       </p>
     {/each}
 
@@ -170,7 +171,6 @@
     {/if}
 
     <i class="sd-end" style:top="{y(D)}px"></i>
-    {#if D > 60}<span class="sd-deep" style:top="{y(D)}px">deeper than anything known</span>{/if}
 
     <i class="sd-you" style:top="{y(shown)}px"></i>
     <span class="sd-you-n num" style:top="{y(shown)}px">{shownInt}</span>
@@ -267,17 +267,6 @@
     font-style: italic;
     font-size: var(--t-title);
     color: var(--c-text-muted);
-  }
-  /* During a descent the sounding line and the depth are the subject; the rest steps back. */
-  .first,
-  .descent,
-  .dp-foot {
-    transition: opacity 400ms linear;
-  }
-  .is-descending .first,
-  .is-descending .descent,
-  .is-descending .dp-foot {
-    opacity: 0.4;
   }
   .dp-hz {
     margin-top: 10px;
@@ -393,15 +382,6 @@
     border-top: 1px solid var(--ink-3);
     border-bottom: 1px solid var(--ink-3);
   }
-  .sd-deep {
-    left: 64px;
-    transform: translateY(-50%);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 13px;
-    color: var(--c-text-muted);
-    white-space: nowrap;
-  }
   .sd-you {
     left: 40px;
     width: 9px;
@@ -409,7 +389,8 @@
     margin-top: -4.5px;
     border-radius: 50%;
     background: var(--lamp);
-    box-shadow: 0 0 0 4px rgb(from var(--lamp) r g b / 0.14);
+    /* a halo drawn as an outline, not a shadow (DESIGN 11) */
+    outline: 4px solid rgb(from var(--lamp) r g b / 0.14);
   }
   .sd-you-n {
     right: calc(100% - 30px);
@@ -551,7 +532,6 @@
     position: relative;
     height: 2px;
     margin-top: 8px;
-    border-radius: 1px;
     background: var(--c-rule);
     overflow: hidden;
   }
@@ -619,8 +599,7 @@
     .sd-per {
       display: none;
     }
-    .sd-reach-l,
-    .sd-deep {
+    .sd-reach-l {
       left: 58px;
     }
     .first {

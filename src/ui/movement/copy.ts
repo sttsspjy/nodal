@@ -134,7 +134,8 @@ const YEAR = 365.25 * 86400;
 /**
  * The human handle on a frequency: "every 4 minutes", "every 33 years", "every 17 million years";
  * at a cycle a second or faster, "261 cycles a second". `sig` significant figures (2 on the
- * landmark rows, 3 in the header), whole numbers below 10.
+ * landmark rows, 3 in the header), whole numbers below 10. Returns HTML: past a thousand billion
+ * years it is "every 4.9 × 10<sup>21</sup> years".
  */
 export function periodWords(hz: number, sig = 2): string {
   if (!(hz > 0) || !Number.isFinite(hz)) return '';
@@ -150,7 +151,14 @@ export function periodWords(hz: number, sig = 2): string {
   else if (sec < 1.5 * YEAR) [u, one, many] = [86400, 'day', 'days'];
   else if (sec < 1e6 * YEAR) [u, one, many] = [YEAR, 'year', 'years'];
   else if (sec < 1e9 * YEAR) [u, one, many] = [YEAR * 1e6, 'million years', 'million years'];
-  else [u, one, many] = [YEAR * 1e9, 'billion years', 'billion years'];
+  else if (sec < 1e12 * YEAR) [u, one, many] = [YEAR * 1e9, 'billion years', 'billion years'];
+  else {
+    // Past a thousand billion years the words stop helping: years in powers of ten (HTML).
+    const y = sec / YEAR;
+    const e = Math.floor(Math.log10(y));
+    const m = (y / Math.pow(10, e)).toFixed(1);
+    return `every ${m} × 10<sup>${e}</sup> years`;
+  }
   const v = sec / u;
   const n = v < 10 ? Math.max(1, Math.round(v)) : Number(v.toPrecision(sig));
   const t = n >= 1000 ? Math.round(n).toLocaleString('en-US') : String(n);
