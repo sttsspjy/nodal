@@ -156,9 +156,14 @@
     const earned = game.s.runEarned >= r.runEarned;
     items.push({ html: `Earn ${num(r.runEarned)} in one run`, done: earned, progress: earned ? undefined : r.progress });
     const next = (movement + 1) as M;
+    // In the workshop the checklist waits until it means something (the bell has been heard, or
+    // the player has rung out once); before that the movement's one-line teaser is enough.
+    // On Earth it is the movement's whole goal, so it shows from the start.
+    const near = movement !== 1 || game.s.voices[r.voice].revealed || game.s.stats.ringOuts > 0;
     return {
       next,
       ready: pv.canRest,
+      near,
       items,
       readyLine: movement === 1 ? 'The workshop can rest. The Earth is next.' : 'The Earth can rest. The sky is next.',
     };
@@ -297,7 +302,7 @@
             >
           {/if}
         </div>
-        {#if !rest.ready}
+        {#if !rest.ready && rest.near}
           <ul class="checks">
             {#each rest.items as c, i (i)}
               <li class:done={c.done}>

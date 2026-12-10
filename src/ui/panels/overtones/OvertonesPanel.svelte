@@ -384,7 +384,7 @@
             Buy for <span class="nd-num">{countText(shown.cost)}</span><span class="unit">&nbsp;{shown.cost === 1 ? 'overtone' : 'overtones'}</span>
           </button>
         {:else if shown.status === 'available'}
-          <span class="short-by"><span class="nd-num">{countText(shown.cost - overtones)}</span> more<span class="unit"> {shown.cost - overtones === 1 ? 'overtone' : 'overtones'}</span></span>
+          <span class="short-by"><span class="nd-num">{countText(shown.cost - overtones)}</span> more{' '}<span class="unit">{shown.cost - overtones === 1 ? 'overtone' : 'overtones'}</span></span>
         {/if}
       </div>
     </div>
