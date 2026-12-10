@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-movement="1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nodal: design mock, main screen</title>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- The stage: the plate and its caption. Nothing ever sits on top of the plate. -->
+  <section class="stage" aria-label="The plate">
+    <div class="plate-wrap">
+      <canvas class="plate" id="plate" role="img"
+        aria-label="A steel plate. Sand lies along the nodal lines of mode (3, 5): a ring around the centre, crossed by two lines."></canvas>
+    </div>
+    <div class="caption">
+      <div>
+        <p class="cap-title">Mode (3, 5)</p>
+        <p class="cap-sub">Figure 5. Everything <span class="num">×8</span></p>
+      </div>
+      <div>
+        <p class="cap-title chord-name">Harmonic seventh</p>
+        <p class="cap-sub"><span class="ratio">4 : 5 : 6 : 7</span>&ensp;Everything <span class="num">×2.4</span></p>
+      </div>
+      <button class="mode-btn" style="--p: 0.39" aria-label="Find mode (3, 7). Costs 3.20 M resonance. You have 39 percent.">
+        <canvas class="next-fig" id="nextfig" aria-hidden="true"></canvas>
+        <span class="mode-btn-label">Find mode (3, 7)</span>
+        <span class="mode-btn-cost num">3.20<span class="sfx">M</span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- The score: what you hear and what you can add to it. -->
+  <section class="score" aria-label="The music">
+    <header class="movement">
+      <h1>I. The workshop</h1>
+      <span class="tempo">moderato</span>
+      <button class="text-btn" data-tab="settings">Settings</button>
+    </header>
+
+    <div class="readout" aria-live="off">
+      <p class="res num" aria-label="1,248,906 resonance">1,248,906</p>
+      <p class="rate"><span class="unit">resonance</span><span class="num">+38.6<span class="sfx">K</span> per second</span></p>
+    </div>
+
+    <div class="seg tabs" role="tablist" style="--n: 4; --i: 0">
+      <span class="seg-pill" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" data-tab="voices">Voices</button>
+      <button role="tab" aria-selected="false" data-tab="tuning">Tuning</button>
+      <button role="tab" aria-selected="false" data-tab="overtones">Overtones</button>
+      <button role="tab" aria-selected="false" data-tab="figures">Figures<span class="badge" aria-label="1 new"></span></button>
+    </div>
+
+    <div class="panel" id="panel-voices" data-panel="voices">
+    <div class="list-head">
+      <p>6 of 15 voices heard</p>
+      <div class="seg" role="group" aria-label="Buy amount" style="--n: 3; --i: 0">
+        <span class="seg-pill" aria-hidden="true"></span>
+        <button aria-pressed="true" class="num">×1</button>
+        <button aria-pressed="false" class="num">×10</button>
+        <button aria-pressed="false">Max</button>
+      </div>
+    </div>
+
+    <div class="group" role="list" aria-label="Movement I voices">
+      <div class="voice is-affordable" role="listitem">
+        <button class="voice-btn" aria-label="Buy 1 tuning fork for 18.2 K">
+          <span class="v-ratio frac">1/1</span>
+          <span class="v-name">Tuning fork<span class="dyn" title="11% of the hum">mp</span></span>
+          <span class="v-sub num">440 Hz, 4.25<span class="sfx">K</span> per second</span>
+          <span class="v-owned num">48</span>
+          <span class="v-cost num">18.2<span class="sfx">K</span></span>
+        </button>
+      </div>
+      <div class="voice is-affordable" role="listitem">
+        <button class="voice-btn" aria-label="Buy 1 wine glass for 96.4 K">
+          <span class="v-ratio frac">3/2</span>
+          <span class="v-name">Wine glass<span class="dyn" title="36% of the hum">f</span></span>
+          <span class="v-sub num">660 Hz, 13.9<span class="sfx">K</span> per second</span>
+          <span class="v-owned num">31</span>
+          <span class="v-cost num">96.4<span class="sfx">K</span></span>
+        </button>
+      </div>
+      <div class="voice is-affordable" role="listitem">
+        <button class="voice-btn" aria-label="Buy 1 monochord for 341 K">
+          <span class="v-ratio frac">5/4</span>
+          <span class="v-name">Monochord<span class="dyn" title="26% of the hum">mf</span></span>
+          <span class="v-sub num">550 Hz, 10.0<span class="sfx">K</span> per second</span>
+          <span class="v-owned num">22</span>
+          <span class="v-cost num">341<span class="sfx">K</span></span>
+        </button>
+      </div>
+      <div class="voice is-affordable" role="listitem">
+        <button class="voice-btn" aria-label="Buy 1 singing bowl for 1.06 M">
+          <span class="v-ratio frac">7/4</span>
+          <span class="v-name">Singing bowl<span class="dyn" title="19% of the hum">mf</span></span>
+          <span class="v-sub num">770 Hz, 7.33<span class="sfx">K</span> per second</span>
+          <span class="v-owned num">12</span>
+          <span class="v-cost num">1.06<span class="sfx">M</span></span>
+        </button>
+      </div>
+      <div class="voice" role="listitem">
+        <button class="voice-btn" aria-label="Organ pipe, 4.10 M, affordable in 1 minute 14 seconds">
+          <span class="v-ratio frac">2/1</span>
+          <span class="v-name">Organ pipe<span class="dyn" title="5% of the hum">p</span></span>
+          <span class="v-sub num">880 Hz, 1.93<span class="sfx">K</span> per second</span>
+          <span class="v-owned num">5</span>
+          <span class="v-cost num">4.10<span class="sfx">M</span></span>
+          <span class="v-wait num">in 1m 14s</span>
+        </button>
+      </div>
+      <div class="voice is-new" role="listitem">
+        <button class="voice-btn" aria-label="New: bronze bell, 22.5 M, affordable in 9 minutes">
+          <span class="v-ratio frac" aria-label="untuned">&ndash;</span>
+          <span class="v-name">Bronze bell</span>
+          <span class="v-sub">Its hum sounds an octave below its strike.</span>
+          <span class="v-owned num">0</span>
+          <span class="v-cost num">22.5<span class="sfx">M</span></span>
+          <span class="v-wait num">in 9m 11s</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="locked" aria-label="Movement II, locked">
+      <div class="locked-btn">
+        <span class="lk-num">II</span>
+        <span class="lk-name">The Earth</span>
+        <span class="lk-sub">Five voices, from 40 Hz to a few millihertz.</span>
+      </div>
+    </div>
+
+    <div class="ring-out">
+      <div>
+        <p class="ro-title"><span class="num">14</span> overtones are ready</p>
+        <p class="ro-sub">Every voice falls silent. Figures, chords and overtones stay.</p>
+      </div>
+      <button class="btn-bronze">Let it ring out</button>
+    </div>
+    </div>
+    <!-- Tuning: the chord you built, and a monochord string per voice -->
+    <div class="panel" id="panel-tuning" data-panel="tuning" hidden>
+      <div class="chord">
+        <div class="chord-top">
+          <p class="chord-ratio" aria-label="4 to 5 to 6 to 7">4 : 5 : 6 : 7</p>
+          <div class="chord-meta">
+            <p class="chord-title">Harmonic seventh</p>
+            <p class="cap-sub">Everything <span class="num">×2.4</span>. Found just now.</p>
+          </div>
+        </div>
+        <svg class="chord-wave" id="chordwave" viewBox="0 0 520 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <p class="wave-note">The chord repeats <span class="num">110</span> times a second. Shorter repeats sound sweeter.</p>
+      </div>
+
+      <div class="frets" id="frets" role="group" aria-label="Tuning, relative to the tuning fork">
+        <div class="fret-scale" aria-hidden="true"></div>
+        <div class="fret-row" data-ratio="1/1"><span class="f-name">Tuning fork</span><span class="f-string"></span><span class="f-val frac">1/1</span></div>
+        <div class="fret-row" data-ratio="3/2"><span class="f-name">Wine glass</span><span class="f-string"></span><span class="f-val frac">3/2</span></div>
+        <div class="fret-row" data-ratio="5/4"><span class="f-name">Monochord</span><span class="f-string"></span><span class="f-val frac">5/4</span></div>
+        <div class="fret-row" data-ratio="7/4"><span class="f-name">Singing bowl</span><span class="f-string"></span><span class="f-val frac">7/4</span></div>
+        <div class="fret-row" data-ratio="2/1"><span class="f-name">Organ pipe</span><span class="f-string"></span><span class="f-val frac">2/1</span></div>
+        <div class="fret-row is-untuned" data-ratio=""><span class="f-name">Bronze bell</span><span class="f-string"></span><span class="f-val">Own a bell to tune it.</span></div>
+      </div>
+
+      <div class="found">
+        <p class="found-head"><span>Chords found</span><span class="num">4 of 12</span></p>
+        <ul class="found-list">
+          <li><span class="fl-name">Octave</span><span class="fl-ratio">1 : 2</span></li>
+          <li><span class="fl-name">Fifth</span><span class="fl-ratio">2 : 3</span></li>
+          <li><span class="fl-name">Major triad</span><span class="fl-ratio">4 : 5 : 6</span></li>
+          <li class="is-new"><span class="fl-name">Harmonic seventh</span><span class="fl-ratio">4 : 5 : 6 : 7</span></li>
+          <li class="is-unknown"><span class="fl-name">A chord of three voices</span><span class="fl-ratio">? : ? : ?</span></li>
+          <li class="is-unknown"><span class="fl-name">A chord of five voices</span><span class="fl-ratio">? : ? : ? : ? : ?</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Overtones: the harmonic series as a ladder, spaced by real pitch on the left -->
+    <div class="panel" id="panel-overtones" data-panel="overtones" hidden>
+      <div class="ot-head">
+        <p class="ot-count"><span class="num">9</span> overtones</p>
+        <p class="cap-sub">Each harmonic is yours for good. Letting the workshop ring out now adds <span class="num">14</span>.</p>
+      </div>
+      <div class="ladder">
+        <svg class="fan" id="fan" aria-hidden="true"></svg>
+        <ol class="rungs" id="rungs" reversed>
+          <li class="rung is-locked" data-n="12"><span class="r-n num">12</span><svg class="r-mode"></svg><span class="r-name">Twelfth harmonic</span><span class="r-sub">Needs the sixth.</span><span class="r-cost">20</span></li>
+          <li class="rung is-locked" data-n="11"><span class="r-n num">11</span><svg class="r-mode"></svg><span class="r-name">Eleventh harmonic</span><span class="r-sub">Sounds only on Earth.</span><span class="r-cost"></span></li>
+          <li class="rung" data-n="10"><span class="r-n num">10</span><svg class="r-mode"></svg><span class="r-name">Tenth harmonic</span><span class="r-sub">Your bow rings on for 10 s after you let go.</span><span class="r-cost">15</span></li>
+          <li class="rung is-affordable" data-n="9"><span class="r-n num">9</span><svg class="r-mode"></svg><span class="r-name">Ninth harmonic</span><span class="r-sub">Chords give half as much again.</span><span class="r-cost">9</span></li>
+          <li class="rung is-affordable" data-n="8"><span class="r-n num">8</span><svg class="r-mode"></svg><span class="r-name">Eighth harmonic</span><span class="r-sub">Every voice twice as strong, again.</span><span class="r-cost">7</span></li>
+          <li class="rung is-owned" data-n="7"><span class="r-n num">7</span><svg class="r-mode"></svg><span class="r-name">Seventh harmonic</span><span class="r-sub">Tune to <span class="frac">7/4</span> and <span class="frac">7/6</span>.</span><span class="r-cost"></span></li>
+          <li class="rung is-affordable" data-n="6"><span class="r-n num">6</span><svg class="r-mode"></svg><span class="r-name">Sixth harmonic</span><span class="r-sub">Modes cost half.</span><span class="r-cost">5</span></li>
+          <li class="rung is-owned" data-n="5"><span class="r-n num">5</span><svg class="r-mode"></svg><span class="r-name">Fifth harmonic</span><span class="r-sub">Tune to <span class="frac">5/4</span>, <span class="frac">5/3</span> and <span class="frac">8/5</span>.</span><span class="r-cost"></span></li>
+          <li class="rung is-owned" data-n="4"><span class="r-n num">4</span><svg class="r-mode"></svg><span class="r-name">Fourth harmonic</span><span class="r-sub">The plate rings while you are away, up to 8 h.</span><span class="r-cost"></span></li>
+          <li class="rung is-owned" data-n="3"><span class="r-n num">3</span><svg class="r-mode"></svg><span class="r-name">Third harmonic</span><span class="r-sub">Your bow draws three times as much.</span><span class="r-cost"></span></li>
+          <li class="rung is-owned" data-n="2"><span class="r-n num">2</span><svg class="r-mode"></svg><span class="r-name">Second harmonic</span><span class="r-sub">Every voice twice as strong.</span><span class="r-cost"></span></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Figures: every figure the sand has drawn -->
+    <div class="panel" id="panel-figures" data-panel="figures" hidden>
+      <div class="fig-head">
+        <p class="cap-title">The square plate</p>
+        <p class="cap-sub"><span class="num">5 of 20</span> figures drawn. Chladni published the first of these in 1787.</p>
+      </div>
+      <ol class="book" id="book"></ol>
+    </div>
+
+    <!-- Settings -->
+    <div class="panel" id="panel-settings" data-panel="settings" hidden>
+      <div class="set-head"><p class="cap-title">Settings</p><button class="text-btn">Done</button></div>
+      <ul class="settings">
+        <li><span class="s-label">Sound</span><button class="switch" role="switch" aria-checked="true" aria-label="Sound"><i></i></button></li>
+        <li><span class="s-label">Volume</span><span class="slider" style="--v: 0.7" role="slider" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Volume" tabindex="0"><i></i></span></li>
+        <li><span class="s-label">Reduce motion</span>
+          <div class="seg" style="--n: 3; --i: 0; width: 210px" role="group" aria-label="Reduce motion"><span class="seg-pill" aria-hidden="true"></span><button aria-pressed="true">System</button><button aria-pressed="false">On</button><button aria-pressed="false">Off</button></div></li>
+        <li class="s-stack"><span class="s-label">Save</span><span class="s-note">Saved on this device <span class="num">12</span> seconds ago. A save code moves your progress to another browser.</span>
+          <span class="s-actions"><button class="btn-quiet">Copy save code</button><button class="btn-quiet">Paste a save code</button></span></li>
+        <li class="s-stack"><span class="s-label">Start over</span><span class="s-note">Erases every voice, figure, chord and overtone. This cannot be undone.</span>
+          <span class="s-actions"><button class="btn-danger">Erase this save</button></span></li>
+      </ul>
+      <p class="colophon">Nodal. Sand on the still lines, since 1787.</p>
+    </div>
+
+    <!-- Sheets: rise over the score column, never over the plate -->
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="sheet" id="sheet-offline" data-sheet="offline" hidden role="dialog" aria-labelledby="off-t">
+      <p class="sheet-kicker num">6h 12m away</p>
+      <h2 class="sheet-title" id="off-t">The plate kept ringing</h2>
+      <p class="sheet-big num">+1.42<span class="sfx">B</span></p>
+      <p class="sheet-body">resonance, gathered at half strength while you were gone. The plate stops counting after 8 hours.</p>
+      <p class="sheet-fact">A struck tuning fork can ring for over a minute. Your workshop managed six hours.</p>
+      <div class="sheet-actions"><button class="btn-lamp">Back to the plate</button></div>
+    </div>
+
+    <div class="sheet" id="sheet-ringout" data-sheet="ringout" hidden role="dialog" aria-labelledby="ro-t">
+      <h2 class="sheet-title" id="ro-t">Let it ring out?</h2>
+      <p class="sheet-body">Every voice falls silent and the sand comes to rest. The workshop starts again from one tuning fork.</p>
+      <dl class="ro-keep">
+        <div><dt>You gain</dt><dd class="ro-gain"><span class="num">+14</span> overtones</dd></div>
+        <div><dt>You keep</dt><dd>5 figures, 4 chords, 7 harmonics</dd></div>
+        <div><dt>You lose</dt><dd>1.25<span class="sfx">M</span> resonance, 118 voices, mode (3, 5)</dd></div>
+      </dl>
+      <p class="sheet-fact">A large bell can hum for minutes after the strike. The hum is the last partial to fade.</p>
+      <div class="sheet-actions"><button class="btn-quiet">Not yet</button><button class="btn-bronze-fill">Let it ring out</button></div>
+    </div>
+  </section>
+
+  <nav class="tabbar" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v8a3 3 0 0 0 6 0V3M12 14v7"/></svg>Voices</button>
+    <button role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="tab-liss"/></svg>Tuning</button>
+    <button role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="tab-string"/></svg>Overtones</button>
+    <button role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M3.5 3.5l17 17M20.5 3.5l-17 17"/><circle cx="12" cy="12" r="4.2"/></svg>Figures</button>
+  </nav>
+</div>
+</body>
+</html>

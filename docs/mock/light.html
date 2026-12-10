@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nodal: design mock, the light of each movement</title>
+  <script type="module">
+    import '../../src/ui/fonts.ts';
+    import '../../src/ui/tokens.css';
+    import './mock.css';
+    import { drawPlate } from './chladni.js';
+    const figs = { 1: { shape: 'square', m: 3, n: 5, s: 1 }, 2: { shape: 'circle', m: 3, n: 3 }, 3: { shape: 'sphere', m: 4, n: 5 }, finale: { shape: 'sphere', m: 6, n: 7 } };
+    document.fonts.ready.then(() => {
+      document.querySelectorAll('.study').forEach((col) => {
+        const c = col.querySelector('canvas');
+        drawPlate(c, { ...figs[col.dataset.movement], seed: 3, drive: 0.4 });
+        col.querySelectorAll('.sw').forEach((sw) => {
+          const v = getComputedStyle(sw).getPropertyValue(sw.dataset.var).trim();
+          sw.style.setProperty('--c', v);
+          sw.querySelector('code').textContent = v;
+        });
+      });
+    });
+  </script>
+  <style>
+    body { display: grid; grid-template-columns: repeat(4, 1fr); min-height: 100dvh; }
+    .study { background: var(--room); color: var(--ink); padding: 36px 30px 28px; display: flex; flex-direction: column; }
+    .study h1 { font-family: var(--font-serif); font-weight: var(--w-serif); font-size: var(--t-title); line-height: 1.2; }
+    .study .tempo { display: block; margin-top: 2px; }
+    .study .why { margin-top: 10px; font-size: 14px; color: var(--ink-2); min-height: 3.9em; }
+    .study canvas { width: 100%; aspect-ratio: 1; margin-top: 26px; display: block; }
+    .study[data-movement='1'] canvas { border-radius: var(--r-plate); box-shadow: var(--shadow-plate); }
+    .study[data-movement='2'] canvas { border-radius: 50%; box-shadow: var(--shadow-plate); }
+    .study .res { font-size: 2.75rem; margin-top: 26px; }
+    .study .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--hairline); }
+    .study .row .n { font-family: var(--font-serif); font-size: var(--t-name); }
+    .study .row .c { font-weight: var(--w-medium); color: var(--lamp); }
+    .study .row .c.off { color: var(--ink-2); }
+    .sws { margin-top: auto; padding-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
+    .sw { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: var(--ink-2); }
+    .sw i { display: block; height: 22px; border-radius: 3px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+    .sw code { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  </style>
+</head>
+<body>
+  <section class="study" data-movement="1">
+    <h1>I. The workshop</h1><span class="tempo">moderato</span>
+    <p class="why">A lamp over the bench, about 3200<span class="sfx">K</span>. Steel plate, quartz sand.</p>
+    <canvas aria-label="Square plate, lamplight"></canvas>
+    <p class="res num">1,248,906</p>
+    <p class="row"><span class="n">Wine glass</span><span class="c num">96.4<span class="sfx">K</span></span></p>
+    <p class="row"><span class="n">Organ pipe</span><span class="c off num">4.10<span class="sfx">M</span></span></p>
+    <div class="sws">
+      <span class="sw" data-var="--room"><i></i>room <code></code></span>
+      <span class="sw" data-var="--lamp"><i></i>lamp <code></code></span>
+      <span class="sw" data-var="--plate-grain"><i></i>sand <code></code></span>
+    </div>
+  </section>
+  <section class="study" data-movement="2">
+    <h1>II. The Earth</h1><span class="tempo">adagio</span>
+    <p class="why">Daylight through cloud and sea water. A bronze disc, the shape of a bell seen from below.</p>
+    <canvas aria-label="Circular plate, sea light"></canvas>
+    <p class="res num">4.81<span class="sfx">T</span></p>
+    <p class="row"><span class="n">Whale song</span><span class="c num">612<span class="sfx">B</span></span></p>
+    <p class="row"><span class="n">Thunderhead</span><span class="c off num">9.02<span class="sfx">T</span></span></p>
+    <div class="sws">
+      <span class="sw" data-var="--room"><i></i>room <code></code></span>
+      <span class="sw" data-var="--lamp"><i></i>light <code></code></span>
+      <span class="sw" data-var="--plate-grain"><i></i>sand <code></code></span>
+    </div>
+  </section>
+  <section class="study" data-movement="3">
+    <h1>III. The sky</h1><span class="tempo">grave</span>
+    <p class="why">Starlight. The plate becomes a sphere, ringing like the Sun's surface.</p>
+    <canvas aria-label="Sphere, starlight"></canvas>
+    <p class="res num">3.30 × 10<sup>21</sup></p>
+    <p class="row"><span class="n">Pulsar</span><span class="c num">7.75 × 10<sup>19</sup></span></p>
+    <p class="row"><span class="n">Perseus B-flat</span><span class="c off num">1.20 × 10<sup>22</sup></span></p>
+    <div class="sws">
+      <span class="sw" data-var="--room"><i></i>room <code></code></span>
+      <span class="sw" data-var="--lamp"><i></i>light <code></code></span>
+      <span class="sw" data-var="--plate-grain"><i></i>sand <code></code></span>
+    </div>
+  </section>
+  <section class="study" data-movement="finale">
+    <h1>The first sound</h1><span class="tempo">senza misura</span>
+    <p class="why">The young universe at 3000<span class="sfx">K</span>, about the colour of the workshop lamp.</p>
+    <canvas aria-label="Sphere, the first light"></canvas>
+    <p class="res" style="font-family: var(--font-serif); font-style: italic; font-size: 2rem; line-height: 1.375;">It is still ringing.</p>
+    <p class="row"><span class="n">The first sound</span><span class="c num">Tuned</span></p>
+    <p class="row"><span class="n">Free play</span><span class="c off">Continues</span></p>
+    <div class="sws">
+      <span class="sw" data-var="--room"><i></i>room <code></code></span>
+      <span class="sw" data-var="--lamp"><i></i>light <code></code></span>
+      <span class="sw" data-var="--plate-grain"><i></i>sand <code></code></span>
+    </div>
+  </section>
+</body>
+</html>
