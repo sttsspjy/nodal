@@ -33,13 +33,17 @@ function fieldCircle(m, n, x, y) {
   return Math.cos(m * th) * Math.cos(n * PI * r ** 1.12 + 0.35);
 }
 /** Sphere seen face-on (movement III): meridians and latitude bands, axis tipped toward the viewer. */
-function fieldSphere(m, n, x, y) {
+function fieldSphere(m, n, x, y, a = 0.42) {
   const X = (x - 0.5) * 2, Y = (y - 0.5) * 2;
   const Z = Math.sqrt(Math.max(0, 1 - X * X - Y * Y));
-  const a = 0.42;
   const Yp = Y * Math.cos(a) - Z * Math.sin(a), Zp = Y * Math.sin(a) + Z * Math.cos(a);
   const lat = Math.asin(Math.max(-1, Math.min(1, Yp))), lon = Math.atan2(X, Zp);
   return Math.cos(m * lon) * Math.sin(n * lat + (n % 2 ? 0 : PI / 2)) * Math.cos(lat) ** 0.5;
+}
+
+/** The field drawn by drawPlate, for overlays (station quality, antinode spots). x,y in [0,1]. */
+export function plateField(shape, m, n, s, x, y) {
+  return shape === 'circle' ? fieldCircle(m, n, x, y) : shape === 'sphere' ? fieldSphere(m, n, x, y) : field(m, n, s, x, y);
 }
 
 /**
@@ -52,10 +56,10 @@ export function drawPlate(canvas, opts) {
   const W = Math.round(size * dpr);
   canvas.width = W; canvas.height = W;
   const ctx = canvas.getContext('2d');
-  const { m, n, s = -1, seed = 7, density = 1, drive = 0.25, shape = 'square' } = opts;
+  const { m, n, s = -1, seed = 7, density = 1, drive = 0.25, shape = 'square', tilt = 0.42 } = opts;
   const round = shape !== 'square';
   const F = shape === 'circle' ? (x, y) => fieldCircle(m, n, x, y)
-    : shape === 'sphere' ? (x, y) => fieldSphere(m, n, x, y)
+    : shape === 'sphere' ? (x, y) => fieldSphere(m, n, x, y, tilt)
     : (x, y) => field(m, n, s, x, y);
   const G = shape === 'square' ? (x, y) => grad(m, n, s, x, y)
     : (x, y) => { const h = 1e-3; return Math.hypot(F(x + h, y) - F(x - h, y), F(x, y + h) - F(x, y - h)) / (2 * h); };

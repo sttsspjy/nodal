@@ -14,6 +14,8 @@
     <div class="plate-wrap">
       <canvas class="plate" id="plate" role="img"
         aria-label="A steel plate. Sand lies along the nodal lines of mode (3, 5): a ring around the centre, crossed by two lines."></canvas>
+      <!-- Movement II: listening stations, the one thing allowed over the plate (DESIGN 13.3) -->
+      <div class="stations-layer" id="stations-layer" hidden></div>
     </div>
     <div class="caption">
       <div>
@@ -207,6 +209,45 @@
         <p class="cap-sub"><span class="num">5 of 20</span> figures drawn. Chladni published the first of these in 1787.</p>
       </div>
       <ol class="book" id="book"></ol>
+    </div>
+
+    <!-- Stations (Movement II): where the sensors sit and what they are listening for -->
+    <div class="panel" id="panel-stations" data-panel="stations" hidden>
+      <div class="st-head">
+        <p class="st-count"><span class="num">34</span> recordings</p>
+        <p class="st-mult num">Everything ×5.4</p>
+        <p class="cap-sub st-next">A fourth station hangs from the eighth harmonic.</p>
+      </div>
+      <ol class="st-list" id="st-list"></ol>
+      <div class="chain">
+        <p class="chain-title">What the Earth is saying</p>
+        <ol class="phen">
+          <li><span class="ph-name">Evensong</span><span class="ph-detail">Last: a psalm in four parts</span><span class="ph-heard">heard 9 times</span><span class="ph-boost">the choir <span class="num">×3.3</span></span><span class="ph-rew num">+2 each</span></li>
+          <li><span class="ph-name">Impulse response</span><span class="ph-detail">Last: a clap under the dome</span><span class="ph-heard">heard twice</span><span class="ph-boost">the nave <span class="num">×1.50</span></span><span class="ph-rew num">+4 each</span></li>
+          <li><span class="ph-name">Whale song</span><span class="ph-detail">Last: a blue whale, 17 Hz</span><span class="ph-heard">heard once</span><span class="ph-boost">the whale <span class="num">×1.25</span></span><span class="ph-rew num">+8 each</span></li>
+          <li class="is-unheard"><span class="ph-name">Infrasound</span><span class="ph-detail">A thunderhead, felt as pressure too slow to hear.</span><span class="ph-heard">not yet heard</span><span class="ph-boost">reveals the thunderhead</span><span class="ph-rew num">+14 each</span></li>
+          <li class="is-locked"><span class="ph-name">The hum</span><span class="ph-detail">Record infrasound first.</span><span class="ph-heard"></span><span class="ph-boost"></span><span class="ph-rew num">+24 each</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Depth (Movement III): how far below middle C the fundamental has gone -->
+    <div class="panel" id="panel-depth" data-panel="depth" hidden>
+      <div class="dp-head">
+        <p class="dp-depth"><span class="dp-num num">41</span><span class="dp-unit">octaves below middle C</span></p>
+        <p class="dp-hz"><span class="num">1.19 × 10<sup>−10</sup> Hz</span><span class="dp-period">one cycle every 266 years</span></p>
+      </div>
+      <div class="sounding" id="sounding" aria-label="Depth: 41 octaves. The Sun at 16 and a pulsar at 38 are behind you; Perseus is at 57."></div>
+      <div class="descent">
+        <p class="dc-next"><span>Next octave: <span class="num">1.76 × 10<sup>36</sup></span> in one run</span><span class="num">46 %</span></p>
+        <i class="dc-bar" style="--p: 0.46" aria-hidden="true"></i>
+        <div class="dc-row">
+          <div><p class="ro-title"><span class="num">+1,840</span> overtones and 2 octaves</p>
+            <p class="ro-sub">The fundamental drops to <span class="num">2.97 × 10<sup>−11</sup> Hz</span>.</p></div>
+          <button class="btn-bronze">Descend 2 octaves</button>
+        </div>
+      </div>
+      <p class="dp-foot">Four stations still listen: <span class="num">212</span> recordings, everything <span class="num">×20</span>.</p>
     </div>
 
     <!-- Settings -->

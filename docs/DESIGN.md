@@ -341,6 +341,7 @@ All interactive elements: `:focus-visible` → 2 px lamp outline, 3 px offset, f
 ### 5.3 Mode control ("Find mode (3, 7)")
 - Anatomy: 56 px tall button, radius 10, `--room-raised` with a 1 px hairline inset; next-figure line drawing 40 px (from `plate.renderThumbnail`), label (sans 540, 15 px), cost (tabular).
 - Progress: a 2 px lamp line along the bottom edge from 0 to `have / cost`. No fill behind the text (tested; a fill edge cutting through the label looked broken).
+- From Movement II costs are scientific ("8.87 × 10¹⁵") and too wide to sit beside the label, so the label and cost **stack**: label (15 px) over cost (13 px, muted), both on one line each. The caption then still fits at 748 px.
 - States: *unaffordable* (label ink, cost muted, progress line); *affordable* (1 px lamp ring, label and cost in lamp, progress line full); *pressed* (scale 0.97); *maxed* (the button becomes text: "Every figure of the square plate is drawn.").
 - Action: cue `mode`, the mode-change moment (7.3).
 
@@ -383,17 +384,18 @@ All interactive elements: `:focus-visible` → 2 px lamp outline, 3 px offset, f
 ### 5.9 Tuning panel
 - **Chord block**: ratio (serif 36) + name (serif italic 21) + "Everything ×2.4. Found just now." Below it the **chord trace**: the sum of the tuned voices drawn as one line across the column (sand colour, 1.2 px), three periods, with a faint lamp hairline at each repeat. Then one serif italic line: "The chord repeats 110 times a second. Shorter repeats sound sweeter." (periodicity is the real reason simple ratios sound consonant; the picture shows it.)
 - **Monochord strings**, one per owned voice: name (serif 16, 112 px) | a string (1 px ink-3) with fret ticks at every unlocked just ratio between 1/1 and 2/1, placed by pitch (`x = log2(ratio)`), end ticks taller | the chosen fraction (serif 20, lamp). The chosen ratio is a 12 px lamp dot with a soft ring. A shared scale above the strings labels every fret (diagonal fractions 15 px, staggered on two lines so they never collide).
-- Interaction: drag the dot along the string (or tap a fret); while dragging, audio glides with the finger; on release the dot snaps to the nearest fret with the snap spring (it overshoots once, like a plucked string settling). Keyboard: focus the string, Left/Right move fret by fret, Home = 1/1, End = 2/1. Ratios the player has not unlocked are not drawn (suggestion to the economy designer: the overtone ladder unlocks prime limits, 5th harmonic → 5/4, 5/3, 8/5; 7th → 7/4, 7/6).
+- Interaction: drag the dot along the string (or tap a fret); while dragging, audio glides with the finger; on release the dot snaps to the nearest fret with the snap spring (it overshoots once, like a plucked string settling). Keyboard: focus the string, Left/Right move fret by fret, Home = 1/1, End = 2/1. Ratios the player has not unlocked (`palette(state)`) are not drawn. How the scale stays legible at 27 ratios: 13.2.
 - Untuned voice: name muted, string replaced by "Own a bell to tune it."
-- **Chords found**: header "Chords found ... 4 of 12"; two-column list (one on phone) of name (serif) and ratio (serif, muted). Newest has a lamp dot. Unfound chords show only their size: "A chord of three voices ? : ? : ?" in ink-3.
+- **Chords found**: superseded by the chord list in 13.2 (20 named chords, four states).
 
 ### 5.10 Overtone ladder
+*The rung drawing, pitch axis and purchase animation below still hold. Layout, statuses, branches, scrolling and buying are defined by 13.1, which replaces anything here that disagrees.*
 - Header: "9 overtones" (sans 540, 24 px, bronze) + "Each harmonic is yours for good. Letting the workshop ring out now adds 14."
 - Body: a 52 px **pitch axis** on the left: a hairline with ticks placed at `log2(n)`, so they crowd together toward the top exactly as the harmonic series does on a piano. A thin curve connects each tick to its rung. Rungs on the right are evenly spaced (41 px), the 2nd harmonic at the bottom, climbing upward. The connectors are the honest part: they show the true spacing while the rows stay readable.
 - Rung anatomy: n (sans 12 muted) | the string's nth mode drawn as n loops (64 x 18, both extremes of the standing wave) | name ("Seventh harmonic", serif 15) and effect (sans 12.5 muted) | cost ("5 overtones") or state.
 - States: *yours* (loops and connector in sand, "Yours" muted); *affordable* (loops, connector and cost in bronze); *unaffordable* (cost muted); *locked* (all ink-3, reason as the effect line: "Needs the sixth.", "Sounds only on Earth.").
 - Buying: press spring; the rung's loops animate once from flat to full amplitude (0.6 s, reveal spring), connector turns sand, cue `chord` transposed to that harmonic.
-- Effects shown in the mock are placeholders for the economy designer.
+- Effects come from the engine (`UpgradeDef.text`). The mock's ladder (spine only, Movement I) predates 13.1: its effect lines and costs are placeholders, and its layout is superseded by 13.1.
 
 ### 5.11 Figure book
 - Header: "The square plate" (serif 18) + "5 of 20 figures drawn. Chladni published the first of these in 1787."
@@ -464,7 +466,7 @@ There are four. Everything else in the UI is still.
    - 6.0-7.2 s: silence. A real rest; nothing moves.
    - 7.2 s: in the readout's place, "+14 overtones" rolls up in bronze (number spring).
    - 8.0-10.4 s: the plate is swept back to its first figure (`setFigure`, sand migrates), `kick(0.2)`, the room light returns; the voice list collapses to the tuning fork (rows close bottom to top, 30 ms apart, close spring).
-4. **The first sound** (finale). See 9.7. The movement tokens crossfade to `finale` over 8 s while the sphere's sand settles into its last figure.
+4. **The first sound** (finale). Timeline in 13.6. The movement tokens crossfade to `finale` over 8 s while the sphere's sand settles into its last figure.
 
 ### 6.4 Reduced motion
 
@@ -514,7 +516,7 @@ Rules:
 - Grouping: comma, en-US. Decimal: point.
 - Rate: "+38.6K per second" in the readout and sheets; in row sub-lines "13.9K per second". Never "/s" in the UI.
 - Counts (owned, overtones) are integers, grouped, never abbreviated below 10⁶.
-- Multipliers: "×2.4", "×8", one decimal below 10, integer above.
+- Multipliers: two decimals below 2 ("×1.25", "×1.06": chord bonuses differ in the second place), one decimal from 2 to 10 ("×2.4"), integer from 10 ("×20").
 - Note for the UI builder: `src/game/format.ts` trims trailing zeros and uses Qa/Qi; the display layer should follow these rules instead (a small `formatDisplay` in `src/ui`).
 
 ### 7.2 Time
@@ -611,7 +613,7 @@ Names: the currency is **resonance**. The prestige currency is **overtones**. Ge
 - II: "II. The Earth" *adagio* / "The plate is now a disc, like a bell seen from below. The voices are the size of rooms, oceans and storms."
 - III: "III. The sky" *grave* / "The plate becomes a sphere. The Sun's surface rings like this, every five minutes."
 
-**Finale (9.7)**
+**Finale (13.6)**
 - "The first sound" *senza misura*
 - "380,000 years after the beginning, the universe cooled to 3000 kelvin, about the colour of a lamp. The sound stopped moving and stayed where it was."
 - "It is still in the sky: a faint ring about 490 million light-years across."
@@ -676,3 +678,389 @@ The first ideas that arrived, why each was a default, and what replaced it.
 - Brygada 1918's diagonal fractions are small at 15 px on non-retina screens; if they blur in the real build, set the fret-scale labels at 16 px.
 - Sofia Sans at weight 300 on low-DPI Windows renders slightly thin at 42 px (phone readout size); 320 is an acceptable fallback if it looks weak on device.
 - The dynamics thresholds (section 5.7) assume no voice is ever below 0.1 % of the hum in a way that matters; if late game produces many *pp* voices, consider hiding dynamics below *p*.
+
+---
+
+## 13. Mechanics of the later movements
+
+Addendum written against `docs/GAME.md` and `docs/ENGINE_API.md`. Where an earlier section disagrees with this one, this one wins (5.9 and 5.10 are partly superseded and say so). Mock states: `docs/mock/index.html?movement=2&tab=stations` and `?movement=3&tab=depth` (any tab works with any movement); shots in `shots/art/m2-stations*.png` and `m3-depth*.png`.
+
+### 13.1 The overtone ladder, with branches
+
+The real tree (`upgradesView`) is a spine of 15 harmonics (h2 to h16, `branch: 0`) with at most two nodes hanging off each rung: `branch: +1` are **hands** (things that play for you: bow arms, autobuyers, the Tuning hand, the Observatory) and `branch: −1` are **craft** (things that make you better: Rosin, Sympathetic strings, Koenig's workshop, Rich overtones, Seismic array, Another station, Sound archive, The listening Earth, Long sustain, Helioseismology). Every rung has at most one of each, so one rung = one horizontal **band**.
+
+```
+Score column, 524 px (desktop)
++--------------------------------------------------------------------------------+
+| 9 overtones                                       +14 if you let it ring out   |  sticky header
+| Each harmonic is yours for good.                                               |  64 px
+|                                        Hands               Craft               |  12 px sans, muted
+|- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - |
+| Four more harmonics, and what hangs from them, open on Earth.                  |  hidden summary, ink-3
+|  ┊  7  ∞∞∞∞∞∞∞  Seventh harmonic      (hidden: Field crew) (hidden: array)     |  open band 52 px
+|  ┊              100 overtones                                                  |
+|  ┊  6  ∞∞∞∞∞∞   Sixth harmonic        Steadier arm         Rich overtones      |
+|  ┊              Yours                 80 overtones         80 overtones        |
+|  ┊  5  ∞∞∞∞∞    Fifth harmonic        Tuning hand          Koenig's workshop   |
+|  ┊              Yours                 (o) On               Yours               |
+|  ┊  4  ∞∞∞∞     Fourth harmonic   Yours   Mode finder (o)   Sympathetic strings |  owned band, 32 px
+|  ┊  3  ∞∞∞      Third harmonic    Yours   Workshop hands (o)  Rosin            |
+|  ┊  2  ∞∞       Second harmonic   Yours   Bow arm             –                |
+|- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - |
+| Seventh harmonic                    Harmonic 7      [ Buy for 100 overtones ]  |  sticky inspector
+| Tune to 7/4, 7/6, 7/5 and 8/7. Production ×1.5.                                |  112 px
+| Needs the sixth harmonic. You have it.                                         |
++--------------------------------------------------------------------------------+
+  ┊ = the pitch axis: ticks at log2(n), joined to each band by a thin curve (5.10)
+```
+
+**Grid of a band:** pitch axis 36 px | n (sans 12, muted, 16 px) | the string's nth mode, n loops (44 × 16) | spine name + state (minmax 150 px) | hands column (1fr) | craft column (1fr). Gaps 10 px. Column headers "Hands" and "Craft" (sans 12, muted, sentence case) sit once, in the sticky header, over their columns. They carry information (what kind of node lives there), so they stay.
+
+**A node is text, not a box.** Two lines: name (serif 15 for the spine, serif 14 for leaves, ellipsis if needed) and a state line (sans 12.5). No borders, no cards. Leaves sit on the same baseline as their rung; the shared row says "this hangs from that harmonic" without connector lines. The one exception is the arm chain: arm1 → arm2 → arm3 sit in the hands column on h2, h6 and h10, and a 1 px hairline runs down the column between them, because each needs the one before.
+
+**Statuses** (same rules for spine and leaves):
+
+| Status (`status`, `affordable`) | Name | State line | Loops (spine) |
+|---|---|---|---|
+| owned | ink | "Yours" (muted) | sand |
+| owned automation (has an `AutoKey`) | ink | mini switch 28 × 16 + "On" / "Off" (muted) | sand |
+| available, affordable | ink | "40 overtones" in bronze | bronze |
+| available, not affordable | ink | "40 overtones" in muted | ink-3 |
+| locked (requirements) | ink-3 | the reason, ink-3: "Needs the sixth harmonic", "Needs Steadier arm" | ink-3 |
+| hidden (later movement) | not drawn | | |
+| selected (in the inspector) | + `--lamp-glow` fill behind the node's text block, radius 8 | | |
+
+Hidden nodes leave their slot empty. Hidden spine rungs are not drawn at all: one ink-3 line at the top of the ladder replaces them, per movement: "Four more harmonics, and what hangs from them, open on Earth." / "Five more open in the sky." After the ending every node is visible (`state.ended`).
+
+**Bands collapse when done.** A band whose visible nodes are all owned drops to one 32 px line: n, loops in sand, the spine name, "Yours", then each leaf's name inline in its column (with its switch, if it is automation). Open bands are 52 px. Late in Movement III that keeps about 8 collapsed and 7 open bands, roughly 620 px.
+
+**Scrolling.** Header (64) and inspector (112) are sticky; the bands scroll between them (on desktop at 900 px that window is about 380 px, 7-11 bands). A 16 px fade (`mask-image`) at the top and bottom edges of the scroll window shows there is more. On opening the tab, scroll so the **frontier** (the lowest band with an unowned visible node) sits a third of the way up from the bottom; nothing auto-scrolls after that. Movement I fits without scrolling (6 bands, about 300 px).
+
+**The inspector** is where buying happens. A permanent purchase is two deliberate steps: point at a node, then press its button.
+- Contents: name (serif 18) and its kind on the right (sans 13 muted: "Harmonic 7", "Hands", "Craft"); the engine's `text` (sans 14 ink, max 2 lines); the requirement line (muted): "Needs the sixth harmonic. You have it." or "Opens on Earth.".
+- Action on the right: "Buy for 100 overtones" (bronze fill) when affordable; when not, no button, a muted line "91 more overtones"; when owned, "Yours"; when owned automation, a full switch (50 × 30) labelled with what it does: "Buying workshop voices", "Finding modes", "Tuning", "Buying Earth voices", "Buying sky voices", "Placing stations".
+- Selection: on opening, the cheapest affordable node, else the next spine rung. Desktop hover previews a node in the inspector; leaving returns to the selected one; click selects. Phone: tap selects.
+- After buying: the node's loops (spine) or name (leaf) animate as in 5.10 (reveal spring, cue `chord` transposed to that harmonic, `upgradeBought`), the inspector moves on to the next affordable node after 600 ms, and the header count rolls down (number spring).
+- Keyboard: the ladder is a grid. Up and Down move between bands, Left and Right move spine → hands → craft. Enter selects and moves focus to the inspector's button. Space on a focused automation node toggles it.
+
+**Automation switches** (`setAuto`): Workshop hands → `workshop`, Field crew → `earth`, Observatory → `sky`, Mode finder → `modes`, Tuning hand → `tune`, Seismic array → `array`. The bow arms have no switch (the bow arm is always on; 13.7 shows it). Switches appear in three places, all bound to the same state: the leaf (mini), the inspector (full), and where the work happens: the voice list head ("Workshop hands" mini switch beside the buy amount when owned), the mode button caption ("Mode finder on"), the Tuning panel (13.2), the Stations tab (13.3).
+
+**"Tune for me"** (`applyAutoTune`) does not live in the tree. It lives in the Tuning panel, beside the chord (13.2), because that is where you see what it did.
+
+**Phone (390):** the band becomes a short stack: the spine row full width (n, loops, name, state), then its leaves as indented rows (24 px indent, 40 px tall, name left, state right). No hands/craft columns: the kind shows in the inspector. Collapsed bands are one 32 px row. The inspector is sticky above the tab bar (96 px). Same selection model.
+
+**Motion:** band collapse uses the close spring on height (after the last node in it is bought, 800 ms later, so the purchase is seen first). Selection fill moves with the pill spring. Reduced motion: no collapse animation, instant selection.
+
+### 13.2 Tuning, final
+
+The palette (`palette(state)`) grows from 3 frets to 27 (1/1 and 2/1 included): 3-limit first, then 5, 7, 9, 11, 13 and 15 as the odd harmonics are bought. At 350 px of string, 1200 cents is 0.29 px a cent, and some neighbours are very close: 7/5 and 45/32 are 7.7 cents apart (2 px), 11/9 and 16/13 12 cents, 16/9 and 9/5 21 cents. The scale cannot label all of them and a finger cannot hit 2 px. Four decisions keep it a playable instrument.
+
+1. **Fret length = simplicity.** Every fret is drawn at its true pitch, because the spacing is what you are learning. Its length follows the largest prime in the ratio, like the graduations on a ruler: 2 and 3 (1/1, 2/1, 3/2, 4/3, 9/8, 16/9) 12 px; 5 9 px; 7 7 px; 11 and 13 5 px. On each string the frets are 1 px ink-3. The ones in the current chord are 1.5 px ink. A muted line under the scale says it once: "Longer frets are simpler ratios."
+2. **The shared scale labels only what matters.** It labels the 3-limit landmarks (1/1, 4/3, 3/2, 2/1) and every ratio sounding in the current chord. These are staggered on two lines, the same as now. A landmark that would collide with a sounding ratio gives way. Unlabelled frets show their fraction on hover (desktop) or while a dot is on them. The endgame chord (1/1, 9/8, 5/4, 11/8, 3/2, 13/8, 7/4, 15/8, 2/1) has a smallest gap of 128 cents, about 37 px, so it always fits.
+3. **A reading while you tune.** While a dot is being dragged or a string has keyboard focus, the chosen fraction at the right of the row becomes a three-step reading: the frets below and above, in ink-3 serif 15, on either side of the current one in lamp serif 20, with its name under the row in serif italic 13 ("septimal tritone"). That way you always know which of two near frets you are on.
+4. **Fine drag.** On the string the dot follows the finger 1:1 and snaps to the nearest fret. Moving the finger away from the string, up or down, slows it, as in a scrub control: half speed at 24 px away, a quarter at 48 px. A 1 px lamp thread joins the dot to the finger so the gearing is visible. Keyboard Left and Right still step fret by fret, so close frets are never out of reach.
+
+**Many voices.** By Movement III up to 15 voices can be tuned. Strings drop to 32 px when there are more than 8. They are grouped by movement (I, II, III in roman, sans 12 muted, with no extra rule). The panel scrolls below a **sticky chord block**, so the chord and its multiplier stay in view while you tune the lower strings. Voices you do not own are not listed.
+
+**The Tuning hand (`autoTune`), in the chord block's top right corner:**
+- If you do not own it, nothing shows.
+- If you own it and it is off, there is a quiet outline button "Tune for me" (`applyAutoTune`, one pass) and a mini switch "Tuning hand" (`setAuto('tune')`).
+- If you own it and it is on, the switch reads "Tuning hand on", the button is hidden (the hand already retunes every pass), and when it moves a dot that dot glides with the snap spring.
+- When you retune by hand, the engine switches the hand off. One muted line then appears under the chord: "The Tuning hand stopped so your tuning stays." with a text button "Turn it back on". It goes away the next time you leave the tab.
+
+**The 20 named chords** (`chordView(state).chords`), under the strings, headed "Chords" (serif 18) and "7 of 20 found" (sans 14 muted). The list is one column at full width, because the hints need the width. Rows are 34 px, in the engine's order (simplest first), so every chord keeps its place as the list fills in.
+
+Row grid: a 10 px mark | name or hint (1fr) | the ratio "4 : 5 : 6" (serif 14, 92 px) | the bonus (sans 13 tabular, 64 px, right).
+
+| State | Mark | Text | Ratio | Bonus |
+|---|---|---|---|---|
+| held (sounding now) | 6 px lamp dot | name, serif 15, lamp | lamp | "×1.25 · ×1.06" lamp (found · while held) |
+| found | none | name, serif 15, ink | muted | "×1.25" muted |
+| found and `isNew` | 6 px lamp dot until the tab has been open 2 s (`markSeen`) | name in lamp for those 2 s, then ink | muted | muted |
+| formable, not found | 6 px ring, ink-3 | the **hint**, serif italic 14, ink-2 ("Harmonics four, five and six.") | "? : ? : ?" in ink-3, one ? per note | "×1.25" ink-3 |
+| not formable | not listed | | | |
+
+- Chords that are not formable collapse into one ink-3 line at the end of the list: "13 more chords need notes you have not unlocked." When an unlock makes one formable, its row opens in place with the reveal spring.
+- The name stays hidden until the chord is found. The hint says what to build. Finding it is the reward, and the name turning up in lamp is the announcement. There is no toast, as in 5.1: the chord block names it, and this row goes from hint to name.
+- "The harmonic series" is the last row and sits under a hairline. It is the ending's chord, so its hint row also says "The last chord. Play it over the first sound." in muted.
+
+### 13.3 Listening stations (Movement II)
+
+**On the plate.** Station markers are the one thing allowed over the plate. They are drawn in a DOM or SVG layer above the canvas and placed with `plate.plateToClient`, so they stay sharp and the plate shader stays clean.
+
+```
+  marker, 1x                         while dragging (lifted)
+     .--.                                .----.      92 %
+    ( .  )  1                           (  .   )     hears nearly everything
+     '--'                                '----'
+  ring 14 px, 1.25 px stroke,         ring 18 px, shadow, the quality in sans 540 13
+  centre dot 2 px, number sans 11       beside it; antinode spots glow beneath (below)
+  at 4 px up-right
+```
+
+- **Ring.** The ring is the progress: an arc fills clockwise from 12 o'clock in lamp (1.5 px). The unfilled part is ink at 30 %. Inside the ring, a room-coloured fill at 42 %, so a marker sitting in sand still reads as a ring.
+- **Two states only.** A station hearing well (quality ≥ 0.5) has its centre dot in lamp. A station near a nodal line has an ink-3 centre dot and an ink-3 arc. Below that the plate does the talking: after a mode change the sand piles onto stations that now sit on a line, and you can see the problem without any UI.
+- **Capture.** On a capture the ring sends out one expanding ring (14 → 44 px, fading, reveal spring), the arc empties, and it starts again.
+- **Hit area.** 44 px. Pressing on a marker drags it. Pressing anywhere else on the plate bows, as before. The cursor is `grab` over markers. Markers never block the bow: the hit area is the marker's circle only.
+
+**Drag to place.**
+- Pick up: the marker lifts to 18 px (snap spring) and gets a soft shadow.
+- Live reading: beside the marker, on a small chip (room at 80 %, radius 6, padding 5/8, so sand never cuts through the text), the live `stationQualityAt` as a percentage (sans 540 13, lamp at ≥ 50 %, ink-2 below) and a muted word: "hears nearly everything" (≥ 85 %), "hears well" (≥ 50 %), "hears a little" (≥ 25 %), "on a still line" (below 25 %). The reading flips to the marker's left near the right rim.
+- Spots: the hint spots appear (`stationsView.spots`): soft lamp discs, 28 px, radial `--lamp-glow` at 60 % fading to 0. They are drawn only while dragging, and for 3 s after a mode change if any station dropped below 50 %. The plate stays clean the rest of the time.
+- Snap: within 16 px of a spot, the marker snaps onto it with the snap spring (one overshoot) and the reading shows the spot's quality.
+- Release: `placeStation(i, x, y)` from `plate.clientToPlate`. Positions outside the disc clamp to the rim (the engine clamps at r 0.98), so the marker slides along the edge and is never lost.
+- Keyboard: markers are focusable buttons ("Station 1, hears 92 %"). Arrow keys move 0.02 plate units, Shift+Arrow 0.1. Enter moves the station to the brightest free spot. The live reading shows while focused.
+- Reduced motion: no lift scale, no capture ring. The arc still fills.
+
+**The Stations tab.** In Movement II it sits second: Voices, Stations, Tuning, Overtones, Figures.
+
+```
+34 recordings                                              Everything ×5.4
+A fourth station hangs from the eighth harmonic.                              header, sticky
+
+Station 1   (o)        Whale song  v            hears 92 %           in 1m 14s
+            ───────────────────────────────────────────────── (progress, lamp 2 px)
+Station 2   (o)        Whale song  v            hears 31 %          in 9m 40s
+            Move to the brightest free spot                               (text button, shown under 50 %)
+Station 3   (o)        Evensong  v              hears 88 %              in 22s
+
+What the Earth is saying                                                       serif 18
+  Evensong            heard 9 times     the choir ×3.3          +2 each
+  Impulse response    heard twice       the nave ×1.50           +4 each
+  Whale song          heard once        the whale ×1.25          +8 each
+                      Last: a blue whale, 17 Hz                  (serif italic, muted)
+  Infrasound          Record whale song first.                                  ink-3
+  The hum             Record infrasound first.                                  ink-3
+```
+
+- **Header.** "34 recordings" (sans 540, 24 px, ink, tabular) with "Everything ×5.4" right-aligned (sans 15, muted: `recordingMult`). Under it, the next station: "The third station arrives at 30 recordings." (`nextStationAt`). When the recording milestones are spent but Another station is not owned, it says "A fourth station hangs from the eighth harmonic." At capacity it says "Four stations, all the Earth allows."
+- **Station rows.** 56 px each.
+  - Left to right: "Station 1" (serif 16); the marker glyph at 1x, drawn exactly as on the plate (it is the legend); the target chooser; quality "hears 92 %" (sans 13, lamp or ink-2 as on the plate); ETA "in 1m 14s" (sans 14 tabular, right).
+  - Progress is a 2 px lamp line on the row's bottom hairline, the same device as the mode button. It starts under the target chooser, not at the row's left edge: starting under "Station 1" made it read as a selected-tab underline.
+  - Under 50 % a text button "Move to the brightest free spot" appears (it calls `placeStation` at the first spot not already taken).
+  - Hovering a row brightens its marker on the plate to 18 px, and the reverse, so the eye links them.
+- **Target chooser.** The current phenomenon's name (serif 15) with a 6 px drawn caret, which is a stroke and not a glyph. It opens a small menu (`--room-raised`, radius 10, one row per *available* phenomenon, 40 px rows).
+  - Each row shows the name, "60 s at full hearing", and a lamp dot on any not yet heard.
+  - Choosing one calls `setStationTarget`. Progress resets, as the engine says. If progress is above 10 % the menu row says so first: "Starts over (34 % done)."
+- **The chain**, "What the Earth is saying".
+  - Five rows in order, 40 px: name (serif 15); "heard 9 times" (sans 13 muted); the voice it feeds and its boost ("the choir ×3.3", from `boost`); "+2 each" (reward, muted).
+  - A phenomenon that has been heard shows its last capture detail under the name, in serif italic 13 muted: "Last: a blue whale, 17 Hz".
+  - A phenomenon that is available but not yet heard shows its flavour, shortened, in the detail line (what you are listening for), "not yet heard", and "reveals the thunderhead" in muted.
+  - A phenomenon that is not yet available shows only its name in ink-3 and why: "Record whale song first."
+  - The flavour line shows on hover or tap, in place of the detail line.
+- **The array** (Seismic array, `setAuto('array')`).
+  - The header gains a mini switch: "Seismic array: the stations follow the antinodes."
+  - When it is on, markers on the plate lose their grab cursor and, after each mode change, glide to their new spots with the mode spring 1.2 s after the figure call, once the sand has visibly moved.
+  - The "Move to …" buttons disappear.
+  - Dragging a marker is still allowed. It turns the array off first (`setAuto('array', false)`, then `placeStation`), and the header shows "The array stopped so your placement stays." with a "Turn it back on" button. This is the Tuning hand's rule, kept identical on purpose.
+  - The ETA column gets faster on its own (×1.5). There is no extra badge.
+- **Movement III.** Stations need no placing. Markers leave the plate (the sphere has no nodal lines under them), the Stations tab disappears, and one quiet line at the foot of the Depth tab keeps the count: "Four stations still listen: 212 recordings, everything ×20."
+
+**A first capture** (`stationCapture` with `firstTime`) is announced where the plate's state is always named: in the **plate caption**, not a toast.
+- The caption's left block (mode and chord) is replaced for 6 s by "Recorded: a blue whale, 17 Hz" (serif italic 17, lamp) and "Whale song is now a voice." (sans 14 muted). Then it crossfades back (`--dur-reveal`).
+- The capturing marker sends out its ring, cue `unlock`.
+- The new voice row opens as in 6.3 moment 2.
+- Later captures make no sound beyond the marker ring, apart from a `buy`-volume tick when the tab is open.
+- If several firsts land together (offline), the caption shows the newest and the offline sheet lists all of them.
+
+### 13.4 Descent (Movement III)
+
+**The Depth tab.** In Movement III it sits second: Voices, Depth, Tuning, Overtones, Figures.
+
+```
+41 octaves below middle C                                                  48 px sans 300 + serif italic 21
+1.19 × 10⁻¹⁰ Hz  ·  one cycle every 266 years                              sans 16, muted
+
+ 0  ┬  middle C            261.63 Hz        (ink-3 when passed, ink otherwise)
+    │
+ 16 ┼─ the Sun             4.0 mHz           every 4 minutes
+    │
+ 38 ┼─ a pulsar            9.5 × 10⁻¹⁰ Hz    every 33 years
+ 41 ●  you                                     (lamp dot 8 px, "41" in lamp to the left)
+ 43 ┊  a descent now reaches 43               (bronze dashed segment from 41 to 43)
+    │
+ 57 ┼─ Perseus             1.8 × 10⁻¹⁵ Hz    every 17 million years
+    ╧  the first sound     needs Perseus, 1/1 and the harmonic series above it
+
+Next octave: 1.76 × 10³⁶ in one run  ─────────────────────────────────  46 %   (lamp 2 px)
++1,840 overtones and 2 octaves                              [ Descend 2 octaves ]
+Four stations still listen: 212 recordings, everything ×20.
+```
+
+- **The sounding line.** A vertical scale 0 → 60 octaves (it grows past 60 in free play) at 4.6 px an octave, about 280 px tall, so the whole tab fits the column at 900 px without scrolling.
+  - It is a 1 px hairline with small ticks every 4 octaves.
+  - Landmarks have 12 px ticks and a label row to the right: name (serif 16), frequency (sans 14), and period (sans 13 muted). The period is the human handle: "every 33 years" says more than the hertz.
+  - Passed landmarks are ink, unreached ones ink-3. The landmark whose voice is revealed has a 5 px lamp dot.
+  - The player's depth is an 8 px lamp dot on the line with the number in lamp (sans 540 15) to its left.
+  - `reachable` beyond the current depth is a bronze dashed segment. It is bronze because a descent pays overtones, and descending is the purchase.
+  - The line runs downward because the music goes down. Vertical also matches the overtone ladder's pitch axis, so the two scales of the game read the same way.
+- **Frequencies.**
+  - From 1 Hz up: "261.63 Hz", "32.7 Hz".
+  - From 1 mHz to 1 Hz: "4.0 mHz" (SI, with a space).
+  - Below 1 mHz: `m.mm × 10<sup>−n</sup> Hz`, with a true minus (U+2212) inside a real `<sup>` (0.58em, `vertical-align: 0.72em`, `line-height: 0`, the mock's rule, so it never moves the line). Unicode superscript digits are never used: they render unevenly in both fonts.
+  - Periods are "every 4 minutes / 33 years / 266 years / 17 million years", rounded to 2 significant figures, with the words spelled out.
+- **The Descend control.**
+  - It lives at the foot of the Depth tab: "Descend 2 octaves" (bronze outline, like the ring-out entry) with "+1,840 overtones and 2 octaves" to its left.
+  - It also takes over the ring-out slot at the bottom of the Voices panel whenever `canDescend` is true, because that is where the eye is when a run peaks. Before that, the slot shows the ordinary ring-out entry, since a ring-out without depth is still allowed.
+  - Above the control: "Next octave: 1.76 × 10³⁶ in one run" with a lamp progress line (`progress`, log scale) and the percentage. This is the "now or later" decision, made visible.
+- **Confirm sheet** (`sheet: 'descend'`).
+  - Title "Descend 2 octaves?" (serif 24).
+  - Body "Every voice falls silent and the fundamental drops from 1.19 × 10⁻¹⁰ Hz to 2.97 × 10⁻¹¹ Hz."
+  - Ledger:
+    - You gain: "+2 octaves (41 → 43)", "+1,840 overtones", and "Everything ×1.12 per octave" (`perOctave`).
+    - You keep: "every harmonic, figure, chord and recording".
+    - You lose: "this run: 1.21 × 10³⁶ resonance, 2,140 voices".
+  - One line of patience: "Waiting for 1.76 × 10³⁶ would reach 44." (muted, shown only if the next octave is under 5 minutes away at the current rate).
+  - Fact: "In 2003 the Chandra telescope saw pressure waves rippling out from the black hole in the Perseus cluster: a B-flat 57 octaves below middle C."
+  - Buttons: [Not yet] [Descend] (bronze fill).
+- **What a descent looks and sounds like** (ceremony `descend`, about 6-10 s, skippable after 1.2 s):
+  - 0.0 s: the sheet closes. The score column fades to ink-3, except the Depth tab's sounding line and readout, which are the subject. If the player is on another tab, the panel switches to Depth (pill spring) first.
+  - 0.0-1.2 s: the voices ring out fast (`setVoices([])`, cue `prestige`), and the drive falls with τ 600 ms.
+  - 1.2 s to 1.2 + G: the **glide**. G = clamp(0.9 s × octaves, 0.9, 6) s.
+    - The audio root steps down one octave at a time: `audio.setFundamental(110 / 2^d, glideMs = G / octaves)` for each d from the old depth to the new one.
+    - The engine keeps the voices in place and lowers the ground layer, so what you hear is the floor of the sound dropping octave by octave and the throb slowing.
+    - In step, the lamp dot slides down the sounding line (linear in octaves, a spring only at the end), the depth number counts one octave per step, and the Hz and period update each step.
+    - The room light dims 3 % per octave (to at most −15 %).
+    - A landmark passed on the way lights to ink with a single `unlock` cue, and the caption names it for the rest of the ceremony: "Sixteen octaves down: the Sun." (then "Thirty-eight: a pulsar.", "Fifty-seven: Perseus.")
+  - G + 1.2 s: 0.8 s of silence.
+  - Then: "+1,840 overtones" rolls up in bronze in the readout's place. The plate sweeps back to its first sphere figure (`setFigure`, sand migrates), the room light returns, and the voices re-enter on the new root (`setVoices` from the reset run).
+  - Reduced motion: the audio glide is unchanged (sound is content). The number and dot jump at the end of the glide, and the visuals use a 400 ms crossfade.
+
+### 13.5 The Rest and the movement transitions
+
+**Entry.** The locked group at the foot of the Voices panel ("II. The Earth", 5.7) becomes the Rest's progress, so the next movement is always visible as a destination:
+
+```
+II. The Earth                                                      (serif 18, ink-3 → lamp when ready)
+  ✓ Own a bronze bell                                                (drawn tick, lamp; open ring when not done)
+  ○ Earn 1.00 × 10¹⁷ in one run      ────────────────────── 34 %
+```
+
+- Checks come from `prestigeView.rest.checks`, with the run-earned check getting the log progress line.
+- When `canRest` is true (`restReady`), the title turns lamp and the line under it reads "The workshop can rest. The Earth is next." A lamp-fill button "Rest" (48 px; with "Sound the first note", 13.6, one of only two lamp-fill buttons outside a sheet) appears on the right.
+- "Rest" is the musical term, and the copy around it explains it.
+- The ring-out entry stays above it. Both are allowed, and the Rest is the larger one.
+
+**Confirm sheet** (`sheet: 'rest'`):
+- Title "End the workshop?" (or "End the Earth?").
+- Body: "A Rest is the silence between movements. Every voice falls silent, the plate becomes a disc, and the Earth begins."
+- Ledger:
+  - You gain: "+218 overtones", "Everything ×3, for good", "A new plate".
+  - You keep: "every harmonic, figure, chord, ratio and recording".
+  - You lose: "this run".
+- Fact: "Ernst Chladni showed his plates to Napoleon in 1809; the emperor paid for a French translation of his book."
+- Buttons: [Not yet] [Rest] (lamp fill).
+
+**The transition ceremony** (`rest`, about 14 s; skippable after 2 s, but on the first time through the skip appears only after the title card, since it is the movement's opening).
+
+| Time | Plate | Score column | Sound |
+|---|---|---|---|
+| 0.0 | | sheet closes; the whole column fades out (600 ms), not to ink-3: the movement is over | |
+| 0.0-4.0 | drive decays (τ 1800) | empty | ring-out (cue `prestige`), voices leave highest first |
+| 4.0-5.0 | still | empty | silence |
+| 5.0-7.4 | **morph**: `setFigure(first figure of the new shape, { ms: 2400 })`. Square → circle runs through the superellipse; circle → sphere rounds and lifts the sand onto the globe | empty | the new movement's first voice is not there yet; only the bow-resonator tail |
+| 5.0-7.4 | `setPalette(PLATE_PALETTES.earth, { ms: 2400 })` | **token crossfade**: `setLook('2', 2400)`, every colour token in OKLab over 2.4 s | |
+| 7.4-11.4 | figure settles | **title card** in the column's place, vertically centred on the plate: "II." (sans 15 muted), "The Earth" (serif 48), *adagio* (serif italic 21), then one line of copy (8, "Movement transitions") at 8.4 s | at 7.4 s a single `unlock` on the new root |
+| 11.4-12.4 | | the card fades (`--dur-reveal`) | |
+| 12.4-14.0 | | the column returns: header "II. The Earth *adagio*", readout at 0, voices list (workshop voices at 0, the new teaser), new tab with its lamp dot | the reset run's voices |
+
+- **The token crossfade** is the one in 2.3: every colour token interpolated in OKLab, which `src/ui/motion/look.ts` already does with `setLook(look, ms)`. Call `setLook('2', 2400)` at 5.0 s (tokens.css names the durations `--dur-movement` 2400 ms and `--dur-finale` 8000 ms). Pass `PLATE_PALETTES.earth` (or `sky`) to `plate.setPalette` with the same 2400 ms, so the plate and the room change together.
+- On the phone the card sits below the plate in the score's place. The tab bar fades with the score.
+- Reduced motion:
+  - The plate shape changes with the plate's own reduced path (fade out, lay down settled, 0.7 s).
+  - The tokens switch inside a 400 ms opacity dip of the whole UI.
+  - The title card still shows (it is content), without travel.
+
+### 13.6 The ending
+
+**The checklist** (`endingView`) hangs from the last landmark on the sounding line, "the first sound".
+- **Before depth 57.** It is one muted line: "needs Perseus, 1/1 and the harmonic series above it."
+- **From depth 57.** It opens into four checks (drawn tick in lamp, or an open ink-3 ring), using the engine's labels:
+  - Descend 57 octaves below middle C.
+  - Own the first sound.
+  - Tune the first sound to 1/1.
+  - Sound the harmonic series.
+- **The series check.** It shows its notes as a row of fractions: 1/1 9/8 5/4 11/8 3/2 13/8 7/4 15/8 2/1 (serif 16).
+  - Each sounding one is in lamp and each `missing` one in ink-3, so you watch the chord assemble.
+  - A text button "Tune it" switches to the Tuning tab.
+  - If the Tuning hand is on, it does the job, and the row fills in by itself over a few passes.
+
+**"Sound the first note."** When `endingReady` arrives:
+- The **mode button's slot in the plate caption** becomes the control: a lamp-fill button, 56 px, label "Sound the first note" in Brygada italic 19. It is the only serif button in the game, earned once.
+- The Depth tab's checklist ends with the same button.
+- The mode button is gone at that moment. Modes can still be bought from the Figures tab (one quiet line: "Next mode: (7, 3) for 4.1 × 10⁴⁴").
+
+**The sheet** (`sheet: 'ending'`).
+- Title "Sound the first note?"
+- Body "Everything you have tuned plays together, over the first sound. Nothing is lost: afterwards, the music goes on."
+- Buttons: [Not yet] [Sound it] (lamp fill).
+- The sheet has a job beyond politeness. If sound is off or the volume is under 0.2, it says "Sound is off. The ending is mostly sound." with a quiet "Turn sound on" button above the others.
+
+**Finale timeline** (ceremony `finale`, about 45 s plus as long as the player listens; safety 90 s):
+
+| Time | Plate | Score column / page | Sound |
+|---|---|---|---|
+| 0.0 | | sheet closes; column fades out (1.2 s); phone tab bar too | `playFirstSound`, cue `finale` |
+| 0-4 | drive falls to a low hold | empty | every voice drops away except the first sound on 1/1 |
+| 4-20 | the sphere climbs one degree per entry: nine `setFigure` calls 1.8 s apart, l from 8 to 16 (sectoral m = l, clean meridians) | the ratio builds in the column, serif 40: **8 : 9 : 10 : 11 : 12 : 13 : 14 : 15 : 16**, each integer appearing in lamp as its harmonic enters | the series enters one harmonic at a time, 8 → 16 (`setVoices` adding one voice per entry) |
+| 20-28 | the sand settles into the last figure; drive eases to rest | **tokens crossfade to `finale` over 8 s** (`setLook('finale', 8000)`, `plate.setPalette(PLATE_PALETTES.finale, { ms: 8000 })`): starlight warms to 3000 K, the colour of the lamp the game began with | the full chord, swelling |
+| 28-40 | still | the copy, one paragraph every 4 s (600 ms fades): "The first sound" *senza misura*; "380,000 years after the beginning …"; "It is still in the sky: a faint ring about 490 million light-years across." | sustained |
+| 40+ | still | [Keep listening] (lamp fill) appears | sustained until pressed |
+| on press | | the column returns in the finale palette | nothing stops: the chord keeps sounding |
+
+- Reduced motion: the same audio; text without fades; figure changes through the plate's reduced path; the palette switch is a 400 ms dip.
+
+**Free play** (`state.ended`):
+- The movement header reads "Coda" *senza misura*. The palette stays `finale`: the game ends in the light it began in, and stays there.
+- Every hidden upgrade is visible. h16 tops the ladder and is the frontier the ladder scrolls to.
+- The sounding line extends past 60 ("deeper than anything known" as the label at the bottom of the scale), and Descend keeps working.
+- The multiplier breakdown gains "Coda ×10".
+- `nextGoal` says "Free play: keep descending, collect every figure". The Depth tab shows that line under its readout, the only place in the game where a goal is printed as a goal (see 13.7).
+
+### 13.7 Small things
+
+**No goal bar.** Every goal `goals()` produces already has a home where the player acts on it:
+
+| Goal | Its home |
+|---|---|
+| next mode | the mode button's progress line |
+| ring out | the entry at the foot of Voices |
+| rest | the movement group's checklist |
+| a new voice (earned, capture or depth) | the teaser row |
+| descent | the Depth tab |
+| ending | the checklist |
+
+A separate goal line would say each of these twice and turn a piece of music into a to-do list. What the UI does take from `goals()`:
+1. **The teaser row** uses its goal's `progress` as a 1 px lamp line under the hint and `eta` as "in about 4m" (rounded up to whole minutes).
+2. **The phone docked header** (4.3) shows `nextGoal().label` in muted 13 px when the plate is docked. There, the homes are scrolled away.
+3. **Free play** prints the goal in the Depth tab (13.6).
+
+**Milestone flourish** (`milestone`: id, owned, mult), on the voice row only:
+- The owned count flashes lamp and fades back to ink over 1.2 s.
+- A lamp line runs along the row's bottom hairline from left to right (600 ms, reveal spring), then fades.
+- The rate rolls to its doubled value (number spring), and a small "×2" (or "×2.5") in lamp sits after it for 2.4 s.
+- Sound: the voice's own strike an octave up. A doubling is an octave, so the reward is the right interval.
+- While the next milestone is 10 units away or fewer, the row's sub-line ends with "×2 at 50" in muted, so the flourish is anticipated, not random.
+- Autobought milestones still flash, but play no sound.
+- Reduced motion: colour only, no sweep.
+
+**The bow arm** (`bowView.arm` > 0) shows on the plate's own edge, where a real bow would rest: a 2 × 44 px bow-hair mark on the left edge at mid-height (in the room, touching the plate, never over it).
+- Colour: lamp at `0.25 + 0.5 × arm`. It trembles ±0.5 px at 9 Hz (stick-slip). Reduced motion: no tremble.
+- When the player bows, the mark brightens to full lamp and the contact shimmer appears as before, so you see your hand add to the arm's.
+- The room glow already follows `amp`, so with an arm the room never goes fully dark. That is the honest picture: the plate is always being played a little.
+- Under the plate, the caption's muted second line gains "Bow arm at 45 %" after the chord multiplier.
+- The overtone ladder's hands column shows the three arms as a chain (13.1).
+
+**Earlier movements fold.** In Movements II and III the voice list shows the current movement's voices in full. Each earlier movement folds into one row in the movement-row style of 5.7, but in ink rather than ink-3: roman numeral, title ("The workshop"), and one line, "Six voices, 2,140 owned, 1 % of the hum. Workshop hands keep buying them." Tapping the row opens the movement's rows (reveal spring). Those voices are a rounding error by then, and the autobuyers own them.
+
+**Phone readout at 10¹⁵ and up.** "1.207 × 10³⁶" at 42 px needs the full width, so the readout wraps: the number keeps its line and the rate drops under it, right-aligned. Neither ever breaks inside itself (`white-space: nowrap`).
+
+**Tabs per movement** (`features` decide what appears):
+
+| Movement | Tabs | Phone tab bar |
+|---|---|---|
+| I | Voices, Tuning, Overtones, Figures | 4 icons, as now |
+| II | Voices, **Stations**, Tuning, Overtones, Figures | 5 icons: the stations icon is the marker (ring and dot) |
+| III and free play | Voices, **Depth**, Tuning, Overtones, Figures | 5 icons: the depth icon is a chirp, a wave whose period lengthens to the right |
+
+Five segments at 524 px are 104 px each, and "Overtones" (15 px sans 540, about 74 px) fits. A tab appears with the reveal spring and a lamp dot (`isNew('feature:…')` or `isNew('stations')`).

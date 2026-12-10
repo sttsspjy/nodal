@@ -225,6 +225,12 @@
   outline-offset: 3px;
 }
 
+/* ---------- Movement crossfade (DESIGN.md 2.3, 13.5): done in OKLab by src/ui/motion/look.ts ---------- */
+:root {
+  --dur-movement: 2400ms; /* a Rest: square to circle to sphere */
+  --dur-finale: 8000ms;   /* the first sound: starlight back to lamplight */
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --ease-press: linear; --dur-press: 1ms;
@@ -233,5 +239,33 @@
     --ease-close: ease-in; --dur-close: 120ms;
     --ease-reveal: ease-out; --dur-reveal: 160ms;
     --ease-snap: ease-out; --dur-snap: 100ms;
+  }
+}
+
+/* ---------- Appended by the UI shell: the "Reduce motion" setting (Settings: System / On / Off) ----------
+ * <html data-reduce-motion="on|off"> overrides the system preference. Values mirror the blocks above.
+ */
+:root[data-reduce-motion='on'] {
+  --ease-press: linear; --dur-press: 1ms;
+  --ease-pill: ease-out; --dur-pill: 120ms;
+  --ease-sheet: ease-out; --dur-sheet: 160ms;
+  --ease-close: ease-in; --dur-close: 120ms;
+  --ease-reveal: ease-out; --dur-reveal: 160ms;
+  --ease-snap: ease-out; --dur-snap: 100ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-reduce-motion='off'] {
+    --ease-press: linear(0, 0.058, 0.193, 0.336, 0.475, 0.599, 0.714, 0.795, 0.858, 0.909, 0.942, 0.965, 0.981, 0.992, 0.998, 1.001, 1.003, 1.003, 1.003, 1.003, 1.002, 1.002, 1.002, 1.001, 1);
+    --dur-press: 260ms;
+    --ease-pill: linear(0, 0.05, 0.167, 0.312, 0.449, 0.582, 0.69, 0.779, 0.852, 0.907, 0.944, 0.97, 0.989, 1, 1.006, 1.009, 1.01, 1.01, 1.008, 1.007, 1.006, 1.004, 1.003, 1.002, 1.002, 1.001, 1);
+    --dur-pill: 490ms;
+    --ease-sheet: linear(0, 0.043, 0.146, 0.268, 0.398, 0.515, 0.623, 0.711, 0.783, 0.843, 0.887, 0.922, 0.947, 0.966, 0.979, 0.988, 0.994, 0.998, 1.001, 1.002, 1.002, 1.003, 1.002, 1.002, 1.002, 1.002, 1.001, 1.001, 1);
+    --dur-sheet: 600ms;
+    --ease-close: linear(0, 0.051, 0.166, 0.293, 0.418, 0.536, 0.631, 0.714, 0.778, 0.829, 0.871, 0.901, 0.925, 0.944, 0.958, 0.969, 0.977, 0.983, 0.987, 0.991, 0.993, 0.995, 0.996, 0.997, 0.998, 0.999, 1);
+    --dur-close: 570ms;
+    --ease-reveal: linear(0, 0.046, 0.147, 0.279, 0.416, 0.545, 0.655, 0.751, 0.829, 0.887, 0.932, 0.964, 0.986, 1, 1.008, 1.013, 1.014, 1.014, 1.013, 1.011, 1.009, 1.007, 1.006, 1.004, 1.003, 1.002, 1.001, 1);
+    --dur-reveal: 860ms;
+    --ease-snap: linear(0, 0.075, 0.242, 0.442, 0.645, 0.806, 0.927, 1.009, 1.057, 1.078, 1.08, 1.07, 1.055, 1.039, 1.024, 1.012, 1.003, 0.998, 0.995, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 0.999, 1);
+    --dur-snap: 480ms;
   }
 }
