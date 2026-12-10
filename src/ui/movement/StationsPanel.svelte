@@ -36,10 +36,19 @@
     game.v;
     return upgradeMult(game.s, 'recordingMult');
   });
-  const unseen = $derived.by(() => {
+  // A string, not a Set: the version bumps every frame, and a string that has not changed does not
+  // wake what depends on it (a new Set each frame kept re-arming the 2 s "seen" timer, review m1).
+  const unseenKey = $derived.by(() => {
     game.v;
-    return new Set(game.s.unseen);
+    return game.s.unseen.join('\n');
   });
+  const unseen = $derived(new Set(unseenKey ? unseenKey.split('\n') : []));
+  const freshKey = $derived(
+    unseenKey
+      .split('\n')
+      .filter((k) => k.startsWith('phenomenon:'))
+      .join('\n'),
+  );
 
   const next = $derived.by(() => {
     const n = view.stations.length;
@@ -77,7 +86,7 @@
   // ---- New phenomena stay lit for 2 s of looking, then are seen. ----
   let seenTimer = 0;
   $effect(() => {
-    const keys = [...unseen].filter((k) => k.startsWith('phenomenon:'));
+    const keys = freshKey ? freshKey.split('\n') : [];
     untrack(() => {
       clearTimeout(seenTimer);
       if (!keys.length) return;

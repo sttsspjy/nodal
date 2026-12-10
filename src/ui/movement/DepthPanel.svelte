@@ -181,6 +181,10 @@
     <p class="first-name">the first sound</p>
     {#if ending.ended}
       <p class="first-sub">Sounded. The music goes on.</p>
+      <!-- The finale again, as a ceremony only: nothing in the game changes (review m8). -->
+      <button type="button" class="text-btn again" disabled={!!ceremony} onclick={() => game.startCeremony('finale', { replay: true })}>
+        Hear the first sound again
+      </button>
     {:else if !atPerseus}
       <p class="first-sub">needs Perseus, 1/1 and the harmonic series above it</p>
     {:else}
@@ -438,6 +442,10 @@
   }
   .first.is-reached .first-sub {
     color: var(--c-text-muted);
+  }
+  .again {
+    margin-top: 2px;
+    padding: 10px 0 6px;
   }
   .checks {
     margin-top: 8px;

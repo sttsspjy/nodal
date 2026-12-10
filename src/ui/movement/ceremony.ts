@@ -146,7 +146,7 @@ export function plateBox(plate: { plateRect(): { left: number; top: number; size
 export function columnBox(plate: Box | null, phone: boolean): Box {
   const W = window.innerWidth;
   const H = window.innerHeight;
-  const score = document.querySelector<HTMLElement>('[data-anchor="score"], .app > .score')?.getBoundingClientRect();
+  const score = document.querySelector<HTMLElement>('[data-anchor="score"]')?.getBoundingClientRect();
   if (phone) {
     const top = plate ? Math.min(H - 240, plate.y + plate.h + 28) : H * 0.5;
     return { x: 16, y: Math.max(16, top), w: W - 32, h: Math.max(200, H - Math.max(16, top) - 24) };
@@ -158,28 +158,42 @@ export function columnBox(plate: Box | null, phone: boolean): Box {
 }
 
 /**
- * The resonance number's box and size, so "+14 overtones" can take its place. On a phone with
- * the plate docked the readout has scrolled away; its place is then the dock's compact readout.
+ * The box around the text inside `el` (its visible text nodes, not its block boxes, which run
+ * the column's full width), or null.
  */
-export function readoutBox(): { box: Box; font: number; dock: boolean } | null {
+export function textBox(el: Element): Box | null {
+  let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (!n.textContent?.trim()) continue;
+    const p = n.parentElement;
+    if (p && getComputedStyle(p).visibility === 'hidden') continue;
+    range.selectNodeContents(n);
+    const q = range.getBoundingClientRect();
+    if (q.width < 1 || q.height < 1) continue;
+    l = Math.min(l, q.left);
+    t = Math.min(t, q.top);
+    r = Math.max(r, q.right);
+    b = Math.max(b, q.bottom);
+  }
+  return r > l ? { x: l, y: t, w: r - l, h: b - t } : null;
+}
+
+/**
+ * Where the readout's text is on screen, for the veil's hole while it shows "+14 overtones" (the
+ * shell renders game.ui.readoutOverride in both places). On a phone with the plate docked the
+ * readout has scrolled away; its place is then the dock's compact readout.
+ */
+export function readoutText(): Box | null {
   const H = window.innerHeight;
-  const a = document.querySelector<HTMLElement>('[data-anchor="readout"]');
+  const a = document.querySelector('[data-anchor="readout"]');
   if (a) {
-    const res = a.querySelector<HTMLElement>('.res') ?? (a.firstElementChild as HTMLElement | null) ?? a;
-    const r = res.getBoundingClientRect();
-    const all = a.getBoundingClientRect();
-    if (r.width > 0 && r.top >= 40 && all.bottom <= H) {
-      const font = parseFloat(getComputedStyle(res).fontSize) || 72;
-      return { box: { x: r.left, y: r.top, w: all.width, h: all.bottom - r.top }, font, dock: false };
-    }
+    const r = a.getBoundingClientRect();
+    if (r.width > 0 && r.top >= 40 && r.bottom <= H) return textBox(a);
   }
-  const dock = document.querySelector<HTMLElement>('.dockbar');
-  const dres = dock?.firstElementChild as HTMLElement | null;
-  if (dock && dres && parseFloat(getComputedStyle(dock).opacity) > 0.5) {
-    const r = dres.getBoundingClientRect();
-    const font = parseFloat(getComputedStyle(dres).fontSize) || 24;
-    return { box: { x: r.left, y: r.top, w: Math.max(r.width, 160), h: dock.getBoundingClientRect().bottom - r.top }, font, dock: true };
-  }
+  const dock = document.querySelector<HTMLElement>('[data-anchor="dockbar"]');
+  if (dock && parseFloat(getComputedStyle(dock).opacity) > 0.5) return textBox(dock);
   return null;
 }
 

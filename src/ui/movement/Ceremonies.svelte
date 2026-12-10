@@ -24,11 +24,10 @@
   import { setLook, type Look } from '../motion/look';
   import { setPlateLook } from '../bridge/plate';
   import { SpringValue } from '../motion/spring';
-  import { count } from '../format';
   import { descentShow } from './shared.svelte';
   import { PASSING, octavesLabel } from './copy';
   import {
-    Timeline, highestFirst, ringingOut, idleDrive, clamp01, smooth, plateBox, columnBox, readoutBox,
+    Timeline, highestFirst, ringingOut, idleDrive, clamp01, smooth, plateBox, columnBox, readoutText, textBox,
     MOVEMENT_CARD, FINALE_COPY, type Box, type Voice,
   } from './ceremony';
 
@@ -58,8 +57,10 @@
   /** The veil darkens with the room, so the room's dimming reads through it. */
   const veilFill = $derived(`color-mix(in srgb, var(--room), #000 ${(Math.max(0, -game.ui.roomDim) * 100).toFixed(1)}%)`);
 
-  type Gain = { box: Box; font: number; dock: boolean; on: boolean; html: string };
-  let gain = $state<Gain | null>(null);
+  /** While "+14 overtones" shows, the readout is cut out of the veil (the hole fades in). */
+  let gainHole = $state<{ x: number; y: number; w: number; h: number; r: number }[]>([]);
+  let gainOn = $state(false);
+  let gainShown = false;
   let card = $state<{ numeral: string; title: string; tempo: string; line: string } | null>(null);
   let cardStep = $state(0);
   let fin = $state({ entered: -1, title: false, p1: false, p2: false, button: false });
@@ -75,8 +76,6 @@
   let ended = false;
   let prevFocus: Element | null = null;
   let plateHit = false;
-  let rollSpring: SpringValue | null = null;
-  let hidden: Animation[] = [];
   let timers: number[] = [];
   let measureTick = 0;
   let holeKind: 'plate' | 'descend' = 'plate';
@@ -111,7 +110,9 @@
     canSkip = false;
     reduced = game.ui.reducedMotion;
     phone = game.ui.phone || window.innerWidth <= 640;
-    gain = null;
+    gainShown = false;
+    gainOn = false;
+    gainHole = [];
     card = null;
     cardStep = 0;
     fin = { entered: -1, title: false, p1: false, p2: false, button: false };
@@ -157,8 +158,9 @@
     offFrame = null;
     veilMs = ms;
     veilA = 0;
-    if (gain) gain = { ...gain, on: false };
-    showReadout(Math.min(ms, 600));
+    // The readout returns to resonance as the column comes back.
+    game.ui.readoutOverride = null;
+    gainShown = false;
     if (cardStep > 0) cardStep = 3;
     fin = { ...fin, title: false, p1: false, p2: false, button: false, entered: kind === 'finale' ? -1 : fin.entered };
     descentShow.active = false;
@@ -173,17 +175,14 @@
   function cleanup() {
     tl?.stop();
     tl = null;
-    rollSpring?.stop();
-    rollSpring = null;
     for (const t of timers) clearTimeout(t);
     timers = [];
-    for (const a of hidden) a.cancel();
-    hidden = [];
     current = null;
     finish = null;
     kind = null;
     leaving = false;
-    gain = null;
+    gainOn = false;
+    gainHole = [];
     card = null;
     holes = [];
     band = null;
@@ -230,6 +229,7 @@
     offFrame = null;
     descentShow.active = false;
     game.ui.captionOverride = null;
+    game.ui.readoutOverride = null;
     game.ui.roomDim = 0;
     cleanup();
   }
@@ -275,15 +275,17 @@
         const h = holeFor(el, 14, 8, 12);
         if (h) hs.push(h);
       }
-      const ro = holeFor(document.querySelector('[data-anchor="readout"]'), 14, 8, 12);
-      if (ro) hs.push(ro);
+      const ra = document.querySelector('[data-anchor="readout"]');
+      const ro = ra && textBox(ra);
+      if (ro) hs.push({ x: ro.x - 18, y: ro.y - 10, w: ro.w + 36, h: ro.h + 20, r: 14 });
       if (game.ui.captionOverride) {
-        const cap = holeFor(document.querySelector('.stage .caption .cap-override'), 12, 8, 12);
+        const cap = holeFor(document.querySelector('[data-anchor="caption-override"]'), 12, 8, 12);
         if (cap) hs.push(cap);
       }
     }
     holes = hs;
-    const tb = phone ? document.querySelector('.tabbar')?.getBoundingClientRect() : null;
+    if (gainShown) gainHole = readoutHoles();
+    const tb = phone ? document.querySelector('[data-anchor="tabbar"]')?.getBoundingClientRect() : null;
     band = tb && tb.height > 0 && tb.top < vh ? { x: tb.left, y: tb.top, w: tb.width, h: tb.height } : null;
   }
 
@@ -305,41 +307,21 @@
     setPlateLook(look, ms);
   }
 
-  /** The readout (or, on a phone with the plate docked, the dock's readout) steps aside. */
-  function hideReadout(dock: boolean) {
-    const sel = dock ? '.dockbar > *' : '[data-anchor="readout"] > *';
-    for (const el of document.querySelectorAll<HTMLElement>(sel)) {
-      hidden.push(el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 0 : 240, fill: 'forwards' }));
-    }
-  }
-  function showReadout(ms: number) {
-    const list = hidden;
-    hidden = [];
-    for (const a of list) {
-      const el = (a.effect as KeyframeEffect | null)?.target as HTMLElement | null;
-      a.cancel();
-      if (el && ms > 0 && !reduced) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'linear' });
-    }
+  function readoutHoles() {
+    const b = readoutText();
+    return b ? [{ x: b.x - 18, y: b.y - 10, w: b.w + 36, h: b.h + 20, r: 14 }] : [];
   }
 
-  /** "+14 overtones" in bronze, in the readout's place, rolling up with the number spring. */
+  /**
+   * "+14 overtones" in bronze, in the readout's place (the shell's readout rolls it up on the
+   * number spring), and the readout is cut out of the veil so it is the brightest thing there.
+   */
   function showGain(n: number) {
-    const rb = readoutBox();
-    const box = rb?.box ?? { x: phone ? 16 : col.x, y: phone ? 18 : 120, w: 320, h: 80 };
-    const font = rb?.font ?? (phone ? 42 : 72);
-    const dock = rb?.dock ?? false;
-    hideReadout(dock);
-    gain = { box, font, dock, on: false, html: '+' + count(reduced ? n : 0) };
-    requestAnimationFrame(() => {
-      if (gain) gain = { ...gain, on: true };
-    });
-    if (reduced || n <= 0) return;
-    rollSpring?.stop();
-    rollSpring = new SpringValue(0, 'number', (v) => {
-      if (gain) gain = { ...gain, html: '+' + count(Math.round(v)) };
-    }, 0.5);
-    rollSpring.always = true;
-    later(200, () => rollSpring?.to(n));
+    game.ui.readoutOverride = { text: `+${n.toLocaleString('en-US')}`, tone: 'overtone', value: n, prefix: '+', unit: 'overtones' };
+    gainShown = true;
+    gainOn = false;
+    gainHole = readoutHoles();
+    requestAnimationFrame(() => requestAnimationFrame(() => (gainOn = gainShown)));
   }
 
   function overtonesFrom(data: Record<string, unknown>): number {
@@ -778,6 +760,7 @@
           <rect width={vw} height={vh} fill="#fff" />
           <g filter="url(#nd-cer-feather)">
             {#each holes as h, i (i)}<rect x={h.x} y={h.y} width={h.w} height={h.h} rx={h.r} fill="#000" />{/each}
+            {#each gainHole as h, i (i)}<rect class="hole-fade" class:is-on={gainOn} x={h.x} y={h.y} width={h.w} height={h.h} rx={h.r} fill="#000" />{/each}
           </g>
         </mask>
       </defs>
@@ -795,21 +778,6 @@
       <path d={hitPath} fill-rule="evenodd" onpointerdown={onPointer} />
     </svg>
 
-    {#if gain}
-      <div
-        class="gain"
-        class:is-on={gain.on}
-        class:is-dock={gain.dock}
-        style:left="{gain.box.x}px"
-        style:top="{gain.box.y}px"
-        style:width="{gain.box.w}px"
-        style:--fs="{gain.font}px"
-        aria-hidden="true"
-      >
-        <p class="gain-n num">{@html gain.html}</p>
-        <p class="gain-u">overtones</p>
-      </div>
-    {/if}
 
     {#if card}
       <div class="card" class:s1={cardStep >= 1 && cardStep < 3} class:s2={cardStep === 2} style={blockStyle} aria-live="polite">
@@ -885,55 +853,13 @@
     pointer-events: none;
   }
 
-  /* ---- "+14 overtones" in the readout's place: the same size and line as the number ---- */
-  .gain {
-    position: absolute;
-    opacity: 0;
-    transition: opacity 320ms linear;
+  /* the readout's hole opens as "+14 overtones" arrives */
+  .hole-fade {
+    fill-opacity: 0;
+    transition: fill-opacity 320ms linear;
   }
-  .gain.is-on {
-    opacity: 1;
-  }
-  .is-leaving .gain {
-    transition-duration: 600ms;
-  }
-  .gain-n {
-    margin-left: -4px;
-    font-size: var(--fs);
-    font-weight: var(--w-light);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--track-readout);
-    color: var(--c-overtone);
-    white-space: nowrap;
-  }
-  .gain-u {
-    margin-top: 12px;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: var(--t-body);
-    color: var(--c-text-muted);
-  }
-  .is-phone .gain {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-  .is-phone .gain-n {
-    margin-left: -2px;
-  }
-  .is-phone .gain-u {
-    margin-top: 0;
-    font-size: 14px;
-  }
-  .gain.is-dock {
-    display: block;
-  }
-  .gain.is-dock .gain-n {
-    margin-left: 0;
-  }
-  .gain.is-dock .gain-u {
-    margin-top: 4px;
-    font-size: 14px;
+  .hole-fade.is-on {
+    fill-opacity: 1;
   }
 
   /* ---- The movement's title card, in the column's place ---- */
@@ -1091,7 +1017,7 @@
   .is-reduced .fin-title,
   .is-reduced .fin-p,
   .is-reduced .fin-act,
-  .is-reduced .gain {
+  .is-reduced .hole-fade {
     transition: none;
   }
 
