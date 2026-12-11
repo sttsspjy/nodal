@@ -151,7 +151,9 @@
             acc = 0;
           }
           if (t && pops.childElementCount < 28) {
-            spawn(t, clamp(x, 0.1, 0.9), clamp(y - 0.07, 0.1, 0.88), 'big');
+            // Start low enough that the whole rise stays on the plate, not over the score above it.
+            const top = Math.min(0.5, 134 / Math.max(1, pops.clientHeight));
+            spawn(t, clamp(x, 0.1, 0.9), clamp(y - 0.07, top, 0.88), 'big');
             sincePop = 0;
           }
         }
