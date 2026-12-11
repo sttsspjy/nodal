@@ -11,7 +11,7 @@ import { tween, smooth } from './spring';
 export type Look = '1' | '2' | '3' | 'finale';
 
 const TOKENS = [
-  'room', 'room-raised', 'room-sunk', 'hairline', 'ink', 'ink-2', 'ink-3', 'lamp', 'lamp-glow', 'sand',
+  'bg', 'bg-deep', 'bg-tint',
   'plate-base', 'plate-sheen', 'plate-grain', 'plate-grain-shade', 'plate-ridge', 'plate-glow', 'plate-clamp',
 ] as const;
 
@@ -101,7 +101,7 @@ export function currentLook(): Look | null {
 function setThemeColor(): void {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
-  const v = getComputedStyle(document.documentElement).getPropertyValue('--room').trim();
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   if (v) meta.setAttribute('content', v);
 }
 

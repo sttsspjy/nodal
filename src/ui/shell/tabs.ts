@@ -1,35 +1,37 @@
-// Which tabs exist right now, their labels, and their "new" dots (from the engine's unseen keys).
-// DESIGN 13.7: I = Voices, Tuning, Overtones, Figures; II = Voices, Stations, Tuning, Overtones,
-// Figures; III and free play = Voices, Depth, Tuning, Overtones, Figures.
+// Which tabs exist right now, their labels and icons, and their "new" dots (from the engine's
+// unseen keys). Tab ids keep the engine's names; the labels are what the player reads.
 
+import * as G from '../../game';
 import type { GameState } from '../../game';
 import type { Tab } from '../game.svelte';
+import type { Icon } from '../icons';
 
 export interface TabDef {
   id: Tab;
   label: string;
+  icon: Icon;
 }
 
 const T: Record<Tab, TabDef> = {
-  voices: { id: 'voices', label: 'Voices' },
-  tuning: { id: 'tuning', label: 'Tuning' },
-  overtones: { id: 'overtones', label: 'Overtones' },
-  figures: { id: 'figures', label: 'Figures' },
-  stations: { id: 'stations', label: 'Stations' },
-  depth: { id: 'depth', label: 'Depth' },
+  voices: { id: 'voices', label: 'Shop', icon: 'bag' },
+  overtones: { id: 'overtones', label: 'Upgrades', icon: 'upgrades' },
+  tuning: { id: 'tuning', label: 'Chords', icon: 'note' },
+  figures: { id: 'figures', label: 'Patterns', icon: 'pattern' },
+  stations: { id: 'stations', label: 'Mics', icon: 'mic' },
+  depth: { id: 'depth', label: 'Depth', icon: 'down' },
 };
 
-/**
- * The score tabs appear together once the plate has found its first mode (about half a minute
- * in): before that there is one voice and nothing to switch to.
- */
+export const TAB_LABEL = (t: Tab) => T[t].label;
+
+/** Tabs appear as their features unlock; before the first pattern there is only the shop. */
 export function visibleTabs(s: GameState): TabDef[] {
   const has = (f: string) => s.features.includes(f as never);
-  if (!has('modes') && s.movement === 1 && s.overtonesEarned === 0) return [];
   const out: TabDef[] = [T.voices];
   if (s.movement === 2 && has('stations')) out.push(T.stations);
   if (s.movement === 3 && has('descent')) out.push(T.depth);
-  out.push(T.tuning, T.overtones, T.figures);
+  if (s.overtonesEarned > 0 || has('overtones') || G.ringOutGain(s) >= 1) out.push(T.overtones);
+  if (has('tuning')) out.push(T.tuning);
+  if (has('modes')) out.push(T.figures);
   return out;
 }
 

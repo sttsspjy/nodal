@@ -1,101 +1,56 @@
 /*
- * Nodal design tokens.
- * The reasoning behind every value lives in docs/DESIGN.md. Change it there first.
- *
- * One idea runs the palette: the room is dark and there is one light in it.
- * The light's colour is the movement (I lamp 3200 K, II cloud and sea, III starlight,
- * finale 3000 K). Things you can act on are lit; things you cannot are in shade.
- *
- * Fonts are loaded by src/ui/fonts.ts (fontsource imports), never by @font-face here.
+ * Nodal tokens (redesign 2026-12-11). A bright game: each stage has its own strong colour,
+ * the shop sits on white cards, anything you can afford is green. One rounded sans (Nunito).
+ * Fonts are loaded by src/ui/fonts.ts.
  */
 
 :root {
-  /* ---------- Core palette, movement I: the workshop lamp ---------- */
-  --room: #201e1a;          /* the dark around the lamp; page ground */
-  --room-raised: #2a2723;   /* sheets, popovers, hovered rows: nearer the lamp */
-  --room-sunk: #181613;     /* tracks, wells, segmented-control trough */
-  --hairline: #38342e;      /* 1px rules and outlines */
-  --ink: #ede7db;           /* primary text */
-  --ink-2: #a39c90;         /* secondary text, unaffordable costs */
-  --ink-3: #78726a;         /* locked silhouettes, disabled; never for text you must read */
-  --lamp: #f4d7a6;          /* the light: affordable, primary action, focus, selection */
-  --lamp-glow: rgb(244 215 166 / 0.14); /* lit fill behind an affordable row on hover/press */
-  --bronze: #c99556;        /* overtones (prestige currency). Constant across movements */
-  --danger: #ef6b5e;        /* erase save only */
-  --sand: #e9dcc3;          /* sand in UI drawings (figure book, chord trace) */
+  /* ---------- Stage colour (Stage 1: Workshop, blue) ---------- */
+  --bg: #3478f6;
+  --bg-deep: #255fdc;
+  --bg-tint: #5b93ff;        /* chips and wells on the coloured ground */
+  --on-bg: #ffffff;
+  --on-bg-2: rgb(255 255 255 / 0.78);
 
-  /* ---------- Semantic roles (use these in components) ---------- */
-  --c-bg: var(--room);
-  --c-surface: var(--room-raised);
-  --c-well: var(--room-sunk);
-  --c-rule: var(--hairline);
-  --c-text: var(--ink);
-  --c-text-muted: var(--ink-2);
-  --c-locked: var(--ink-3);
-  --c-affordable: var(--lamp);
-  --c-unaffordable: var(--ink-2);
-  --c-new: var(--lamp);
-  --c-focus: var(--lamp);
-  --c-overtone: var(--bronze);
-  --c-danger: var(--danger);
-  --c-drawing: var(--sand);
+  /* ---------- Plate (mirrors src/plate/palette.ts, crossfaded by motion/look.ts) ---------- */
+  --plate-base: #1b2a4e;
+  --plate-sheen: #4c6cb3;
+  --plate-grain: #ffe9a6;
+  --plate-grain-shade: #e8c66b;
+  --plate-ridge: #fff8dc;
+  --plate-glow: #ffd54a;
+  --plate-clamp: #ff9f0a;
 
-  /* ---------- Plate palette (CSS mirror of PlatePalette; renderer uses the floats in DESIGN.md) ---------- */
-  --plate-base: #0f1113;    /* blued steel */
-  --plate-sheen: #5c5146;   /* lamp reflection on the steel, max */
-  --plate-grain: #e9dcc3;   /* sand, lit */
-  --plate-grain-shade: #c9b693; /* sand, side away from the lamp */
-  --plate-ridge: #fff4e0;   /* where grains pile up */
-  --plate-glow: #f4d7a6;    /* vibration glow, additive, scaled by drive */
-  --plate-clamp: #8c6a42;   /* centre bolt */
+  /* ---------- Cards (white, like iOS grouped lists) ---------- */
+  --card: #ffffff;
+  --card-2: #f2f2f7;         /* inset wells, segmented trough, locked rows */
+  --label: #1c1c1e;
+  --label-2: #6e6e73;
+  --label-3: #aeaeb2;
+  --sep: #e5e5ea;
+
+  /* ---------- Game colours ---------- */
+  --buy: #30c45a;            /* you can afford it */
+  --buy-deep: #24a84a;
+  --off: #e9e9ee;            /* you cannot yet */
+  --off-label: #8e8e93;
+  --note: #ffd60a;           /* the notes currency */
+  --gem: #bf5af2;            /* gems */
+  --gem-deep: #9b3fd0;
+  --warn: #ff3b30;
+  --focus: #ffd60a;
 
   /* ---------- Type ---------- */
-  --font-sans: 'Sofia Sans Variable', 'Sofia Sans', ui-sans-serif, sans-serif;
-  --font-serif: 'Brygada 1918 Variable', 'Brygada 1918', ui-serif, Georgia, serif;
+  --font: 'Nunito Variable', 'Nunito', ui-rounded, -apple-system, 'SF Pro Rounded', 'Pretendard', system-ui, sans-serif;
 
-  /* Scale from the classic typographic scale (Bringhurst): 12 14 16 18 21 24 36 48 72 */
-  --t-micro: 0.75rem;   /* 12: units, captions under drawings */
-  --t-small: 0.875rem;  /* 14: controls, secondary lines */
-  --t-body: 1rem;       /* 16: body sans */
-  --t-name: 1.125rem;   /* 18: voice names (serif) */
-  --t-title: 1.3125rem; /* 21: movement title, sheet titles */
-  --t-head: 1.5rem;     /* 24: phone sheet titles, mode label on desktop */
-  --t-chord: 2.25rem;   /* 36: chord ratio 4 : 5 : 6 : 7 */
-  --t-read-s: 3rem;     /* 48: resonance readout on phone */
-  --t-read-l: 4.5rem;   /* 72: resonance readout on desktop */
-
-  --lh-tight: 1;        /* display numerals */
-  --lh-sans: 1.35;
-  --lh-serif: 1.45;     /* serif gets more leading than sans */
-
-  --w-light: 300;       /* readout numerals */
-  --w-regular: 420;     /* sans text: a hair above 400 so it holds on dark ground */
-  --w-medium: 540;      /* sans emphasis, buttons */
-  --w-serif: 430;       /* serif names */
-  --w-dynamic: 700;     /* pp mf ff, serif bold italic */
-
-  --track-readout: -0.025em;
-  --track-small: 0.012em;
-
-  /* ---------- Space (4 px base) ---------- */
-  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
-  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
-  --gutter: 48px;          /* desktop page margin */
-  --gutter-phone: 16px;
-  --row-h: 60px;           /* voice row, two lines */
-  --row-h-phone: 56px;
-  --hit: 44px;             /* minimum touch target */
-
-  /* ---------- Radii: by hierarchy, not one value everywhere ---------- */
-  --r-plate: 3px;          /* machined plate corner */
-  --r-row: 8px;            /* lit fill behind a row */
-  --r-control: 10px;       /* buttons, segmented pill */
-  --r-sheet: 22px;         /* phone sheets (top corners only) */
-  --r-pill: 999px;         /* fret dots, switches */
-
-  /* ---------- Elevation: only the plate casts a shadow ---------- */
-  --shadow-plate: 0 40px 80px -24px rgb(0 0 0 / 0.65), 0 2px 6px rgb(0 0 0 / 0.5);
-  --shadow-sheet: 0 -1px 0 var(--hairline), 0 -24px 48px rgb(0 0 0 / 0.35);
+  /* ---------- Shape ---------- */
+  --r-card: 22px;
+  --r-control: 12px;
+  --r-tile: 12px;
+  --r-pill: 999px;
+  --hit: 44px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.12);
+  --shadow-plate: 0 18px 40px -12px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.25);
 
   /* ---------- Layers ---------- */
   --z-plate: 0;
@@ -105,167 +60,116 @@
   --z-toast: 40;
   --z-ceremony: 50;
 
-  /* ---------- Motion ----------
-   * Springs are mass 1. k = (2*pi/response)^2, c = 4*pi*dampingFraction/response.
-   * JS springs (interruptible, keep velocity) read the -k and -c values.
-   * The linear() curves are the same springs sampled from rest, for plain CSS transitions.
-   */
-  --spring-press-k: 1542;   --spring-press-c: 67.5;   /* response .16, damping .86 */
-  --spring-pill-k: 385.5;   --spring-pill-c: 32.2;    /* .32, .82 */
-  --spring-sheet-k: 223.8;  --spring-sheet-c: 26.3;   /* .42, .88 open */
-  --spring-close-k: 304.6;  --spring-close-c: 34.9;   /* .36, 1.0 close, no bounce */
-  --spring-number-k: 273.4; --spring-number-c: 33.1;  /* .38, 1.0 never overshoots a value */
-  --spring-reveal-k: 109.7; --spring-reveal-c: 16.8;  /* .60, .80 new voice row */
-  --spring-mode-k: 157.9;   --spring-mode-c: 22.6;    /* .50, .90 mode caption */
-  --spring-snap-k: 584;     --spring-snap-c: 30;      /* .26, .62 fret snap, settles like a string */
-  --spring-plate-k: 195;    --spring-plate-c: 24;     /* .45, .86 phone plate rescale */
+  /* ---------- Motion (mass-1 springs; see motion/spring.ts) ---------- */
+  --spring-press-k: 1542;   --spring-press-c: 67.5;
+  --spring-pill-k: 385.5;   --spring-pill-c: 32.2;
+  --spring-sheet-k: 223.8;  --spring-sheet-c: 26.3;
+  --spring-close-k: 304.6;  --spring-close-c: 34.9;
+  --spring-number-k: 273.4; --spring-number-c: 33.1;
+  --spring-reveal-k: 109.7; --spring-reveal-c: 16.8;
+  --spring-mode-k: 157.9;   --spring-mode-c: 22.6;
+  --spring-snap-k: 584;     --spring-snap-c: 30;
+  --spring-plate-k: 195;    --spring-plate-c: 24;
+  --ease-spring: linear(0, 0.075, 0.242, 0.442, 0.645, 0.806, 0.927, 1.009, 1.057, 1.078, 1.08, 1.07, 1.055, 1.039, 1.024, 1.012, 1.003, 0.998, 0.995, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 0.999, 1);
+  --dur-spring: 520ms;
 
-  --ease-press: linear(0, 0.058, 0.193, 0.336, 0.475, 0.599, 0.714, 0.795, 0.858, 0.909, 0.942, 0.965, 0.981, 0.992, 0.998, 1.001, 1.003, 1.003, 1.003, 1.003, 1.002, 1.002, 1.002, 1.001, 1);
-  --dur-press: 260ms;
-  --ease-pill: linear(0, 0.05, 0.167, 0.312, 0.449, 0.582, 0.69, 0.779, 0.852, 0.907, 0.944, 0.97, 0.989, 1, 1.006, 1.009, 1.01, 1.01, 1.008, 1.007, 1.006, 1.004, 1.003, 1.002, 1.002, 1.001, 1);
-  --dur-pill: 490ms;
-  --ease-sheet: linear(0, 0.043, 0.146, 0.268, 0.398, 0.515, 0.623, 0.711, 0.783, 0.843, 0.887, 0.922, 0.947, 0.966, 0.979, 0.988, 0.994, 0.998, 1.001, 1.002, 1.002, 1.003, 1.002, 1.002, 1.002, 1.002, 1.001, 1.001, 1);
-  --dur-sheet: 600ms;
-  --ease-close: linear(0, 0.051, 0.166, 0.293, 0.418, 0.536, 0.631, 0.714, 0.778, 0.829, 0.871, 0.901, 0.925, 0.944, 0.958, 0.969, 0.977, 0.983, 0.987, 0.991, 0.993, 0.995, 0.996, 0.997, 0.998, 0.999, 1);
-  --dur-close: 570ms;
-  --ease-reveal: linear(0, 0.046, 0.147, 0.279, 0.416, 0.545, 0.655, 0.751, 0.829, 0.887, 0.932, 0.964, 0.986, 1, 1.008, 1.013, 1.014, 1.014, 1.013, 1.011, 1.009, 1.007, 1.006, 1.004, 1.003, 1.002, 1.001, 1);
-  --dur-reveal: 860ms;
-  --ease-snap: linear(0, 0.075, 0.242, 0.442, 0.645, 0.806, 0.927, 1.009, 1.057, 1.078, 1.08, 1.07, 1.055, 1.039, 1.024, 1.012, 1.003, 0.998, 0.995, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 0.999, 1);
-  --dur-snap: 480ms;
+  /* ---------- Old names still read by a few components (kept as aliases) ---------- */
+  --room: var(--bg);
+  --room-raised: var(--card);
+  --room-sunk: var(--card-2);
+  --hairline: var(--sep);
+  --ink: var(--label);
+  --ink-2: var(--label-2);
+  --ink-3: var(--label-3);
+  --lamp: var(--buy);
+  --lamp-glow: rgb(48 196 90 / 0.14);
+  --bronze: var(--gem);
+  --danger: var(--warn);
+  --sand: var(--plate-grain);
+  --c-bg: var(--bg);
+  --c-surface: var(--card);
+  --c-well: var(--card-2);
+  --c-rule: var(--sep);
+  --c-text: var(--label);
+  --c-text-muted: var(--label-2);
+  --c-locked: var(--label-3);
+  --c-affordable: var(--buy);
+  --c-unaffordable: var(--label-2);
+  --c-new: var(--buy);
+  --c-focus: var(--focus);
+  --c-overtone: var(--gem);
+  --c-danger: var(--warn);
+  --c-drawing: var(--plate-grain);
+  --font-sans: var(--font);
+  --r-plate: 18px;
+  --r-row: 14px;
+  --r-sheet: 26px;
+  --t-small: 0.875rem;
+  --t-body: 1rem;
+  --gutter: 32px;
+  --gutter-phone: 16px;
 
-  /* Ring-down of light and sound: exponential, tau in ms */
-  --tau-bow-release: 900;
-  --tau-ring-out: 1800;
-
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* ---------- Movement II: the Earth. Light through cloud and sea water ---------- */
+/* ---------- Stage 2: Earth, green ---------- */
 [data-movement='2'] {
-  --room: #1b1f1e;
-  --room-raised: #242928;
-  --room-sunk: #151817;
-  --hairline: #333a38;
-  --ink: #e5eae6;
-  --ink-2: #9aa39f;
-  --ink-3: #6b7471;
-  --lamp: #bfe3d3;
-  --lamp-glow: rgb(191 227 211 / 0.13);
-  --sand: #dddacd;
-  --plate-base: #15120f;   /* dark bronze disc: bells and gongs are bronze */
-  --plate-sheen: #4d514d;
-  --plate-grain: #dddacd;
-  --plate-grain-shade: #b9b7aa;
-  --plate-ridge: #f4f6f0;
-  --plate-glow: #bfe3d3;
-  --plate-clamp: #8c6a42;
+  --bg: #1ca866;
+  --bg-deep: #138a52;
+  --bg-tint: #3fc285;
+  --plate-base: #0f3a2d;
+  --plate-sheen: #2f8f6b;
+  --plate-grain: #f4ffe0;
+  --plate-grain-shade: #c8e6a0;
+  --plate-ridge: #fffff0;
+  --plate-glow: #8dffbe;
+  --plate-clamp: #ffcc00;
 }
 
-/* ---------- Movement III: the sky. Starlight ---------- */
+/* ---------- Stage 3: Space, night blue ---------- */
 [data-movement='3'] {
-  --room: #12141b;
-  --room-raised: #1b1e27;
-  --room-sunk: #0e1015;
-  --hairline: #2a2e3a;
-  --ink: #e4e8f3;
-  --ink-2: #959bae;
-  --ink-3: #646a7e;
-  --lamp: #c5d4fa;
-  --lamp-glow: rgb(197 212 250 / 0.13);
-  --sand: #d6dcea;
-  --plate-base: #0a0c12;   /* the sphere's night side */
-  --plate-sheen: #5a6890;  /* limb light */
-  --plate-grain: #d6dcea;
-  --plate-grain-shade: #aab2c6;
-  --plate-ridge: #f3f6ff;
-  --plate-glow: #c5d4fa;
-  --plate-clamp: #3a4256;
+  --bg: #2b3aa8;
+  --bg-deep: #1d2880;
+  --bg-tint: #4656c4;
+  --plate-base: #121a44;
+  --plate-sheen: #3b4fb0;
+  --plate-grain: #dce8ff;
+  --plate-grain-shade: #a9bef0;
+  --plate-ridge: #ffffff;
+  --plate-glow: #8fb8ff;
+  --plate-clamp: #bf5af2;
 }
 
-/* ---------- Finale: the young universe at 3000 K, the colour of the first lamp ---------- */
+/* ---------- The end: orange ---------- */
 [data-movement='finale'] {
-  --room: #241910;
-  --room-raised: #2f2216;
-  --room-sunk: #1c130c;
-  --hairline: #45331f;
-  --ink: #fbebd8;
-  --ink-2: #c4a98a;
-  --ink-3: #87705a;
-  --lamp: #ffb46b;
-  --lamp-glow: rgb(255 180 107 / 0.16);
-  --sand: #ffd9aa;
-  --plate-base: #120c08;
-  --plate-sheen: #7a4a22;
-  --plate-grain: #ffd9aa;
-  --plate-grain-shade: #e0a96a;
-  --plate-ridge: #fff1de;
-  --plate-glow: #ffb46b;
-  --plate-clamp: #7a4a22;
+  --bg: #ff8a3d;
+  --bg-deep: #ec6b1f;
+  --bg-tint: #ffa266;
+  --plate-base: #3b1608;
+  --plate-sheen: #b5541e;
+  --plate-grain: #ffe4b5;
+  --plate-grain-shade: #f2b66b;
+  --plate-ridge: #fff6e5;
+  --plate-glow: #ffb15c;
+  --plate-clamp: #ff453a;
 }
 
-/* ---------- Base usage helpers (components may copy these, not override tokens) ---------- */
-.nd-num {
-  font-family: var(--font-sans);
+.num {
   font-variant-numeric: tabular-nums lining-nums;
-  font-feature-settings: 'tnum' 1, 'lnum' 1;
-}
-.nd-frac {
-  font-family: var(--font-serif);
-  font-variant-numeric: diagonal-fractions lining-nums;
-}
-.nd-dynamic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: var(--w-dynamic);
-  letter-spacing: 0.01em;
-}
-.nd-focus:focus-visible,
-:where(button, [role='button'], a, input, [tabindex]):focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 3px;
 }
 
-/* ---------- Movement crossfade (DESIGN.md 2.3, 13.5): done in OKLab by src/ui/motion/look.ts ---------- */
-:root {
-  --dur-movement: 2400ms; /* a Rest: square to circle to sphere */
-  --dur-finale: 8000ms;   /* the first sound: starlight back to lamplight */
+:where(button, [role='button'], a, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --ease-press: linear; --dur-press: 1ms;
-    --ease-pill: ease-out; --dur-pill: 120ms;
-    --ease-sheet: ease-out; --dur-sheet: 160ms;
-    --ease-close: ease-in; --dur-close: 120ms;
-    --ease-reveal: ease-out; --dur-reveal: 160ms;
-    --ease-snap: ease-out; --dur-snap: 100ms;
+    --ease-spring: ease-out;
+    --dur-spring: 120ms;
   }
 }
-
-/* ---------- Appended by the UI shell: the "Reduce motion" setting (Settings: System / On / Off) ----------
- * <html data-reduce-motion="on|off"> overrides the system preference. Values mirror the blocks above.
- */
 :root[data-reduce-motion='on'] {
-  --ease-press: linear; --dur-press: 1ms;
-  --ease-pill: ease-out; --dur-pill: 120ms;
-  --ease-sheet: ease-out; --dur-sheet: 160ms;
-  --ease-close: ease-in; --dur-close: 120ms;
-  --ease-reveal: ease-out; --dur-reveal: 160ms;
-  --ease-snap: ease-out; --dur-snap: 100ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root[data-reduce-motion='off'] {
-    --ease-press: linear(0, 0.058, 0.193, 0.336, 0.475, 0.599, 0.714, 0.795, 0.858, 0.909, 0.942, 0.965, 0.981, 0.992, 0.998, 1.001, 1.003, 1.003, 1.003, 1.003, 1.002, 1.002, 1.002, 1.001, 1);
-    --dur-press: 260ms;
-    --ease-pill: linear(0, 0.05, 0.167, 0.312, 0.449, 0.582, 0.69, 0.779, 0.852, 0.907, 0.944, 0.97, 0.989, 1, 1.006, 1.009, 1.01, 1.01, 1.008, 1.007, 1.006, 1.004, 1.003, 1.002, 1.002, 1.001, 1);
-    --dur-pill: 490ms;
-    --ease-sheet: linear(0, 0.043, 0.146, 0.268, 0.398, 0.515, 0.623, 0.711, 0.783, 0.843, 0.887, 0.922, 0.947, 0.966, 0.979, 0.988, 0.994, 0.998, 1.001, 1.002, 1.002, 1.003, 1.002, 1.002, 1.002, 1.002, 1.001, 1.001, 1);
-    --dur-sheet: 600ms;
-    --ease-close: linear(0, 0.051, 0.166, 0.293, 0.418, 0.536, 0.631, 0.714, 0.778, 0.829, 0.871, 0.901, 0.925, 0.944, 0.958, 0.969, 0.977, 0.983, 0.987, 0.991, 0.993, 0.995, 0.996, 0.997, 0.998, 0.999, 1);
-    --dur-close: 570ms;
-    --ease-reveal: linear(0, 0.046, 0.147, 0.279, 0.416, 0.545, 0.655, 0.751, 0.829, 0.887, 0.932, 0.964, 0.986, 1, 1.008, 1.013, 1.014, 1.014, 1.013, 1.011, 1.009, 1.007, 1.006, 1.004, 1.003, 1.002, 1.001, 1);
-    --dur-reveal: 860ms;
-    --ease-snap: linear(0, 0.075, 0.242, 0.442, 0.645, 0.806, 0.927, 1.009, 1.057, 1.078, 1.08, 1.07, 1.055, 1.039, 1.024, 1.012, 1.003, 0.998, 0.995, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 0.999, 1);
-    --dur-snap: 480ms;
-  }
+  --ease-spring: ease-out;
+  --dur-spring: 120ms;
 }

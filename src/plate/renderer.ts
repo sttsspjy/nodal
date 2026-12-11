@@ -1,4 +1,4 @@
-// The plate: a WebGL2 renderer of a vibrating metal plate dusted with sand.
+﻿// The plate: a WebGL2 renderer of a vibrating metal plate dusted with sand.
 // Grains live in two GPU buffers updated by transform feedback; each frame they are
 // splatted into a density buffer, blurred into a height field, and composited over a
 // brushed-metal plate lit by a lamp. See docs/PLATE_API.md.
@@ -37,7 +37,7 @@ const CUBE_SIZE_CPU = 64;
 const GRAIN_R = 0.0014;          // grain radius
 const N_REF = 131072;            // grain count at which grains have radius GRAIN_R
 const MARGIN = 1.07;             // density buffer covers the plate plus hops past the rim
-const Q_SQUARE = 64;             // superellipse exponent of the square plate
+const Q_SQUARE = 14;             // superellipse exponent of the square plate
 const CLAMP_R = 0.044;           // centre clamp radius
 const A0 = 0.05;                 // lift-off threshold
 const RIDGE_W = 0.021;           // max ridge half-width (the fringe); the core is ~a third of it
@@ -197,7 +197,7 @@ export class PlateImpl implements Plate {
   private floatOK = false;
   private fieldSize = FIELD_SIZE;
   private cubeSize = CUBE_SIZE;
-  private slotGrad: number[][] = [[4, 4, 4], [4, 4, 4]]; // [domain][slot] mean |∇f| on the lines
+  private slotGrad: number[][] = [[4, 4, 4], [4, 4, 4]]; // [domain][slot] mean |?놾| on the lines
   private cpuFlat: (Float32Array | null)[] = [null, null, null];
   private cpuCube: (Float32Array[] | null)[] = [null, null, null];
   private extTimer: { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number } | null = null;
@@ -955,7 +955,7 @@ export class PlateImpl implements Plate {
     gl.bindVertexArray(this.emptyVao);
     const down = this.pDown, bl = this.pBlur;
     gl.activeTexture(gl.TEXTURE0);
-    // density → half
+    // density ??half
     gl.useProgram(down.prog);
     gl.uniform1i(down.loc.get('uSrc') ?? null, 0);
     gl.uniform1i(down.loc.get('uFromDensity') ?? null, 1);
@@ -970,7 +970,7 @@ export class PlateImpl implements Plate {
     gl.bindTexture(gl.TEXTURE_2D, this.halfB!.tex);
     gl.uniform2f(bl.loc.get('uStep') ?? null, 0, 1 / this.halfA!.h);
     this.fsPass(this.halfA!);
-    // half → quarter
+    // half ??quarter
     gl.useProgram(down.prog);
     gl.uniform1i(down.loc.get('uFromDensity') ?? null, 0);
     gl.bindTexture(gl.TEXTURE_2D, this.halfA!.tex);
