@@ -24,7 +24,7 @@
   }
 </script>
 
-<div class="tabs {variant}" role="tablist" aria-label="Sections" tabindex="-1" onkeydown={onKey}>
+<div class="tabs {variant}" class:many={tabs.length >= 5} role="tablist" aria-label="Sections" tabindex="-1" onkeydown={onKey}>
   {#each tabs as t (t.id)}
     {@const on = game.ui.tab === t.id}
     <button
@@ -84,6 +84,14 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  /* Five tabs: the label goes under the icon so every word fits. */
+  .top.many .tab {
+    flex-direction: column;
+    gap: 1px;
+    min-height: 52px;
+    padding: 4px 2px;
+    font-size: 12.5px;
   }
 
   .bottom {

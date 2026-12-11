@@ -537,6 +537,7 @@ uniform vec4 uKick;           // xy, age s, strength
 uniform float uDensityScale;
 uniform float uE1;            // gradient tap distance, plate units
 uniform float uShimmer;       // 0 in reduced motion
+uniform vec2 uShine;          // x: sweep position (-1.3..1.3 along the diagonal), y: strength (0 = off)
 
 const vec3 LAMP = vec3(-0.95, -1.15, 2.2);  // up-left, above the plate (y down)
 const vec3 EYE = vec3(0.0, 0.0, 7.0);
@@ -700,7 +701,19 @@ void main() {
   sand += uRidgeC * max(tone - 1.25, 0.0) * 0.45 * lit;
   sand *= 1.0 - 0.35 * shAir;
   float alpha = 1.0 - exp(-cov * 1.1);
+  // the sand glows a little in the lamp's colour, more while the plate is played
+  sand += uGlowC * (0.10 + 0.22 * min(uEnergy, 1.0)) * (0.5 + 0.5 * H0);
   vec3 col = mix(plate, sand, alpha);
+
+  // a new pattern settles: a band of light runs along the lines, with twinkles in it
+  if (uShine.y > 0.0) {
+    float diag = (p.x - p.y) * 0.5;
+    float band = exp(-pow((diag - uShine.x) / 0.16, 2.0));
+    vec2 cell = floor(p * 90.0);
+    float rnd = fract(sin(dot(cell, vec2(12.9898, 78.233)) + floor(uTime * 14.0) * 7.13) * 43758.5453);
+    float tw = smoothstep(0.9, 1.0, rnd);
+    col += (uRidgeC * 0.9 + uGlowC * 0.6) * alpha * uShine.y * (band * 0.75 + tw * (0.35 + band) * 0.9);
+  }
 
   // ---------- centre clamp: a bronze nut on the post
   if (uClampR > 0.0) {
@@ -732,7 +745,7 @@ void main() {
   col *= 1.0 - edge * max(-facing, 0.0) * 0.55;
 
   // ---------- energy cues: bow contact, strike ring
-  col += uGlowC * halo * 0.55;
+  col += uGlowC * halo * 0.7;
   if (uKick.w > 0.0) {
     float kd = length(p - uKick.xy);
     float ringR = uKick.z * 1.7;

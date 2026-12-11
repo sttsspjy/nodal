@@ -7,6 +7,7 @@
   import { press } from '../motion/actions';
   import { INSTRUMENTS, NOTES, countStr, short, timeStr, unlockText } from '../copy';
   import Icon from '../Icon.svelte';
+  import { spent } from '../fx';
 
   interface Props {
     id: G.VoiceId;
@@ -57,17 +58,47 @@
     return { text: unlockText(id), p };
   });
 
-  // ---- Feedback: the icon tile pops on a buy, the row glows on a milestone.
+  // ---- Feedback: the icon tile pops and the count bounces on a buy; the first one of an
+  // instrument gets a bigger pop with a burst; the row glows on a milestone; a press you cannot
+  // afford shakes the price.
   let tile: HTMLElement | undefined = $state();
   let row: HTMLElement | undefined = $state();
+  let ownedEl: HTMLElement | undefined = $state();
+  let priceEl: HTMLElement | undefined = $state();
+  let burst: HTMLElement | undefined = $state();
+  const SPRING = 'cubic-bezier(.3,1.6,.5,1)';
   onMount(() =>
     game.on((e) => {
       if (game.catchingUp || game.ui.reducedMotion) return;
       if (e.type === 'voiceBought' && e.id === id && !e.auto) {
-        tile?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(-6deg)' }, { transform: 'scale(1)' }], {
-          duration: 380,
-          easing: 'cubic-bezier(.3,1.6,.5,1)',
+        const first = e.owned === e.count;
+        tile?.animate(
+          first
+            ? [{ transform: 'scale(1)' }, { transform: 'scale(1.45) rotate(-10deg)' }, { transform: 'scale(0.92) rotate(4deg)' }, { transform: 'scale(1)' }]
+            : [{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(-6deg)' }, { transform: 'scale(1)' }],
+          { duration: first ? 700 : 380, easing: SPRING },
+        );
+        ownedEl?.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-8px) scale(1.35)', color: ic.color }, { transform: 'translateY(0) scale(1)' }], {
+          duration: 420,
+          easing: SPRING,
         });
+        if (first && burst) {
+          for (let i = 0; i < 10; i++) {
+            const dot = document.createElement('i');
+            dot.style.background = i % 2 ? ic.color : 'var(--note)';
+            burst.appendChild(dot);
+            const a = (i / 10) * Math.PI * 2;
+            const d = 38 + Math.random() * 14;
+            const an = dot.animate(
+              [
+                { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(0.3)`, opacity: 0 },
+              ],
+              { duration: 620, easing: 'cubic-bezier(.15,.7,.3,1)' },
+            );
+            an.onfinish = () => dot.remove();
+          }
+        }
       }
       if (e.type === 'milestone' && e.id === id) {
         row?.animate([{ backgroundColor: 'rgb(255 214 10 / 0.45)' }, { backgroundColor: 'rgb(255 214 10 / 0)' }], { duration: 1200, easing: 'ease-out' });
@@ -77,11 +108,18 @@
 
   function buy(e: MouseEvent) {
     const amt: G.BuyAmount = e.shiftKey ? 'max' : amount;
+    const before = game.s.resonance;
     const r = game.act((s) => G.buyVoice(s, id, amt));
     if (r.ok) {
+      spent(before - game.s.resonance);
       const n = Number(r.detail ?? 1);
       game.announce(`Bought ${n} ${ic.name}. You own ${countStr(game.s.voices[id].owned)}.`);
     } else if (r.reason === 'cannot-afford') {
+      if (!game.ui.reducedMotion)
+        priceEl?.animate(
+          [{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }],
+          { duration: 300, easing: 'ease-out' },
+        );
       game.announce(`Not enough ${NOTES}${wait ? `, ${wait}` : ''}.`);
     }
   }
@@ -97,7 +135,10 @@
     use:press={{ scale: 0.98 }}
     aria-label="{ic.name}. You own {countStr(view.owned)}. Buy {buyCount} for {short(cost)} {NOTES}{affordable ? '' : ', not enough yet'}."
   >
-    <span class="tile" bind:this={tile} style="background:{ic.color}"><Icon name={ic.icon} size={28} stroke={2.2} /></span>
+    <span class="tile-wrap">
+      <span class="tile" bind:this={tile} style="background:{ic.color}"><Icon name={ic.icon} size={28} stroke={2.2} /></span>
+      <span class="burst" bind:this={burst} aria-hidden="true"></span>
+    </span>
     <span class="body">
       <span class="name">
         {ic.name}
@@ -108,9 +149,9 @@
         {#if milestone}<span class="ms">{countStr(milestone.at)} owned: ×{milestone.step}</span>{/if}
       </span>
     </span>
-    <span class="owned num" aria-hidden="true">{countStr(view.owned)}</span>
+    <span class="owned num" aria-hidden="true" bind:this={ownedEl}>{countStr(view.owned)}</span>
     <span class="buy">
-      <span class="price num" class:on={affordable}>
+      <span class="price num" class:on={affordable} bind:this={priceEl}>
         {#if amount !== 1}<span class="x">×{countStr(buyCount)}</span>{/if}
         <Icon name="note" size={14} stroke={2.8} />
         {short(cost)}
@@ -120,12 +161,8 @@
   </button>
 {:else if teaser}
   <div class="row locked" aria-label="{ic.name}, locked. {teaser.text}.">
-    <span class="tile lockt"><Icon name="lock" size={22} stroke={2.2} /></span>
-    <span class="body">
-      <span class="name">{ic.name}</span>
-      <span class="sub">{teaser.text}</span>
-      <span class="bar"><i style="transform: scaleX({teaser.p.toFixed(4)})"></i></span>
-    </span>
+    <span class="lockt"><Icon name="lock" size={16} stroke={2.4} /></span>
+    <span class="quiet"><b>{ic.name}</b> · {teaser.text}</span>
   </div>
 {/if}
 
@@ -154,10 +191,42 @@
     color: #fff;
     box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
   }
+  .tile-wrap {
+    position: relative;
+    display: grid;
+  }
+  .burst {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .burst :global(i) {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
   .lockt {
-    background: var(--card-2);
+    display: grid;
+    place-items: center;
+    width: 52px;
     color: var(--label-3);
-    box-shadow: none;
+  }
+  .quiet {
+    font-size: 14px;
+    color: var(--label-3);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quiet b {
+    color: var(--label-2);
+    font-weight: 900;
   }
   .body {
     display: flex;
@@ -244,26 +313,11 @@
     font-weight: 800;
     color: var(--label-3);
   }
-  .locked .name {
-    color: var(--label-2);
-  }
   .locked {
     grid-template-columns: 52px minmax(0, 1fr);
-  }
-  .bar {
-    margin-top: 5px;
-    height: 6px;
-    max-width: 260px;
-    border-radius: 3px;
-    background: var(--card-2);
-    overflow: hidden;
-  }
-  .bar i {
-    display: block;
-    height: 100%;
-    border-radius: 3px;
-    background: var(--note);
-    transform-origin: 0 0;
+    min-height: 44px;
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
   @media (hover: none) {
     button.row:hover {
@@ -278,6 +332,10 @@
   }
   :global(.is-phone) .locked {
     grid-template-columns: 44px minmax(0, 1fr);
+    min-height: 44px;
+  }
+  :global(.is-phone) .lockt {
+    width: 44px;
   }
   :global(.is-phone) .tile {
     width: 44px;

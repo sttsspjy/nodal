@@ -19,7 +19,8 @@
   import { game } from '../game.svelte';
   import { SpringValue } from '../motion/spring';
   import { link, arrayNote, rememberCaptures } from './shared.svelte';
-  import { hearingWord, pct } from './copy';
+  import { SOUNDS, signalWord } from '../copy';
+  import Icon from '../Icon.svelte';
 
   rememberCaptures();
 
@@ -299,7 +300,7 @@
       m.y = st.y;
       m.sx.to(st.x);
       m.sy.to(st.y);
-      game.announce(`Station ${i + 1} placed. It ${hearingWord(st.quality)}: ${pct(st.quality)} percent.`);
+      game.announce(`Mic ${i + 1} placed. ${signalWord(st.quality)}.`);
     } else {
       m.sx.to(m.x);
       m.sy.to(m.y);
@@ -479,7 +480,7 @@
           class:is-big={big}
           class:is-lifted={drag?.i === i}
           bind:this={els[i]}
-          aria-label="Station {i + 1}, hears {pct(q)} %"
+          aria-label="Mic {i + 1}, {signalWord(q).toLowerCase()}, recording {SOUNDS[st.target].name.toLowerCase()}"
           aria-describedby="nd-station-help"
           onpointerdown={(e) => onDown(e, i)}
           onpointermove={onMove}
@@ -498,26 +499,23 @@
           {#key pulse[i] ?? 0}
             {#if (pulse[i] ?? 0) > 0 && !reduced}<span class="pulse" aria-hidden="true"></span>{/if}
           {/key}
-          <svg viewBox="-22 -22 44 44" aria-hidden="true">
-            <circle class="focus" r="12.5" />
-            <circle class="trk" r="7" />
+          <svg class="ring" viewBox="0 0 52 52" aria-hidden="true">
+            <circle class="trk" cx="26" cy="26" r="23" />
             {#if st.progress > 0.004}
-              <circle class="arc" r="7" pathLength="100" stroke-dasharray="{(st.progress * 100).toFixed(2)} 100" transform="rotate(-90)" />
+              <circle class="arc" cx="26" cy="26" r="23" pathLength="100" stroke-dasharray="{(st.progress * 100).toFixed(2)} 100" transform="rotate(-90 26 26)" />
             {/if}
-            <circle class="ctr" r="1" />
           </svg>
+          <span class="face" aria-hidden="true"><Icon name="mic" size={22} stroke={2.4} /></span>
           <span class="n num" aria-hidden="true">{i + 1}</span>
           {#if reading?.i === i}
-            <span class="read" class:is-flip={flip(i)} class:is-poor={poor} aria-hidden="true">
-              <b class="num">{pct(q)} %</b>{hearingWord(q)}
-            </span>
+            <span class="read" class:is-flip={flip(i)} class:is-poor={poor} aria-hidden="true">{signalWord(q)}</span>
           {/if}
         </button>
       {/each}
     </div>
   {/if}
   <p id="nd-station-help" class="sr">
-    Drag it, or use the arrow keys, to move it over a bright part of the figure. Enter moves it to the brightest free spot.
+    Drag the mic, or use the arrow keys, onto a bright part of the pattern. Enter moves it to the best free spot.
   </p>
 </div>
 
@@ -537,23 +535,19 @@
   }
   .spot {
     position: absolute;
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
     border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      rgb(from var(--lamp) r g b / 0.3),
-      rgb(from var(--lamp) r g b / 0.1) 58%,
-      transparent
-    );
+    border: 3px dashed rgb(255 255 255 / 0.9);
+    background: radial-gradient(closest-side, rgb(255 214 10 / 0.55), rgb(255 214 10 / 0));
   }
 
   .mk {
     position: absolute;
-    width: var(--hit);
-    height: var(--hit);
-    margin: -22px 0 0 -22px;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -564,6 +558,10 @@
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
+    transition: transform 220ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .mk.is-big {
+    transform: scale(1.12);
   }
   .is-array .mk {
     cursor: default;
@@ -571,138 +569,104 @@
   .mk.is-lifted {
     cursor: grabbing;
     z-index: 2;
+    transform: scale(1.2);
   }
-  .mk:focus-visible {
-    outline: none;
-    z-index: 1;
-  }
-  .mk svg {
-    position: absolute;
-    inset: 0;
-    width: 44px;
-    height: 44px;
-    overflow: visible;
-    transition: transform var(--dur-snap) var(--ease-snap);
-  }
-  .mk.is-big svg {
-    transform: scale(1.2857);
-  }
-  .is-reduced .mk svg {
+  .is-reduced .mk {
     transition: none;
   }
-  .is-reduced .mk.is-big svg {
-    transform: none;
+  .mk:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    z-index: 1;
   }
-  .mk.is-lifted svg {
-    /* DESIGN 13.3: "the marker lifts to 18 px and gets a soft shadow" */
-    filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.55));
+  .ring {
+    position: absolute;
+    inset: 0;
+    width: 56px;
+    height: 56px;
   }
   .trk {
-    fill: rgb(from var(--room) r g b / 0.42);
-    stroke: rgb(from var(--ink) r g b / 0.3);
-    stroke-width: 1.25;
+    fill: #fff;
+    stroke: rgb(0 0 0 / 0.12);
+    stroke-width: 5;
   }
   .arc {
     fill: none;
-    stroke: var(--lamp);
-    stroke-width: 1.5;
+    stroke: var(--buy);
+    stroke-width: 5;
     stroke-linecap: round;
   }
-  .ctr {
-    fill: var(--lamp);
+  .face {
+    position: absolute;
+    inset: 9px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ff9f0a;
+    color: #fff;
   }
-  .is-poor .arc {
-    stroke: var(--ink-3);
+  .is-poor .face {
+    background: #8e8e93;
   }
-  .is-poor .ctr {
-    fill: var(--ink-3);
+  .mk.is-lifted .ring {
+    filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
   }
-  .focus {
-    fill: none;
-    stroke: var(--c-focus);
-    stroke-width: 2;
-    opacity: 0;
-  }
-  .mk:focus-visible .focus {
-    opacity: 1;
-  }
-
   .n {
     position: absolute;
-    left: 30px;
-    top: 4px;
-    font-size: 11px;
-    font-weight: var(--w-medium);
-    line-height: 1;
-    color: var(--ink);
-    /* a room-coloured halo so sand never cuts the digit (a stroke, not a shadow) */
-    -webkit-text-stroke: 3px rgb(from var(--room) r g b / 0.75);
-    paint-order: stroke fill;
+    right: -4px;
+    top: -4px;
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 11px;
+    background: var(--label);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
     pointer-events: none;
-    transition: transform var(--dur-snap) var(--ease-snap);
   }
-  .mk.is-big .n {
-    transform: translate(2px, -2px);
-  }
-  .is-reduced .mk.is-big .n {
-    transform: none;
-  }
-
-  /* The live reading rides beside the marker on a small dark chip, so sand never cuts through it. */
   .read {
     position: absolute;
-    left: calc(50% + 17px);
-    top: calc(50% + 1px);
+    left: calc(100% + 6px);
+    top: 50%;
     transform: translateY(-50%);
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-    padding: 5px 9px 5px 8px;
-    border-radius: 6px;
-    background: rgb(from var(--room) r g b / 0.8);
+    padding: 6px 10px;
+    border-radius: var(--r-pill);
+    background: var(--buy);
+    color: #fff;
     white-space: nowrap;
-    font-size: 13px;
-    line-height: 1;
-    letter-spacing: var(--track-small);
-    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 900;
     pointer-events: none;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 0.2);
   }
   .read.is-flip {
     left: auto;
-    right: calc(50% + 17px);
+    right: calc(100% + 6px);
   }
-  .read b {
-    font-weight: var(--w-medium);
-    color: var(--lamp);
-  }
-  .read.is-poor b {
-    color: var(--ink-2);
+  .read.is-poor {
+    background: #8e8e93;
   }
 
-  /* A capture: one ring goes out from the marker (14 → 44 px) and is gone. */
+  /* A recording: a ring goes out from the mic and is gone. */
   .pulse {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 1.25px var(--lamp);
+    border: 4px solid var(--buy);
     pointer-events: none;
     opacity: 0;
-    animation:
-      nd-pulse-grow var(--dur-reveal) var(--ease-reveal) forwards,
-      nd-pulse-fade var(--dur-reveal) ease-out forwards;
+    animation: nd-pulse 700ms cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
   }
-  /* Size, not scale: the ring's line stays 1.25 px as it travels. */
-  @keyframes nd-pulse-grow {
-    from { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
-    to { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
-  }
-  @keyframes nd-pulse-fade {
-    from { opacity: 0.9; }
-    to { opacity: 0; }
+  @keyframes nd-pulse {
+    from { transform: scale(0.8); opacity: 1; }
+    to { transform: scale(2); opacity: 0; }
   }
 
   .sr {

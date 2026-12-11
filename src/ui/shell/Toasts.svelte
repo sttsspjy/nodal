@@ -7,6 +7,7 @@
   import { INSTRUMENTS, NOTES, SOUNDS, chordName, instrumentName, times, upgradeName } from '../copy';
   import Icon from '../Icon.svelte';
   import type { Icon as IconName } from '../icons';
+  import { holdSpotlight, spotlight } from '../fx';
 
   interface Toast {
     id: number;
@@ -31,6 +32,13 @@
   }
   function next() {
     clearTimeout(timer);
+    // A new pattern is drawing itself on the plate: wait until it has settled.
+    const wait = spotlight.until - performance.now();
+    if (wait > 0 && queue.length) {
+      shown = null;
+      timer = window.setTimeout(next, wait + 60);
+      return;
+    }
     const t = queue.shift() ?? null;
     leaving = false;
     shown = t;
@@ -60,7 +68,11 @@
           break;
         }
         case 'modeReached':
-          if (!e.auto) push({ icon: 'pattern', color: '#FF9F0A', title: 'New pattern!', sub: `All ${NOTES} ${times(G.modeView(game.s).perMode)}` });
+          if (!e.auto) {
+            // The plate redrawing is the reward: give it the stage for a moment.
+            if (!game.ui.reducedMotion) holdSpotlight(2600);
+            push({ icon: 'pattern', color: '#FF9F0A', title: 'New pattern!', sub: `All ${NOTES} ${times(G.modeView(game.s).perMode)}` });
+          }
           break;
         case 'chordDiscovered': {
           const c = G.CHORDS.find((x) => x.id === e.id);
@@ -71,7 +83,7 @@
           if (e.feature === 'tuning') push({ icon: 'note', color: '#FF375F', title: 'Chords unlocked', sub: 'Tune your instruments in the Chords tab' });
           break;
         case 'ringOutReady':
-          if (game.s.overtonesEarned === 0) push({ icon: 'gem', color: '#BF5AF2', title: 'You can start over with a bonus', sub: 'Trade this run for gems' });
+          if (game.s.overtonesEarned === 0) push({ icon: 'gem', color: '#BF5AF2', title: 'You can start over with a bonus', sub: `Trade your ${NOTES} for gems` });
           break;
         case 'restReady':
           push({ icon: 'star', color: '#FF9F0A', title: 'Next stage is open', sub: 'Tap the orange card to go' });

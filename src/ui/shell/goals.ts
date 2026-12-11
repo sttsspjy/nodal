@@ -20,7 +20,7 @@ export function nextGoal(s: G.GameState): NextGoal | null {
     const u = teaser.unlock;
     const title = `Next instrument: ${ic.name}`;
     if (u.kind === 'earned') {
-      return { icon: ic.icon, color: ic.color, title, sub: `${short(Math.min(s.runEarned, u.amount))} / ${short(u.amount)} ${NOTES} this run`, progress: Math.min(1, s.runEarned / u.amount) };
+      return { icon: ic.icon, color: ic.color, title, sub: `${short(Math.floor(Math.min(s.runEarned, u.amount)))} / ${short(u.amount)} ${NOTES}${roundWord(s)}`, progress: Math.min(1, s.runEarned / u.amount) };
     }
     if (u.kind === 'capture') {
       const st = s.stations.filter((x) => x.target === u.phenomenon);
@@ -40,7 +40,7 @@ export function nextGoal(s: G.GameState): NextGoal | null {
       const left: string[] = [];
       if (r.capture && s.captures[r.capture] < 1) left.push(`record ${SOUNDS[r.capture].name.toLowerCase()}`);
       if (s.voices[r.voice].owned < 1) left.push(`own a ${instrumentName(r.voice).toLowerCase()}`);
-      if (s.runEarned < r.runEarned) left.push(`earn ${short(r.runEarned)} ${NOTES} in one run`);
+      if (s.runEarned < r.runEarned) left.push(`earn ${short(r.runEarned)} ${NOTES} in one round`);
       return {
         icon: 'star',
         color: '#FF9F0A',
@@ -62,6 +62,11 @@ export function nextGoal(s: G.GameState): NextGoal | null {
     };
   }
   return null;
+}
+
+/** " this round" once the player has started over at least once; nothing before. */
+export function roundWord(s: G.GameState): string {
+  return s.stats.ringOuts + s.stats.rests + s.stats.descents > 0 ? " this round" : "";
 }
 
 function capital(t: string): string {
@@ -121,7 +126,7 @@ export function bonusCard(s: G.GameState): BonusCard {
     return card({
       kind: 'previewDepth',
       title: 'Go deeper',
-      sub: `Depth ${d.depth + 1} at ${short(d.nextThreshold)} ${NOTES} this run`,
+      sub: `Depth ${d.depth + 1} at ${short(d.nextThreshold)} ${NOTES}${roundWord(s)}`,
       subShort: `Depth ${d.depth + 1} at ${short(d.nextThreshold)}`,
       button: '',
       progress: d.progress,
@@ -133,7 +138,7 @@ export function bonusCard(s: G.GameState): BonusCard {
     kind: 'preview',
     title: 'Start over with a bonus',
     short: 'Start over',
-    sub: `Unlocks at ${short(pv.threshold)} ${NOTES} this run`,
+    sub: `Unlocks at ${short(pv.threshold)} ${NOTES}${roundWord(s)}`,
     subShort: `Gems at ${short(pv.threshold)} notes`,
     button: '',
     progress: G.logProgress(s.runEarned, pv.threshold),

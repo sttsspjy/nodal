@@ -15,8 +15,8 @@
 <div class="elsewhere" role="dialog" aria-modal="true" aria-labelledby="nd-elsewhere-title" aria-describedby="nd-elsewhere-body">
   <div class="box">
     <h2 class="title" id="nd-elsewhere-title">Nodal is open in another tab</h2>
-    <p class="body" id="nd-elsewhere-body">This tab has stopped, so the two cannot overwrite each other's save.</p>
-    <button class="btn-lamp play" type="button" bind:this={btn} onclick={playHere} use:press={{ scale: 0.97 }}>Play here</button>
+    <p class="body" id="nd-elsewhere-body">This tab has paused so the two don't overwrite your save.</p>
+    <button class="btn btn-green play" type="button" bind:this={btn} onclick={playHere} use:press={{ scale: 0.97 }}>Play here</button>
   </div>
 </div>
 
@@ -27,25 +27,30 @@
     z-index: calc(var(--z-ceremony) + 10);
     display: grid;
     place-items: center;
-    padding: 24px var(--gutter-phone, 16px);
-    background: rgb(from var(--room) r g b / 0.9);
+    padding: 24px 16px;
+    background: rgb(10 14 40 / 0.5);
   }
   .box {
-    max-width: 30rem;
+    width: min(400px, 100%);
+    padding: 28px 24px 22px;
+    border-radius: 28px;
+    background: var(--card);
+    color: var(--label);
+    text-align: center;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
   }
   .title {
-    font-family: var(--font-serif);
-    font-weight: var(--w-serif);
-    font-size: 1.625rem;
+    font-size: 22px;
+    font-weight: 900;
     line-height: 1.2;
-    margin: 0;
   }
   .body {
-    margin-top: 10px;
-    color: var(--c-text-muted);
-    line-height: 1.5;
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--label-2);
   }
   .play {
-    margin-top: 24px;
+    width: 100%;
+    margin-top: 20px;
   }
 </style>

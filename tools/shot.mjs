@@ -98,7 +98,17 @@ for (const s of cfg.steps ?? []) {
     const n = Math.max(2, Math.round(ms / 16));
     for (let i = 1; i <= n; i++) { await page.mouse.move(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n); await page.waitForTimeout(16); }
     await page.mouse.up();
-  } else if (s.key) await page.keyboard.press(s.key);
+  } else if (s.down) {
+    // Press and keep holding (for shots taken mid-hold); release with { "up": true }.
+    await page.mouse.move(s.down[0], s.down[1]);
+    await page.mouse.down();
+  } else if (s.downFromEval) {
+    // Press at the point an earlier eval step stored in window.__p ([x, y]).
+    const p = await page.evaluate('window.__p');
+    await page.mouse.move(p[0], p[1]);
+    await page.mouse.down();
+  } else if (s.up) await page.mouse.up();
+  else if (s.key) await page.keyboard.press(s.key);
   else if (s.eval) {
     const r = await page.evaluate(s.eval);
     if (r !== undefined) console.log('[eval]', typeof r === 'string' ? r : JSON.stringify(r));

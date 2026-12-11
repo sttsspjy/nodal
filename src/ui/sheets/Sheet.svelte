@@ -37,7 +37,9 @@
   }
 
   function measure() {
-    height = sheet ? sheet.getBoundingClientRect().height + 32 : 400;
+    const h = sheet ? sheet.getBoundingClientRect().height : 400;
+    // Phone: off the bottom edge. Desktop: the card sits mid-screen, so it starts below the fold.
+    height = game.ui.phone ? h + 32 : (window.innerHeight + h) / 2 + 24;
   }
 
   onMount(() => {
@@ -153,42 +155,52 @@
 </script>
 
 <div class="scrim" bind:this={scrim} onclick={dismiss} aria-hidden="true"></div>
-<div
-  class="sheet"
-  bind:this={sheet}
-  role="dialog"
-  aria-modal="true"
-  aria-label={label}
-  tabindex="-1"
-  onkeydown={onKey}
-  onpointerdown={onDown}
-  onpointermove={onMove}
-  onpointerup={onUp}
-  onpointercancel={onUp}
->
-  <span class="grabber" aria-hidden="true"></span>
-  {@render children()}
+<div class="sheet-wrap">
+  <div
+    class="sheet"
+    bind:this={sheet}
+    role="dialog"
+    aria-modal="true"
+    aria-label={label}
+    tabindex="-1"
+    onkeydown={onKey}
+    onpointerdown={onDown}
+    onpointermove={onMove}
+    onpointerup={onUp}
+    onpointercancel={onUp}
+  >
+    <span class="grabber" aria-hidden="true"></span>
+    {@render children()}
+  </div>
 </div>
 
 <style>
   .scrim {
-    position: absolute;
+    position: fixed;
+    inset: 0;
     z-index: calc(var(--z-sheet) - 1);
-    inset: -36px -48px -28px -36px;
-    background: rgb(from var(--room) r g b / 0.62);
+    background: rgb(10 14 40 / 0.5);
+  }
+  .sheet-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sheet);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    pointer-events: none;
   }
   .sheet {
-    position: absolute;
-    z-index: var(--z-sheet);
-    left: -24px;
-    right: -24px;
-    bottom: -28px;
-    max-height: calc(100dvh - 40px);
+    pointer-events: auto;
+    position: relative;
+    width: min(460px, 100%);
+    max-height: calc(100dvh - 48px);
     overflow-y: auto;
-    padding: 34px 24px 28px;
-    background: var(--c-surface);
-    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
-    box-shadow: var(--shadow-sheet);
+    padding: 28px 24px 22px;
+    background: var(--card);
+    color: var(--label);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
     display: flex;
     flex-direction: column;
     touch-action: pan-x;
@@ -196,33 +208,27 @@
     outline: none;
   }
   .grabber {
+    display: none;
+  }
+  :global(.is-phone) .sheet-wrap {
+    place-items: end stretch;
+    padding: 0;
+  }
+  :global(.is-phone) .sheet {
+    width: 100%;
+    max-height: calc(100dvh - 60px - env(safe-area-inset-top));
+    padding: 26px 20px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 28px 28px 0 0;
+  }
+  :global(.is-phone) .grabber {
+    display: block;
     position: absolute;
     top: 8px;
     left: 50%;
-    width: 36px;
-    height: 4px;
-    margin-left: -18px;
-    border-radius: 2px;
-    background: var(--c-rule);
-  }
-  :global(.is-phone) .scrim {
-    position: fixed;
-    inset: 0;
-    background: rgb(from var(--room) r g b / 0.82);
-  }
-  /* Phone: the plate is never covered; it docks above the scrim, beside its compact readout. */
-  :global(.is-phone.has-sheet .plate-slot) {
-    z-index: calc(var(--z-sheet) + 2);
-  }
-  :global(.is-phone.has-sheet .dockbar) {
-    z-index: calc(var(--z-sheet) + 1);
-  }
-  :global(.is-phone) .sheet {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    max-height: calc(100dvh - 96px - env(safe-area-inset-top));
-    padding: 30px 20px calc(20px + env(safe-area-inset-bottom));
+    width: 40px;
+    height: 5px;
+    margin-left: -20px;
+    border-radius: 3px;
+    background: var(--sep);
   }
 </style>

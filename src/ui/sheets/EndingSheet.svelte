@@ -1,9 +1,10 @@
 <script lang="ts">
-  // "Sound the first note?" (DESIGN 13.6). If sound is off or quiet, it says so first.
+  // Play the final chord. If sound is off or quiet, it offers to turn it on first.
   import * as G from '../../game';
   import { game } from '../game.svelte';
   import { press } from '../motion/actions';
   import { savePrefs } from '../settings/prefs';
+  import Icon from '../Icon.svelte';
 
   const quiet = $derived(!game.ui.soundOn || game.ui.volume < 0.2);
 
@@ -21,15 +22,17 @@
   }
 </script>
 
-<h2 class="sheet-title">Sound the first note?</h2>
-<p class="sheet-body">Everything you have tuned plays together, over the first sound. Nothing is lost: afterwards, the music goes on.</p>
+<div class="sh-badge final"><Icon name="trophy" size={36} stroke={2.4} /></div>
+<h2 class="sh-title">Play the final chord?</h2>
+<p class="sh-text">Every instrument plays together. This finishes the game. You can keep playing afterwards.</p>
 {#if quiet}
-  <p class="sheet-note">Sound is off. The ending is mostly sound.</p>
+  <p class="sh-note">Sound is off. The ending is best with sound.</p>
 {/if}
-<div class="sheet-actions">
+<div class="sh-actions">
   {#if quiet}
-    <button class="btn-quiet is-lead" type="button" onclick={soundOn} use:press={{ scale: 0.97 }}>Turn sound on</button>
+    <button class="btn btn-grey" type="button" onclick={soundOn} use:press={{ scale: 0.97 }}><Icon name="soundOn" size={20} /> Sound on</button>
+  {:else}
+    <button class="btn btn-grey" type="button" onclick={() => game.closeSheet()} use:press={{ scale: 0.97 }}>Not yet</button>
   {/if}
-  <button class="btn-quiet" type="button" onclick={() => game.closeSheet()} use:press={{ scale: 0.97 }}>Not yet</button>
-  <button class="btn-lamp" type="button" onclick={confirm} use:press={{ scale: 0.97 }}>Sound it</button>
+  <button class="btn btn-green wide" type="button" onclick={confirm} use:press={{ scale: 0.97 }}>Play it</button>
 </div>

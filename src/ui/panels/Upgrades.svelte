@@ -1,6 +1,375 @@
 ﻿<script lang="ts">
-  // TODO: rebuilt in the next step.
+  // Upgrades, bought with gems. The start-over card sits on top (that is where gems come from);
+  // then what you can buy now, what to save up for, what is locked behind another upgrade, and
+  // what you own.
+  import { onMount } from 'svelte';
+  import * as G from '../../game';
+  import { game } from '../game.svelte';
+  import { press } from '../motion/actions';
+  import { GEMS, STAGES, UPGRADE_COPY, countStr, short, upgradeName } from '../copy';
+  import Icon from '../Icon.svelte';
+  import { bonusCard } from '../shell/goals';
+
+  const view = $derived.by(() => {
+    game.v;
+    const s = game.s;
+    const all = G.upgradesView(s);
+    const buy: G.UpgradeView[] = [];
+    const save: G.UpgradeView[] = [];
+    const locked: G.UpgradeView[] = [];
+    const owned: G.UpgradeView[] = [];
+    let hidden = 0;
+    for (const u of all) {
+      if (u.status === 'owned') owned.push(u);
+      else if (u.status === 'hidden') hidden++;
+      else if (u.status === 'locked') locked.push(u);
+      else if (u.affordable) buy.push(u);
+      else save.push(u);
+    }
+    const byCost = (a: G.UpgradeView, b: G.UpgradeView) => a.cost - b.cost;
+    buy.sort(byCost);
+    save.sort(byCost);
+    locked.sort(byCost);
+    return { buy, save, locked, owned, hidden, gems: s.overtones };
+  });
+  const bonus = $derived.by(() => {
+    game.v;
+    return bonusCard(game.s);
+  });
+  const nextStage = $derived.by(() => {
+    game.v;
+    return game.s.movement < 3 ? STAGES[(game.s.movement + 1) as 2 | 3] : null;
+  });
+
+  let showOwned = $state(false);
+
+  function buy(u: G.UpgradeView) {
+    const r = game.act((s) => G.buyUpgrade(s, u.id));
+    if (!r.ok && r.reason === 'cannot-afford') game.announce(`Not enough ${GEMS}.`);
+  }
+
+  // The bought row flashes on its way to "Owned".
+  onMount(() =>
+    game.on((e) => {
+      if (e.type === 'upgradeBought' && !game.ui.reducedMotion) {
+        const el = document.querySelector<HTMLElement>('.gems-head');
+        el?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+      }
+    }),
+  );
 </script>
 
-<p style="padding:20px;color:var(--label-2)">Upgrades</p>
+<div class="up">
+  <div class="head">
+    <h2>Upgrades</h2>
+    <span class="gems-head num"><span class="gi"><Icon name="gem" size={16} stroke={2.4} /></span>{countStr(view.gems)} {GEMS}</span>
+  </div>
 
+  <!-- Where gems come from -->
+  <div class="start" class:ready={!!bonus.sheet}>
+    <div class="st-top">
+      <span class="st-ic"><Icon name={bonus.kind === 'descend' || bonus.kind === 'previewDepth' ? 'down' : 'restart'} size={26} stroke={2.4} /></span>
+      <div class="st-body">
+        <p class="st-t">{bonus.title}</p>
+        <p class="st-s num">{bonus.sub}</p>
+      </div>
+      {#if bonus.sheet}
+        <button class="btn st-btn" type="button" onclick={() => game.openSheet(bonus.sheet!)} use:press={{ scale: 0.96 }}>{bonus.button}</button>
+      {/if}
+    </div>
+    {#if !bonus.sheet}
+      <div class="bar"><i style="transform: scaleX({bonus.progress.toFixed(4)})"></i></div>
+    {/if}
+    <p class="st-note">
+      {#if bonus.kind === 'descend' || bonus.kind === 'previewDepth'}
+        Going deeper starts the run over, gives gems, and makes every note count for more.
+      {:else}
+        You keep gems, upgrades, chords and the patterns you found. Notes, instruments and the pattern level start again.
+      {/if}
+    </p>
+  </div>
+
+  {#if view.buy.length}
+    <h3>Ready to buy</h3>
+    {#each view.buy as u (u.id)}
+      {@render row(u, 'buy')}
+    {/each}
+  {/if}
+  {#if view.save.length}
+    <h3>Save up for</h3>
+    {#each view.save as u (u.id)}
+      {@render row(u, 'save')}
+    {/each}
+  {/if}
+  {#if view.locked.length}
+    <h3>Locked</h3>
+    {#each view.locked as u (u.id)}
+      {@render row(u, 'locked')}
+    {/each}
+  {/if}
+  {#if view.hidden > 0 && nextStage}
+    <p class="later"><Icon name="lock" size={16} stroke={2.4} /> {view.hidden} more upgrades in Stage {nextStage.n}: {nextStage.name}</p>
+  {/if}
+  {#if view.owned.length}
+    <button class="owned-h" type="button" aria-expanded={showOwned} onclick={() => (showOwned = !showOwned)}>
+      <span>Owned ({view.owned.length})</span>
+      <span class="chev" class:open={showOwned}><Icon name="chevron" size={18} stroke={2.6} /></span>
+    </button>
+    {#if showOwned}
+      {#each view.owned as u (u.id)}
+        {@render row(u, 'owned')}
+      {/each}
+    {/if}
+  {/if}
+</div>
+
+{#snippet row(u: G.UpgradeView, kind: 'buy' | 'save' | 'locked' | 'owned')}
+  {@const c = UPGRADE_COPY[u.id]}
+  <div class="row {kind}">
+    <span class="tile"><Icon name={kind === 'locked' ? 'lock' : (c?.icon ?? 'boost')} size={24} stroke={2.2} /></span>
+    <span class="body">
+      <span class="name">{c?.name ?? u.name}</span>
+      <span class="text">
+        {#if kind === 'locked'}
+          Needs {u.requires.filter((r) => !game.s.upgrades.includes(r)).map(upgradeName).join(' and ')}
+        {:else}
+          {c?.text ?? u.text}
+        {/if}
+      </span>
+    </span>
+    {#if kind === 'owned'}
+      <span class="have"><Icon name="check" size={20} stroke={3} /></span>
+    {:else}
+      <button
+        class="price num"
+        class:on={kind === 'buy'}
+        type="button"
+        disabled={kind !== 'buy'}
+        onclick={() => buy(u)}
+        use:press={{ scale: 0.95 }}
+        aria-label="Buy {c?.name ?? u.name} for {short(u.cost)} {GEMS}"
+      >
+        <Icon name="gem" size={15} stroke={2.6} />
+        {short(u.cost)}
+      </button>
+    {/if}
+  </div>
+{/snippet}
+
+<style>
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px 10px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 900;
+  }
+  .gems-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px 0 4px;
+    border-radius: var(--r-pill);
+    background: rgb(191 90 242 / 0.12);
+    color: var(--gem-deep);
+    font-weight: 900;
+  }
+  .gi {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gem);
+    color: #fff;
+  }
+  .start {
+    margin: 0 4px 8px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--card-2);
+  }
+  .start.ready {
+    background: var(--gem);
+    color: #fff;
+  }
+  .st-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .st-ic {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--gem);
+    flex: none;
+  }
+  .ready .st-ic {
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
+  }
+  .st-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .st-t {
+    font-weight: 900;
+    font-size: 17px;
+  }
+  .st-s {
+    font-size: 14px;
+    color: var(--label-2);
+  }
+  .ready .st-s {
+    color: rgb(255 255 255 / 0.9);
+    font-weight: 800;
+  }
+  .st-btn {
+    background: #fff;
+    color: var(--gem-deep);
+    min-height: 44px;
+    padding: 0 18px;
+  }
+  .st-note {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--label-2);
+    font-weight: 700;
+  }
+  .ready .st-note {
+    color: rgb(255 255 255 / 0.85);
+  }
+  .bar {
+    margin-top: 12px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--sep);
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--gem);
+    transform-origin: 0 0;
+  }
+  h3 {
+    margin: 16px 6px 4px;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--label-2);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 6px;
+    border-radius: 16px;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--gem);
+    color: #fff;
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
+  }
+  .save .tile {
+    background: rgb(191 90 242 / 0.55);
+  }
+  .locked .tile,
+  .owned .tile {
+    background: var(--card-2);
+    color: var(--label-3);
+    box-shadow: none;
+  }
+  .owned .tile {
+    color: var(--gem);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .name {
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .text {
+    font-size: 13px;
+    color: var(--label-2);
+    line-height: 1.3;
+  }
+  .locked .name {
+    color: var(--label-2);
+  }
+  .price {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 76px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: var(--r-control);
+    background: var(--off);
+    color: var(--off-label);
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .price.on {
+    background: var(--gem);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--gem-deep);
+  }
+  .have {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgb(48 196 90 / 0.15);
+    color: var(--buy-deep);
+  }
+  .later {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 6px 0;
+    font-size: 14px;
+    color: var(--label-3);
+    font-weight: 800;
+  }
+  .owned-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: var(--card-2);
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--label-2);
+  }
+  .chev {
+    transition: transform 200ms ease-out;
+  }
+  .chev.open {
+    transform: rotate(90deg);
+  }
+</style>

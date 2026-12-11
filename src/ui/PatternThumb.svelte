@@ -10,7 +10,7 @@
     color?: string;
     round?: boolean;
   }
-  let { figure, size, color = '#ffe9a6', round = false }: Props = $props();
+  let { figure, size, color = '#ffdf4d', round = false }: Props = $props();
 
   let canvas: HTMLCanvasElement;
   $effect(() => {

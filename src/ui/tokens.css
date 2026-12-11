@@ -13,12 +13,12 @@
   --on-bg-2: rgb(255 255 255 / 0.78);
 
   /* ---------- Plate (mirrors src/plate/palette.ts, crossfaded by motion/look.ts) ---------- */
-  --plate-base: #1b2a4e;
-  --plate-sheen: #4c6cb3;
-  --plate-grain: #ffe9a6;
-  --plate-grain-shade: #e8c66b;
-  --plate-ridge: #fff8dc;
-  --plate-glow: #ffd54a;
+  --plate-base: #3f2cc4;
+  --plate-sheen: #8d7bff;
+  --plate-grain: #ffdf4d;
+  --plate-grain-shade: #ffa41f;
+  --plate-ridge: #fff9d6;
+  --plate-glow: #ffd23a;
   --plate-clamp: #ff9f0a;
 
   /* ---------- Cards (white, like iOS grouped lists) ---------- */
@@ -117,12 +117,12 @@
   --bg: #1ca866;
   --bg-deep: #138a52;
   --bg-tint: #3fc285;
-  --plate-base: #0f3a2d;
-  --plate-sheen: #2f8f6b;
-  --plate-grain: #f4ffe0;
-  --plate-grain-shade: #c8e6a0;
-  --plate-ridge: #fffff0;
-  --plate-glow: #8dffbe;
+  --plate-base: #0b6156;
+  --plate-sheen: #38c2a8;
+  --plate-grain: #fff36b;
+  --plate-grain-shade: #ffc53d;
+  --plate-ridge: #fffde6;
+  --plate-glow: #fff27a;
   --plate-clamp: #ffcc00;
 }
 
@@ -131,12 +131,12 @@
   --bg: #2b3aa8;
   --bg-deep: #1d2880;
   --bg-tint: #4656c4;
-  --plate-base: #121a44;
-  --plate-sheen: #3b4fb0;
-  --plate-grain: #dce8ff;
-  --plate-grain-shade: #a9bef0;
+  --plate-base: #3b1c94;
+  --plate-sheen: #7c5cff;
+  --plate-grain: #8ff4ff;
+  --plate-grain-shade: #47c6f5;
   --plate-ridge: #ffffff;
-  --plate-glow: #8fb8ff;
+  --plate-glow: #7df9ff;
   --plate-clamp: #bf5af2;
 }
 
@@ -145,12 +145,12 @@
   --bg: #ff8a3d;
   --bg-deep: #ec6b1f;
   --bg-tint: #ffa266;
-  --plate-base: #3b1608;
-  --plate-sheen: #b5541e;
-  --plate-grain: #ffe4b5;
-  --plate-grain-shade: #f2b66b;
-  --plate-ridge: #fff6e5;
-  --plate-glow: #ffb15c;
+  --plate-base: #8f1652;
+  --plate-sheen: #e8508a;
+  --plate-grain: #ffe36e;
+  --plate-grain-shade: #ffad33;
+  --plate-ridge: #fff8dc;
+  --plate-glow: #ffd36b;
   --plate-clamp: #ff453a;
 }
 

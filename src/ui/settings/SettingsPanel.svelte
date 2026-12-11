@@ -1,30 +1,31 @@
 <script lang="ts">
-  // Settings (DESIGN 5.12, 8.1). Replaces the panel on desktop (tabs hidden; Done returns); a
-  // full page on the phone.
+  // Settings: sound, volume, motion, moving your save, deleting it. A card over the game on a
+  // computer, a sheet from the bottom on a phone.
   import { onMount, tick } from 'svelte';
   import { game } from '../game.svelte';
   import { exportCode, importCode } from '../loop';
   import { press } from '../motion/actions';
-  import Segmented from '../shell/Segmented.svelte';
-  import Switch from './Switch.svelte';
-  import Slider from './Slider.svelte';
+  import Icon from '../Icon.svelte';
+  import Toggle from '../Toggle.svelte';
+  import Seg from '../Seg.svelte';
   import { savePrefs, setReducedMotionSetting } from './prefs';
 
   let now = $state(Date.now());
+  let card: HTMLDivElement | undefined = $state();
   onMount(() => {
     const t = setInterval(() => (now = Date.now()), 1000);
+    requestAnimationFrame(() => card?.focus({ preventScroll: true }));
     return () => clearInterval(t);
   });
 
   const savedLine = $derived.by(() => {
-    if (game.ui.savingOff) return 'Saving is off for this visit (a debug link). ';
+    if (game.ui.savingOff) return 'Saving is off for this visit.';
     const at = game.ui.lastSavedAt;
-    if (!at) return 'Not saved on this device yet. ';
+    if (!at) return 'Not saved yet.';
     const s = Math.max(0, Math.round((now - at) / 1000));
-    if (s < 2) return 'Saved on this device just now. ';
-    if (s < 60) return `Saved on this device <span class="num">${s}</span> seconds ago. `;
-    const m = Math.round(s / 60);
-    return `Saved on this device <span class="num">${m}</span> minute${m === 1 ? '' : 's'} ago. `;
+    if (s < 2) return 'Saved just now.';
+    if (s < 60) return `Saved ${s}s ago.`;
+    return `Saved ${Math.round(s / 60)}m ago.`;
   });
 
   let message = $state('');
@@ -69,163 +70,210 @@
   function load() {
     const err = importCode(pasteText.trim());
     if (err) {
-      say(err, true);
+      say("That code didn't work. Check you copied all of it.", true);
       return;
     }
     pasting = false;
     pasteText = '';
-    say('Save loaded. Welcome back.');
+    say('Save loaded.');
   }
 
   function setSound(on: boolean) {
     game.ui.soundOn = on;
     savePrefs();
   }
-  function setVolume(v: number) {
+  function setVolume(e: Event) {
+    const v = Number((e.currentTarget as HTMLInputElement).value) / 100;
     game.ui.volume = v;
     if (v > 0 && !game.ui.soundOn) game.ui.soundOn = true;
     savePrefs();
   }
+  function close() {
+    game.ui.settingsOpen = false;
+  }
 </script>
 
-<div class="settings-panel">
-  <div class="set-head">
-    <h2 class="cap-title">Settings</h2>
-    <button class="text-btn" type="button" onclick={() => (game.ui.settingsOpen = false)}>Done</button>
-  </div>
-  <ul class="settings">
-    <li>
-      <span class="s-label" id="set-sound">Sound</span>
-      <Switch checked={game.ui.soundOn} onchange={setSound} label="Sound" />
-    </li>
-    <li>
-      <span class="s-label">Volume</span>
-      <Slider value={game.ui.volume} onchange={setVolume} label="Volume" />
-    </li>
-    <li>
-      <span class="s-label">Reduce motion</span>
-      <div class="rm">
-        <Segmented
+<div class="scrim" onclick={close} aria-hidden="true"></div>
+<div class="wrap">
+  <div class="card" bind:this={card} role="dialog" aria-modal="true" aria-labelledby="nd-settings-title" tabindex="-1">
+    <div class="head">
+      <h2 id="nd-settings-title">Settings</h2>
+      <button class="done" type="button" onclick={close} use:press={{ scale: 0.95 }}>Done</button>
+    </div>
+
+    <div class="group">
+      <div class="item">
+        <span class="ic" style="background:#ff375f"><Icon name={game.ui.soundOn ? 'soundOn' : 'soundOff'} size={18} stroke={2.4} /></span>
+        <span class="lb">Sound</span>
+        <Toggle checked={game.ui.soundOn} onchange={setSound} label="Sound" />
+      </div>
+      <div class="item">
+        <span class="ic" style="background:#ff9f0a"><Icon name="soundOn" size={18} stroke={2.4} /></span>
+        <span class="lb">Volume</span>
+        <input class="vol" type="range" min="0" max="100" step="1" value={Math.round(game.ui.volume * 100)} oninput={setVolume} aria-label="Volume" />
+      </div>
+      <div class="item">
+        <span class="ic" style="background:#5856d6"><Icon name="sparkle" size={18} stroke={2.4} /></span>
+        <span class="lb">Less motion</span>
+        <Seg
           items={[
-            { value: 'system', label: 'System' },
+            { value: 'system', label: 'Auto' },
             { value: 'on', label: 'On' },
             { value: 'off', label: 'Off' },
           ]}
           value={game.ui.reducedMotionSetting}
           onselect={(v) => setReducedMotionSetting(v as 'system' | 'on' | 'off')}
-          role="group"
-          label="Reduce motion"
-          size="small"
+          label="Less motion"
         />
       </div>
-    </li>
-    <li class="s-stack">
-      <span class="s-label">Save</span>
-      <span class="s-note">{@html savedLine}A save code moves your progress to another browser.</span>
-      <span class="s-actions">
-        <button class="btn-quiet" type="button" onclick={copy} use:press={{ scale: 0.97 }}>Copy save code</button>
-        <button class="btn-quiet" type="button" aria-expanded={pasting} onclick={startPaste} use:press={{ scale: 0.97 }}
-          >Paste a save code</button
-        >
-      </span>
-      {#if copyFallback}
-        <textarea class="code" readonly bind:this={copyBox} aria-label="Save code" rows="3">{copyFallback}</textarea>
-      {/if}
-      {#if pasting}
-        <div class="paste">
-          <textarea
-            class="code"
-            bind:this={pasteBox}
-            bind:value={pasteText}
-            rows="3"
-            placeholder="NODAL1:…"
-            aria-label="Paste a save code"
-            spellcheck="false"
-          ></textarea>
-          <button class="btn-quiet" type="button" disabled={!pasteText.trim()} onclick={load} use:press={{ scale: 0.97 }}
-            >Load this save</button
-          >
+    </div>
+
+    <p class="gh">Your save</p>
+    <div class="group">
+      <div class="item stack">
+        <span class="note">{savedLine} To play on another device, copy your save code there and paste it in.</span>
+        <div class="row-btns">
+          <button class="btn btn-grey" type="button" onclick={copy} use:press={{ scale: 0.97 }}>Copy save code</button>
+          <button class="btn btn-grey" type="button" aria-expanded={pasting} onclick={startPaste} use:press={{ scale: 0.97 }}>Paste save code</button>
         </div>
-      {/if}
-      {#if message}
-        <span class="s-message" class:is-error={messageIsError} role="status">{message}</span>
-      {/if}
-    </li>
-    <li class="s-stack">
-      <span class="s-label">Start over</span>
-      <span class="s-note">Erases every voice, figure, chord and overtone. This cannot be undone.</span>
-      <span class="s-actions">
-        <button class="btn-danger" type="button" onclick={() => game.openSheet('erase')} use:press={{ scale: 0.97 }}
-          >Erase this save</button
-        >
-      </span>
-    </li>
-  </ul>
-  <p class="colophon">Nodal. Sand on the still lines, since 1787.</p>
+        {#if copyFallback}
+          <textarea class="code" readonly bind:this={copyBox} aria-label="Save code" rows="3">{copyFallback}</textarea>
+        {/if}
+        {#if pasting}
+          <textarea class="code" bind:this={pasteBox} bind:value={pasteText} rows="3" placeholder="Paste your code here" aria-label="Paste a save code" spellcheck="false"></textarea>
+          <button class="btn btn-green" type="button" disabled={!pasteText.trim()} onclick={load} use:press={{ scale: 0.97 }}>Load this save</button>
+        {/if}
+        {#if message}
+          <span class="msg" class:err={messageIsError} role="status">{message}</span>
+        {/if}
+      </div>
+    </div>
+
+    <div class="group">
+      <button class="item danger" type="button" onclick={() => game.openSheet('erase')} use:press={{ scale: 0.98 }}>
+        <span class="ic" style="background:var(--warn)"><Icon name="close" size={18} stroke={2.6} /></span>
+        <span class="lb">Delete save and start fresh</span>
+      </button>
+    </div>
+  </div>
 </div>
 
 <style>
-  .settings-panel {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-sheet) - 3);
+    background: rgb(10 14 40 / 0.45);
+    animation: fade 200ms ease-out;
+  }
+  .wrap {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-sheet) - 2);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    pointer-events: none;
+  }
+  .card {
+    pointer-events: auto;
+    width: min(480px, 100%);
+    max-height: calc(100dvh - 48px);
     overflow-y: auto;
+    padding: 18px 18px 22px;
+    border-radius: 28px;
+    background: var(--card-2);
+    color: var(--label);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
+    outline: none;
+    animation: rise 420ms cubic-bezier(0.3, 1.3, 0.5, 1);
   }
-  .set-head {
-    display: flex;
-    align-items: baseline;
-    margin-top: 26px;
-  }
-  .set-head h2 {
-    margin: 0;
-  }
-  .set-head .text-btn {
-    margin-left: auto;
-  }
-  .settings {
-    list-style: none;
-    margin: 14px 0 0;
-    padding: 0;
-  }
-  .settings li {
+  .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 60px;
-    border-top: 1px solid var(--c-rule);
-    gap: 16px;
+    padding: 4px 4px 12px;
   }
-  .settings li.s-stack {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    padding: 16px 0;
-    gap: 6px;
+  h2 {
+    font-size: 24px;
+    font-weight: 900;
   }
-  .s-label {
+  .done {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    background: var(--card);
+    font-weight: 900;
     font-size: 16px;
+    color: var(--bg-deep);
   }
-  .s-note {
-    font-size: 14px;
-    color: var(--c-text-muted);
-    max-width: 46ch;
-    line-height: 1.45;
+  .gh {
+    margin: 18px 14px 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--label-2);
   }
-  .s-actions {
+  .group {
+    margin-top: 10px;
+    border-radius: 18px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .gh + .group {
+    margin-top: 0;
+  }
+  .item {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 6px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 14px;
+    text-align: left;
   }
-  .rm {
-    width: 210px;
+  .item + .item {
+    border-top: 1px solid var(--sep);
   }
-  .paste {
+  .ic {
     display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    color: #fff;
+    flex: none;
+  }
+  .lb {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .vol {
+    width: 160px;
+    accent-color: var(--buy);
+    height: 44px;
+  }
+  .stack {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
     gap: 10px;
-    justify-items: start;
-    margin-top: 6px;
+  }
+  .note {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--label-2);
+  }
+  .row-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .row-btns .btn {
+    flex: 1;
+    min-height: 44px;
+    font-size: 15px;
+    padding: 0 12px;
   }
   .code {
     width: 100%;
@@ -234,36 +282,50 @@
     padding: 10px 12px;
     border: 0;
     border-radius: var(--r-control);
-    background: var(--c-well);
-    box-shadow: inset 0 0 0 1px var(--c-rule);
-    color: var(--c-text);
-    font: 13px/1.4 var(--font-sans);
-    letter-spacing: var(--track-small);
+    background: var(--card-2);
+    color: var(--label);
+    font: 600 13px/1.4 var(--font);
     word-break: break-all;
   }
-  .code:focus-visible {
-    outline: 2px solid var(--c-focus);
-    outline-offset: 2px;
-  }
-  .s-message {
+  .msg {
     font-size: 14px;
-    color: var(--c-text);
+    font-weight: 800;
+    color: var(--buy-deep);
   }
-  .s-message.is-error {
-    color: var(--c-danger);
+  .msg.err {
+    color: var(--warn);
   }
-  .colophon {
-    margin-top: auto;
-    padding-top: 28px;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 14px;
-    color: var(--c-text-muted);
+  .danger .lb {
+    color: var(--warn);
   }
-  :global(.is-phone) .settings-panel {
-    overflow: visible;
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
   }
-  :global(.is-phone) .rm {
-    width: 180px;
+  @keyframes rise {
+    from {
+      transform: translateY(40px) scale(0.96);
+      opacity: 0;
+    }
+  }
+  :global(.is-phone) .wrap {
+    place-items: end stretch;
+    padding: 0;
+  }
+  :global(.is-phone) .card {
+    width: 100%;
+    max-height: calc(100dvh - 40px);
+    border-radius: 28px 28px 0 0;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  :global(.is-phone) .vol {
+    width: 120px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .scrim {
+      animation: none;
+    }
   }
 </style>

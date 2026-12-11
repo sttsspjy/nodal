@@ -36,17 +36,17 @@
   <div class="title">
     <span class="logo" aria-hidden="true">
       <svg viewBox="0 0 32 32"
-        ><rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor" /><path
-          d="M6 7.5c6 3 14 3 20 0M6 24.5c6-3 14-3 20 0M9 6v20M23 6v20"
+        ><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" /><path
+          d="M7 7l18 18M25 7L7 25"
           fill="none"
-          stroke="var(--note)"
-          stroke-width="2.4"
+          stroke="var(--plate-grain)"
+          stroke-width="2.6"
           stroke-linecap="round"
-        /></svg
+        /><circle cx="16" cy="16" r="3" fill="var(--plate-clamp)" /></svg
       >
     </span>
     <span class="name">Nodal</span>
-    <span class="stage">Stage {stage.n} · {stage.name}</span>
+    <span class="stage">{#if !game.ui.phone}Stage {stage.n} · {/if}{stage.name}</span>
   </div>
   <div class="tools">
     {#if gems.show}

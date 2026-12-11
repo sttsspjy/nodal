@@ -241,6 +241,8 @@ export class PlateImpl implements Plate {
   private kickL = 0;
   private kickPlate = [0, 0];
   private kickAge = 10;
+  /** Seconds since a figure change finished: drives the shine that runs along the new lines. */
+  private shineAge = 10;
   private kickStrength = 0;
   private reduced: boolean;
 
@@ -428,15 +430,15 @@ export class PlateImpl implements Plate {
   bow(level: number, x?: number, y?: number): void {
     this.bowT = Math.max(0, Math.min(1, Number(level) || 0));
     if (x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y)) {
-      // project onto the rim along the ray from the centre
+      // The contact sits where the finger is (pulled inside the rim), so the glow and the
+      // jumping sand start under it.
       const q = this.qNow;
-      let px = x, py = y;
-      if (Math.abs(px) + Math.abs(py) < 1e-4) { px = 1; py = 0; }
-      const ax = Math.abs(px), ay = Math.abs(py);
+      const ax = Math.abs(x), ay = Math.abs(y);
       const m = Math.max(ax, ay);
-      const rho = m * Math.pow(Math.pow(ax / m, q) + Math.pow(ay / m, q), 1 / q);
-      this.bowPlate[0] = px / rho;
-      this.bowPlate[1] = py / rho;
+      const rho = m < 1e-6 ? 0 : m * Math.pow(Math.pow(ax / m, q) + Math.pow(ay / m, q), 1 / q);
+      const k = rho > 0.9 ? 0.9 / rho : 1;
+      this.bowPlate[0] = x * k;
+      this.bowPlate[1] = y * k;
     }
   }
 
@@ -650,6 +652,7 @@ export class PlateImpl implements Plate {
     this.kickG *= Math.exp(-dt / 0.22);
     this.kickL *= Math.exp(-dt / 0.16);
     this.kickAge += dt;
+    this.shineAge += dt;
     // sphere
     const spinRate = this.reduced ? 0 : this.opts.sphereSpin ?? (2 * Math.PI) / 100;
     this.spin += dt * spinRate;
@@ -718,6 +721,7 @@ export class PlateImpl implements Plate {
         this.slotB = (this.slotA + 1) % 3;
         this.ringdown = Math.max(this.ringdown, tr.boost);
         this.trans = null;
+        if (!this.reduced) this.shineAge = 0;
       }
     } else {
       this.ringdown *= Math.exp(-dt / 1.1);
@@ -1029,6 +1033,12 @@ export class PlateImpl implements Plate {
     gl.uniform1f(L.get('uDensityScale') ?? null, this.floatOK ? 1 : 8);
     gl.uniform1f(L.get('uE1') ?? null, 2 / this.half);
     gl.uniform1f(L.get('uShimmer') ?? null, this.reduced ? 0 : 1);
+    {
+      const SHINE_S = 1.1;
+      const t = this.shineAge / SHINE_S;
+      const on = t < 1 ? Math.sin(Math.PI * Math.min(1, t * 1.6)) * (1 - t * 0.5) : 0;
+      gl.uniform2f(L.get('uShine') ?? null, -1.3 + 2.6 * Math.min(1, t), Math.max(0, on));
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindVertexArray(null);
   }

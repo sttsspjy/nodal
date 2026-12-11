@@ -14,11 +14,11 @@
 
   const LABELS: Record<SheetKind, string> = {
     offline: 'While you were away',
-    ringOut: 'Let it ring out?',
-    rest: 'End this movement?',
-    descend: 'Descend?',
-    erase: 'Erase this save?',
-    ending: 'Sound the first note?',
+    ringOut: 'Start over with a bonus?',
+    rest: 'Go to the next stage?',
+    descend: 'Go deeper?',
+    erase: 'Delete your save?',
+    ending: 'Play the final chord?',
   };
 
   let shown: SheetKind | null = $state(null);

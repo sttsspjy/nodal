@@ -110,8 +110,8 @@ export function setPlateLook(next: Look, ms: number): void {
   plate?.setPalette(paletteFor(next), { ms });
 }
 
-let lastX = -1;
-let lastY = 0;
+let lastX = 0.18;
+let lastY = -0.14;
 
 /** Stop bowing now (the tab is hidden or lost focus; no frame will run to do it). */
 export function releasePlateBow(): void {
@@ -178,14 +178,14 @@ export function plateFrame(rates: G.Rates): void {
   const amp = Math.min(1, s.bow.amp);
   if (amp > 0.002 || lastBow !== 0) {
     const level = amp > 0.002 ? amp : 0;
-    // The contact: the finger while it is down; otherwise the bow arm's place on the left edge
-    // at mid-height (DESIGN 13.7), or where the finger last was while the plate rings down.
+    // The contact: the finger while it is down; Space and auto-play play the middle of the
+    // plate; after a release it stays where the finger was while the plate rings down.
     if (bow.pointer) {
       lastX = bow.x;
       lastY = bow.y;
     } else if (bow.held || G.bowTarget(s) > 0) {
-      lastX = -1;
-      lastY = 0;
+      lastX = 0.18;
+      lastY = -0.14;
     }
     plate.bow(level, lastX, lastY);
     lastBow = level;

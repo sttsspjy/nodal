@@ -9,6 +9,9 @@
   import Icon from '../Icon.svelte';
   import PatternThumb from '../PatternThumb.svelte';
   import { bonusCard } from './goals';
+  import { spent } from '../fx';
+  import { fly } from 'svelte/transition';
+  import { backOut } from 'svelte/easing';
 
   const mode = $derived.by(() => {
     game.v;
@@ -23,18 +26,29 @@
     game.v;
     return bonusCard(game.s);
   });
+  // The start-over card waits until the first pattern is bought: before that it is hours away
+  // and the pattern card gets the whole row.
+  const showBonus = $derived.by(() => {
+    game.v;
+    const s = game.s;
+    return !!bonus.sheet || s.figures.length > 1 || s.movement > 1 || s.overtonesEarned > 0 || s.stats.ringOuts > 0;
+  });
+  const wide = $derived(!game.ui.phone || !showBonus);
 
   function buyPattern() {
+    const before = game.s.resonance;
     const r = game.act(G.buyMode);
-    if (r.ok) game.announce(`New pattern. All ${NOTES} ${times(mode.perMode)}.`);
-    else game.announce(`Not enough ${NOTES} yet.`);
+    if (r.ok) {
+      spent(before - game.s.resonance);
+      game.announce(`New pattern. All ${NOTES} ${times(mode.perMode)}.`);
+    } else game.announce(`Not enough ${NOTES} yet.`);
   }
   function openBonus() {
     if (bonus.sheet) game.openSheet(bonus.sheet);
   }
 </script>
 
-<div class="cards">
+<div class="cards" class:solo={!showBonus}>
   <!-- New pattern -->
   {#if mode.unlocked}
     <button
@@ -48,23 +62,23 @@
       <PatternThumb figure={mode.nextFigure} size={game.ui.phone ? 44 : 56} />
       <span class="body">
         <span class="t">New pattern</span>
-        {#if game.ui.phone}
+        {#if wide}
+          <span class="s">All notes {times(mode.perMode)}{#if mode.auto} · Auto{/if}</span>
+        {:else}
           <span class="price num" class:on={mode.canBuy}>
             <Icon name="note" size={14} stroke={2.6} />
             {short(mode.nextCost)}
           </span>
-        {:else}
-          <span class="s">All notes {times(mode.perMode)}{#if mode.auto} · Auto{/if}</span>
         {/if}
       </span>
-      {#if !game.ui.phone}
+      {#if wide}
         <span class="price num" class:on={mode.canBuy}>
           <Icon name="note" size={16} stroke={2.6} />
           {short(mode.nextCost)}
         </span>
-      {/if}
-      {#if !mode.canBuy && mode.wait !== null && mode.wait < 86400 && !game.ui.phone}
-        <span class="wait num">in {timeStr(mode.wait)}</span>
+        {#if !mode.canBuy && mode.wait !== null && mode.wait < 86400}
+          <span class="wait num">in {timeStr(mode.wait)}</span>
+        {/if}
       {/if}
     </button>
   {:else}
@@ -78,25 +92,29 @@
   {/if}
 
   <!-- Start over with a bonus -->
-  {#if bonus.sheet}
-    <button class="gc bonus ready kind-{bonus.kind}" type="button" onclick={openBonus} use:press={{ scale: 0.97 }}>
-      <span class="gem-tile">
-        <Icon name={bonus.kind === 'descend' ? 'down' : bonus.kind === 'rest' ? 'star' : bonus.kind === 'ending' ? 'trophy' : 'restart'} size={26} stroke={2.4} />
-      </span>
-      <span class="body">
-        <span class="t">{game.ui.phone ? bonus.short : bonus.title}</span>
-        <span class="s num">{bonus.sub}</span>
-      </span>
-      {#if !game.ui.phone}<span class="go">{bonus.button}</span>{/if}
-    </button>
-  {:else}
-    <div class="gc bonus preview" aria-label="{bonus.title}. {bonus.sub}">
-      <span class="gem-tile dim"><Icon name={bonus.kind === 'previewDepth' ? 'down' : 'restart'} size={24} stroke={2.4} /></span>
-      <span class="body">
-        <span class="t">{game.ui.phone ? bonus.short : bonus.title}</span>
-        <span class="s num">{game.ui.phone ? bonus.subShort : bonus.sub}</span>
-        <span class="bar"><i style="transform: scaleX({bonus.progress.toFixed(4)})"></i></span>
-      </span>
+  {#if showBonus}
+    <div class="slot" in:fly={{ y: 24, duration: game.ui.reducedMotion ? 0 : 520, easing: backOut }}>
+      {#if bonus.sheet}
+        <button class="gc bonus ready kind-{bonus.kind}" type="button" onclick={openBonus} use:press={{ scale: 0.97 }}>
+          <span class="gem-tile">
+            <Icon name={bonus.kind === 'descend' ? 'down' : bonus.kind === 'rest' ? 'star' : bonus.kind === 'ending' ? 'trophy' : 'restart'} size={26} stroke={2.4} />
+          </span>
+          <span class="body">
+            <span class="t">{game.ui.phone ? bonus.short : bonus.title}</span>
+            <span class="s num">{bonus.sub}</span>
+          </span>
+          {#if !game.ui.phone}<span class="go">{bonus.button}</span>{/if}
+        </button>
+      {:else}
+        <div class="gc bonus preview" aria-label="{bonus.title}. {bonus.sub}">
+          <span class="gem-tile dim"><Icon name={bonus.kind === 'previewDepth' ? 'down' : 'restart'} size={24} stroke={2.4} /></span>
+          <span class="body">
+            <span class="t">{game.ui.phone ? bonus.short : bonus.title}</span>
+            <span class="s num">{game.ui.phone ? bonus.subShort : bonus.sub}</span>
+            <span class="bar"><i style="transform: scaleX({bonus.progress.toFixed(4)})"></i></span>
+          </span>
+        </div>
+      {/if}
     </div>
   {/if}
 </div>
@@ -109,6 +127,13 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
+  }
+  .cards.solo {
+    grid-template-columns: 1fr;
+  }
+  .slot {
+    display: grid;
+    min-width: 0;
   }
   .gc {
     position: relative;

@@ -5,6 +5,7 @@
   import { onFrame } from '../loop';
   import { big, short } from '../copy';
   import Icon from '../Icon.svelte';
+  import { onSpent } from '../fx';
 
   let numEl: HTMLSpanElement;
   let rateEl: HTMLSpanElement;
@@ -40,6 +41,28 @@
     }),
   );
 
+  // The cost floats off the number.
+  let costs: HTMLDivElement;
+  onMount(() =>
+    onSpent(({ amount, currency }) => {
+      if (currency !== 'notes' || !costs || game.ui.reducedMotion) return;
+      const el = document.createElement('span');
+      el.className = 'cost';
+      el.textContent = `−${short(amount)}`;
+      costs.appendChild(el);
+      const dx = 30 + Math.random() * 30;
+      const a = el.animate(
+        [
+          { transform: 'translate(0, 0) scale(1.1)', opacity: 1 },
+          { transform: `translate(${dx * 0.5}px, 10px) scale(1)`, opacity: 1, offset: 0.35 },
+          { transform: `translate(${dx}px, 34px) scale(0.9)`, opacity: 0 },
+        ],
+        { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' },
+      );
+      a.onfinish = () => el.remove();
+    }),
+  );
+
   // A purchase makes the number dip and spring back (it went down on purpose).
   onMount(() =>
     game.on((e) => {
@@ -58,6 +81,7 @@
   <div class="line">
     <span class="ic"><Icon name="note" size={30} stroke={2.4} /></span>
     <span class="n num" bind:this={numEl}></span>
+    <div class="costs" bind:this={costs} aria-hidden="true"></div>
   </div>
   <div class="rate num" bind:this={rateEl}></div>
 </div>
@@ -71,9 +95,30 @@
     color: var(--on-bg);
   }
   .line {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
+  }
+  .costs {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .costs :global(.cost) {
+    position: absolute;
+    left: 6px;
+    top: -14px;
+    white-space: nowrap;
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff;
+    -webkit-text-stroke: 5px rgb(255 59 48 / 0.9);
+    paint-order: stroke fill;
+    font-variant-numeric: tabular-nums;
   }
   .ic {
     display: grid;
