@@ -23,7 +23,7 @@ export interface StageCopy {
 export const STAGES: Record<1 | 2 | 3, StageCopy> = {
   1: { n: 1, name: 'Workshop', goal: 'Buy instruments and find new patterns.' },
   2: { n: 2, name: 'Earth', goal: 'Put mics on the bright spots to record sounds.' },
-  3: { n: 3, name: 'Space', goal: 'Go deeper to make every note count for more.' },
+  3: { n: 3, name: 'Space', goal: 'Dive deeper and deeper. Every level down makes all notes count for more.' },
 };
 
 export function stageLabel(m: number): string {
@@ -74,7 +74,7 @@ export function unlockText(id: G.VoiceId): string {
     case 'start':
       return '';
     case 'earned':
-      return `Unlocks at ${short(u.amount)} ${NOTES}`;
+      return `Unlocks at ${shortWords(u.amount)} ${NOTES}`;
     case 'capture':
       return `Unlocks when you record ${SOUNDS[u.phenomenon].name.toLowerCase()}`;
     case 'depth':

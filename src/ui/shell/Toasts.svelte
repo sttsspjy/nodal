@@ -53,6 +53,8 @@
     timer = window.setTimeout(next, game.ui.reducedMotion ? 120 : 320);
   }
 
+  let pendingMilestone: string | null = null;
+
   onMount(() =>
     game.on((e) => {
       if (game.catchingUp || game.ui.ceremony) return;
@@ -62,9 +64,18 @@
           push({ icon: ic.icon, color: ic.color, title: `New instrument: ${ic.name}`, sub: 'Find it in the shop' });
           break;
         }
-        case 'milestone': {
+        case 'milestone':
+          // Wait for the purchase that caused it: auto-buy crosses milestones all the time late in
+          // the game, and a banner for each would keep covering the score.
+          pendingMilestone = e.id;
+          break;
+        case 'voiceBought': {
+          if (pendingMilestone !== e.id) break;
+          pendingMilestone = null;
+          if (e.auto) break;
           const ic = INSTRUMENTS[e.id];
-          push({ icon: ic.icon, color: ic.color, title: `${ic.name} ×${G.milestoneMultiplier(game.s)}!`, sub: `${e.owned} owned makes them stronger` });
+          const step = G.milestoneMultiplier(game.s);
+          push({ icon: ic.icon, color: ic.color, title: `${ic.name} ×${step}!`, sub: `Each one now makes ${step === 2 ? 'twice' : `${step}×`} as much` });
           break;
         }
         case 'modeReached':

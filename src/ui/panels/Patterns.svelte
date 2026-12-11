@@ -38,7 +38,7 @@
   <div class="info">
     <span class="ii"><Icon name="pattern" size={22} stroke={2.2} /></span>
     <span>
-      <b class="num">Level {view.mv.mode}: all {NOTES} {times(view.mv.total)}</b>
+      <b class="num">{view.mv.mode > 0 ? `Pattern level ${view.mv.mode}: all ${NOTES} ${times(view.mv.total)}` : 'No new patterns this round yet'}</b>
       <span class="num">Each new pattern: {times(view.mv.perMode)} more. Tap a pattern to see it on the plate.</span>
     </span>
   </div>

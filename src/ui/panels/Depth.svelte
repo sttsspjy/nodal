@@ -4,7 +4,7 @@
   import * as G from '../../game';
   import { game } from '../game.svelte';
   import { press } from '../motion/actions';
-  import { INSTRUMENTS, NOTES, short, times } from '../copy';
+  import { INSTRUMENTS, NOTES, short, shortWords, times } from '../copy';
   import Icon from '../Icon.svelte';
   import { roundWord } from '../shell/goals';
 
@@ -57,7 +57,7 @@
         <button class="btn btn-gem go" type="button" onclick={() => game.openSheet('descend')} use:press={{ scale: 0.96 }}>Go deeper</button>
       </div>
     {:else}
-      <span class="t num">Depth {view.d.depth + 1} at {short(view.d.nextThreshold)} {NOTES}{view.round}</span>
+      <span class="t num">Depth {view.d.depth + 1} at {shortWords(view.d.nextThreshold)} {NOTES}{view.round}</span>
       <div class="bar"><i style="transform: scaleX({view.d.progress.toFixed(4)})"></i></div>
     {/if}
   </div>

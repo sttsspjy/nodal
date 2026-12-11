@@ -1,7 +1,7 @@
 // What the two goal cards and the "next" bar show, worked out from the game state.
 
 import * as G from '../../game';
-import { INSTRUMENTS, NOTES, SOUNDS, STAGES, instrumentName, short } from '../copy';
+import { INSTRUMENTS, NOTES, SOUNDS, STAGES, instrumentName, short, shortWords } from '../copy';
 import type { Icon } from '../icons';
 
 export interface NextGoal {
@@ -40,7 +40,7 @@ export function nextGoal(s: G.GameState): NextGoal | null {
       const left: string[] = [];
       if (r.capture && s.captures[r.capture] < 1) left.push(`record ${SOUNDS[r.capture].name.toLowerCase()}`);
       if (s.voices[r.voice].owned < 1) left.push(`own a ${instrumentName(r.voice).toLowerCase()}`);
-      if (s.runEarned < r.runEarned) left.push(`earn ${short(r.runEarned)} ${NOTES} in one round`);
+      if (s.runEarned < r.runEarned) left.push(`earn ${shortWords(r.runEarned)} ${NOTES} in one round`);
       return {
         icon: 'star',
         color: '#FF9F0A',
@@ -126,7 +126,7 @@ export function bonusCard(s: G.GameState): BonusCard {
     return card({
       kind: 'previewDepth',
       title: 'Go deeper',
-      sub: `Depth ${d.depth + 1} at ${short(d.nextThreshold)} ${NOTES}${roundWord(s)}`,
+      sub: `Depth ${d.depth + 1} at ${shortWords(d.nextThreshold)} ${NOTES}${roundWord(s)}`,
       subShort: `Depth ${d.depth + 1} at ${short(d.nextThreshold)}`,
       button: '',
       progress: d.progress,
@@ -138,7 +138,7 @@ export function bonusCard(s: G.GameState): BonusCard {
     kind: 'preview',
     title: 'Start over with a bonus',
     short: 'Start over',
-    sub: `Unlocks at ${short(pv.threshold)} ${NOTES}${roundWord(s)}`,
+    sub: `Unlocks at ${shortWords(pv.threshold)} ${NOTES}${roundWord(s)}`,
     subShort: `Gems at ${short(pv.threshold)} notes`,
     button: '',
     progress: G.logProgress(s.runEarned, pv.threshold),
