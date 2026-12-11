@@ -3,14 +3,16 @@
   import { onMount } from 'svelte';
   import { game } from '../game.svelte';
   import { onFrame } from '../loop';
-  import { big, short } from '../copy';
+  import { bigParts, short, shortWords } from '../copy';
   import Icon from '../Icon.svelte';
   import { onSpent } from '../fx';
 
   let numEl: HTMLSpanElement;
+  let wordEl: HTMLSpanElement;
   let rateEl: HTMLSpanElement;
   let wrap: HTMLDivElement;
   let lastNum = '';
+  let lastWord = '';
   let lastRate = '';
   let lastOverride: unknown = null;
 
@@ -18,13 +20,14 @@
     onFrame((f) => {
       const o = game.ui.readoutOverride;
       let n: string;
+      let w = '';
       let r: string;
       if (o) {
         n = o.value !== undefined ? `${o.prefix ?? '+'}${short(o.value)}` : o.text;
         r = o.unit ?? '';
       } else {
-        n = big(game.s.resonance);
-        r = `+${short(f.rates.total)} / sec`;
+        ({ n, word: w } = bigParts(game.s.resonance));
+        r = `+${shortWords(f.rates.total)} / sec`;
       }
       if (o !== lastOverride) {
         wrap.classList.toggle('is-gem', !!o && o.tone === 'overtone');
@@ -33,6 +36,11 @@
       if (n !== lastNum) {
         numEl.textContent = n;
         lastNum = n;
+      }
+      if (w !== lastWord) {
+        wordEl.textContent = w;
+        wordEl.hidden = !w;
+        lastWord = w;
       }
       if (r !== lastRate) {
         rateEl.textContent = r;
@@ -81,6 +89,7 @@
   <div class="line">
     <span class="ic"><Icon name="note" size={30} stroke={2.4} /></span>
     <span class="n num" bind:this={numEl}></span>
+    <span class="w" bind:this={wordEl} hidden></span>
     <div class="costs" bind:this={costs} aria-hidden="true"></div>
   </div>
   <div class="rate num" bind:this={rateEl}></div>
@@ -138,6 +147,21 @@
     letter-spacing: -0.02em;
     text-shadow: 0 3px 0 rgb(0 0 0 / 0.12);
     min-width: 2ch;
+  }
+  .w {
+    align-self: flex-end;
+    margin: 0 0 6px -2px;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 2px 0 rgb(0 0 0 / 0.12);
+  }
+  .w[hidden] {
+    display: none;
+  }
+  :global(.is-phone) .w {
+    font-size: 18px;
+    margin-bottom: 4px;
   }
   .rate {
     margin-top: 4px;

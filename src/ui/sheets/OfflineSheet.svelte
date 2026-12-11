@@ -4,7 +4,7 @@
   import * as G from '../../game';
   import { game } from '../game.svelte';
   import { press } from '../motion/actions';
-  import { INSTRUMENTS, NOTES, SOUNDS, chordName, countStr, short, timeStr } from '../copy';
+  import { INSTRUMENTS, NOTES, SOUNDS, chordName, countStr, shortWords, timeStr } from '../copy';
   import Icon from '../Icon.svelte';
 
   // Reactive on sheetData: a second absence while this card is open is merged into the same
@@ -32,7 +32,7 @@
   <p class="sh-text num">
     {timeStr(Math.min(r.awaySeconds, r.capSeconds))}{r.capped ? ` (the most is ${hours}h)` : ''}{r.efficiency < 1 ? `, at ${Math.round(r.efficiency * 100)}% speed` : ''}
   </p>
-  <p class="sh-big num"><span class="ic"><Icon name="note" size={24} stroke={2.6} /></span>+{short(r.resonanceGained)}</p>
+  <p class="sh-big num"><span class="ic"><Icon name="note" size={24} stroke={2.6} /></span>+{shortWords(r.resonanceGained)}</p>
   <p class="sh-note">{NOTES}</p>
   {#if extras.length}
     <div class="sh-list">

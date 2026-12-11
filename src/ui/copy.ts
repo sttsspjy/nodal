@@ -261,6 +261,33 @@ export function big(x: number): string {
   return `${(a / Math.pow(10, e)).toFixed(3)}e${e}`;
 }
 
+// Full names for the tiers past a trillion: "Qa" or "Sxd" means nothing to most people, so the
+// places with room (the score, the rate, the away card) spell them out.
+const WORDS = [
+  '', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion',
+  'septillion', 'octillion', 'nonillion', 'decillion', 'undecillion', 'duodecillion', 'tredecillion',
+  'quattuordecillion', 'quindecillion', 'sexdecillion', 'septendecillion', 'octodecillion',
+  'novemdecillion', 'vigintillion',
+];
+const FIRST_WORD_TIER = 5; // quadrillion; M, B and T stay as letters
+
+function splitWord(s: string): { n: string; word: string } {
+  const m = /^(−?[\d.,]+)([A-Za-z]+)$/.exec(s);
+  const i = m ? SFX.indexOf(m[2]) : -1;
+  return m && i >= FIRST_WORD_TIER ? { n: m[1], word: WORDS[i] } : { n: s, word: '' };
+}
+
+/** The score, split: "478.6M" / "" below a quadrillion, then "1.234" / "quadrillion". */
+export function bigParts(x: number): { n: string; word: string } {
+  return splitWord(big(x));
+}
+
+/** short(), with the full name past a trillion: "5.92 septendecillion". For lines with room. */
+export function shortWords(x: number): string {
+  const p = splitWord(short(x));
+  return p.word ? `${p.n} ${p.word}` : p.n;
+}
+
 function trimZeros(s: string): string {
   return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
 }
