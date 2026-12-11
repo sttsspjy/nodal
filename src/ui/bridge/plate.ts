@@ -110,8 +110,8 @@ export function setPlateLook(next: Look, ms: number): void {
   plate?.setPalette(paletteFor(next), { ms });
 }
 
-let lastX = 0.18;
-let lastY = -0.14;
+let lastX = 0;
+let lastY = 0;
 
 /** Stop bowing now (the tab is hidden or lost focus; no frame will run to do it). */
 export function releasePlateBow(): void {
@@ -184,8 +184,8 @@ export function plateFrame(rates: G.Rates): void {
       lastX = bow.x;
       lastY = bow.y;
     } else if (bow.held || G.bowTarget(s) > 0) {
-      lastX = 0.18;
-      lastY = -0.14;
+      lastX = 0;
+      lastY = 0;
     }
     plate.bow(level, lastX, lastY);
     lastBow = level;

@@ -63,7 +63,7 @@
       <span class="body">
         <span class="t">New pattern</span>
         {#if wide}
-          <span class="s">All notes {times(mode.perMode)}{#if mode.auto} · Auto{/if}</span>
+          <span class="s">{`All notes ${times(mode.perMode)}${mode.auto ? ' · Auto' : ''}`}</span>
         {:else}
           <span class="price num" class:on={mode.canBuy}>
             <Icon name="note" size={14} stroke={2.6} />

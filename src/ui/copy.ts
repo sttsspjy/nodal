@@ -212,9 +212,12 @@ export function noteColor(ratio: string): string {
 // ---------------------------------------------------------------------------
 // Numbers
 
-const SFX = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi'];
+// The usual idle-game names: thousand, million, billion, trillion, quadrillion, quintillion,
+// sextillion, septillion, octillion, nonillion, decillion, then undecillion (Ud) and on to
+// vigintillion (Vg). Past 10^65 the number falls back to 1.23e66.
+const SFX = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc', 'Ud', 'Dd', 'Td', 'Qad', 'Qid', 'Sxd', 'Spd', 'Ocd', 'Nod', 'Vg'];
 
-/** 478.6M, 12.3K, 9, 0.6. Past 10^21: 1.23e24. Plain text. */
+/** 478.6M, 12.3K, 9, 0.6, 1.2Sp. Plain text. */
 export function short(x: number): string {
   if (!Number.isFinite(x)) return x > 0 ? '∞' : '0';
   const a = Math.abs(x);

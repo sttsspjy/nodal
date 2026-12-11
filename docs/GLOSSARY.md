@@ -130,6 +130,7 @@ Notes are shown as the nearest piano key over C (G, E, B♭…), each with its o
 ## Numbers
 
 - Big number: 12,345 below a million, then 478.6M, 12.35B, 1.235T, 100.0Qa.
-- Everywhere else: 9, 0.6, 340, 7.56K, 1.6M, 100Qa; past Qi: 1.23e24.
+- Everywhere else: 9, 0.6, 340, 7.56K, 1.6M, 100Qa, then the usual idle-game names:
+  Sx, Sp, Oc, No, Dc, Ud, Dd, Td, Qad, Qid, Sxd, Spd, Ocd, Nod, Vg (only past 10^65: 1.23e66).
 - Times: 45s, 3m 12s, 2h 5m.
 - Multipliers: ×2, ×1.25, ×12.3K.

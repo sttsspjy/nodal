@@ -67,7 +67,7 @@
   /** Where the plate is being played, as fractions of the plate box. */
   function contact(): [number, number] {
     if (bow.pointer) return [px, py];
-    return [0.59, 0.43];
+    return [0.5, 0.5];
   }
   function onDown(e: PointerEvent) {
     pointerAt(e);

@@ -46,7 +46,7 @@
       >
     </span>
     <span class="name">Nodal</span>
-    <span class="stage">{#if !game.ui.phone}Stage {stage.n} · {/if}{stage.name}</span>
+    <span class="stage">{game.ui.phone ? stage.name : `Stage ${stage.n} · ${stage.name}`}</span>
   </div>
   <div class="tools">
     {#if gems.show}
