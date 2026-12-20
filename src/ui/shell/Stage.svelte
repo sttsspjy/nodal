@@ -267,12 +267,12 @@
   </div>
 
   {#if hint.arm > 0}
-    <span class="chip auto" title="Auto-play keeps the plate going for you">
+    <span class="chip auto" data-avoid title="Auto-play keeps the plate going for you">
       <Icon name="hand" size={15} stroke={2.2} /> Auto-play {Math.round(hint.arm * 100)}%
     </span>
   {/if}
   {#if !showStations || game.s.movement !== 2}
-    <span class="prompt" class:first={hint.first} class:hidden={holding || spot} aria-hidden="true">
+    <span class="prompt" data-avoid class:first={hint.first} class:hidden={holding || spot} aria-hidden="true">
       <Icon name="hand" size={hint.first ? 18 : 16} stroke={2.2} />
       {#if hint.first}
         Hold the plate to play
@@ -334,8 +334,17 @@
     white-space: nowrap;
     will-change: transform;
   }
-  .labels :global(.wl.c) {
-    translate: -50% 0;
+  .labels :global(.wl) {
+    transition: opacity 220ms ease-out;
+  }
+  .labels :global(.wl.hid) {
+    opacity: 0;
+  }
+  :global(.is-phone) .labels :global(.wl) {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 11px;
+    gap: 5px;
   }
   .labels :global(.wl .v) {
     color: var(--text-2);

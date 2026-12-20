@@ -140,10 +140,10 @@
     <div class="howto">
       <h3>How to play</h3>
       <ol>
-        <li><span class="hi" style="background:#0A84FF"><Icon name="hand" size={20} stroke={2.4} /></span>Hold the plate to make notes.</li>
-        <li><span class="hi" style="background:#FF9F0A"><Icon name="bag" size={20} stroke={2.4} /></span>Buy instruments. They make notes for you.</li>
-        <li><span class="hi" style="background:#30C45A"><Icon name="pattern" size={20} stroke={2.4} /></span>Buy new patterns. Each one multiplies everything.</li>
-        <li><span class="hi" style="background:#BF5AF2"><Icon name="gem" size={20} stroke={2.2} /></span>Later, start over with a bonus to earn gems.</li>
+        <li><span class="hi" style="background:rgb(242 196 109 / 0.15);color:var(--accent)"><Icon name="hand" size={20} stroke={2.4} /></span>Hold the plate to make notes.</li>
+        <li><span class="hi" style="background:rgb(242 196 109 / 0.15);color:var(--accent)"><Icon name="bag" size={20} stroke={2.4} /></span>Buy instruments. They make notes for you.</li>
+        <li><span class="hi" style="background:rgb(242 196 109 / 0.15);color:var(--accent)"><Icon name="pattern" size={20} stroke={2.4} /></span>Buy new patterns. Each one multiplies everything.</li>
+        <li><span class="hi" style="background:rgb(169 199 245 / 0.15);color:var(--gem)"><Icon name="gem" size={20} stroke={2.2} /></span>Later, start over with a bonus to earn gems.</li>
       </ol>
     </div>
   {/if}
@@ -244,7 +244,6 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    color: #fff;
     flex: none;
   }
   :global(.is-phone) h2 {

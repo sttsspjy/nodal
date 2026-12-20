@@ -114,14 +114,16 @@
     height: 44px;
     border-radius: 12px;
     background: rgb(242 196 109 / 0.16);
-    color: #fff;
+    color: var(--accent);
     flex: none;
   }
   h3 {
-    margin: 14px 6px 6px;
-    font-size: 15px;
+    margin: 14px 8px 6px;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--label-2);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--label-3);
   }
   .grid {
     display: grid;
@@ -138,7 +140,7 @@
     background: var(--card-2);
   }
   .cell.now {
-    box-shadow: 0 0 0 3px #ff9f0a;
+    box-shadow: 0 0 0 1.5px var(--accent), 0 0 18px rgb(242 196 109 / 0.25);
   }
   .n {
     position: absolute;

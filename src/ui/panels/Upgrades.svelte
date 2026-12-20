@@ -205,10 +205,10 @@
   .st-ic {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--card-3);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgb(169 199 245 / 0.12);
     color: var(--gem);
     flex: none;
   }
@@ -222,10 +222,11 @@
   }
   .st-t {
     font-weight: 600;
-    font-size: 17px;
+    font-size: 15px;
   }
   .st-s {
-    font-size: 14px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
     color: var(--label-2);
   }
   .ready .st-s {
@@ -240,53 +241,55 @@
   }
   .st-note {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.45;
     color: var(--label-2);
-    font-weight: 600;
+    font-weight: 450;
   }
   .ready .st-note {
     color: rgb(255 255 255 / 0.85);
   }
   .bar {
     margin-top: 12px;
-    height: 8px;
-    border-radius: 4px;
-    background: var(--sep);
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.10);
     overflow: hidden;
   }
   .bar i {
     display: block;
     height: 100%;
-    border-radius: 4px;
+    border-radius: 2px;
     background: var(--gem);
     transform-origin: 0 0;
   }
   h3 {
-    margin: 16px 6px 4px;
-    font-size: 15px;
+    margin: 16px 8px 4px;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--label-2);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--label-3);
   }
   .row {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 12px;
-    padding: 10px 6px;
-    border-radius: 16px;
+    padding: 8px 6px;
+    border-radius: 14px;
   }
   .tile {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: rgb(169 199 245 / 0.16);
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgb(169 199 245 / 0.14);
     color: var(--gem);
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
   }
   .save .tile {
-    background: rgb(169 199 245 / 0.45);
+    background: rgb(169 199 245 / 0.24);
   }
   .locked .tile,
   .owned .tile {
@@ -304,11 +307,11 @@
     min-width: 0;
   }
   .name {
-    font-size: 16px;
+    font-size: 14.5px;
     font-weight: 600;
   }
   .text {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--label-2);
     line-height: 1.3;
   }
@@ -320,14 +323,15 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-width: 76px;
-    height: 40px;
-    padding: 0 12px;
+    min-width: 72px;
+    height: 34px;
+    padding: 0 11px;
     border-radius: var(--r-control);
     background: var(--off);
     color: var(--off-label);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
   .price.on {
     background: rgb(169 199 245 / 0.16);

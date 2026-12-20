@@ -116,16 +116,20 @@
     margin: 0 4px;
     padding: 16px;
     border-radius: 20px;
-    background: linear-gradient(160deg, #3b1c94, #1d2880);
-    color: #fff;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgb(157 192 242 / 0.18), rgb(157 192 242 / 0) 60%),
+      var(--card-2);
+    box-shadow: inset 0 0 0 0.5px rgb(157 192 242 / 0.30);
+    color: var(--text);
   }
   .hi {
     display: grid;
     place-items: center;
     width: 56px;
     height: 56px;
-    border-radius: 16px;
-    background: rgb(255 255 255 / 0.18);
+    border-radius: 14px;
+    background: rgb(157 192 242 / 0.16);
+    color: #b8d0f5;
     flex: none;
   }
   .body {
@@ -203,7 +207,7 @@
     color: var(--label-3);
   }
   .done .si {
-    color: #fff;
+    color: #b8d0f5;
   }
   .s {
     font-size: 13px;

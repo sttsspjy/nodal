@@ -34,6 +34,10 @@
     return () => mq?.removeEventListener('change', on);
   });
   const phone = $derived(game.ui.phone);
+  // The world sits outside .app, so the phone flag also goes on <html> for its styles.
+  $effect(() => {
+    document.documentElement.classList.toggle('is-phone', phone);
+  });
 
   // ---- Tabs that exist (re-rendered only when the set changes).
   let tabs: TabDef[] = $state.raw([]);

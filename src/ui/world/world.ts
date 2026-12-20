@@ -105,6 +105,9 @@ export class World {
 
   // labels
   private labelEls = new Map<string, HTMLElement>();
+  private placed: { el: HTMLElement; x: number; y: number; center: boolean }[] = [];
+  private avoid: number[] = [];
+  private avoidAt = -1e9;
 
   private t0 = performance.now();
   private stars: Float32Array;
@@ -180,8 +183,12 @@ export class World {
 
   /** The camera that frames a view's bounds in the slot. */
   private fit(b: Rect): Cam {
-    const k = Math.min(this.slot.w / (b.x1 - b.x0), this.slot.h / (b.y1 - b.y0));
-    return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, k };
+    // Leave room for the auto-play chip at the top and the "Hold" prompt at the bottom.
+    const top = this.view === 'room' ? 30 : 6;
+    const bottom = 44;
+    const h = Math.max(40, this.slot.h - top - bottom);
+    const k = Math.min(this.slot.w / (b.x1 - b.x0), h / (b.y1 - b.y0));
+    return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 - (top - bottom) / (2 * k), k };
   }
 
   private toScreen(c: Cam, wx: number, wy: number, out: [number, number]): [number, number] {
@@ -677,16 +684,66 @@ export class World {
     el.dataset.seen = '1';
     const t = el.firstElementChild as HTMLElement;
     const vv = el.lastElementChild as HTMLElement;
-    if (t.textContent !== title) t.textContent = title;
-    if (vv.textContent !== value) vv.textContent = value;
-    vv.hidden = !value;
-    const cls = `wl${tone ? ` ${tone}` : ''}${align === 'center' ? ' c' : ''}`;
-    if (el.className !== cls) el.className = cls;
-    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    if (t.textContent !== title) {
+      t.textContent = title;
+      delete el.dataset.w;
+    }
+    if (vv.textContent !== value) {
+      vv.textContent = value;
+      vv.hidden = !value;
+      delete el.dataset.w;
+    }
+    const cls = `wl${tone ? ` ${tone}` : ''}`;
+    if (el.dataset.cls !== cls) {
+      el.dataset.cls = cls;
+      el.className = cls + (el.classList.contains('hid') ? ' hid' : '');
+    }
+    this.placed.push({ el, x, y, center: align === 'center' });
+  }
+
+  /** Keeps labels on screen and drops the less important one where two would overlap. */
+  private resolveLabels(): void {
+    const kept: number[] = [];
+    // Screen furniture the labels must not cover (auto-play chip, the "Hold" prompt).
+    const now = performance.now();
+    if (now - this.avoidAt > 400) {
+      this.avoidAt = now;
+      this.avoid.length = 0;
+      for (const el of this.els.root.querySelectorAll<HTMLElement>('[data-avoid]')) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0) this.avoid.push(r.left, r.top, r.right, r.bottom);
+      }
+    }
+    for (const v of this.avoid) kept.push(v);
+    const H = 24;
+    const pad = 4;
+    for (const p of this.placed) {
+      const el = p.el;
+      let w = Number(el.dataset.w);
+      if (!w) {
+        w = el.offsetWidth || 80;
+        el.dataset.w = String(w);
+      }
+      let x = p.center ? p.x - w / 2 : p.x;
+      x = Math.min(Math.max(x, 8), this.vw - 8 - w);
+      const y = Math.min(Math.max(p.y, this.slot.y - 4), this.vh - 8 - H);
+      let hit = false;
+      for (let i = 0; i < kept.length; i += 4) {
+        if (x < kept[i + 2] + pad && x + w + pad > kept[i] && y < kept[i + 3] + pad && y + H + pad > kept[i + 1]) {
+          hit = true;
+          break;
+        }
+      }
+      el.classList.toggle('hid', hit);
+      if (!hit) kept.push(x, y, x + w, y + H);
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    }
+    this.placed.length = 0;
   }
 
   private updateLabels(s: G.GameState, time: number): void {
     for (const el of this.labelEls.values()) el.dataset.seen = '';
+    this.placed.length = 0;
     const show = !this.trans;
     if (show) {
       const c = this.cam;
@@ -714,9 +771,9 @@ export class World {
         }
         if (revealed(s, 'bell')) {
           const ar = AREAS.door;
-          this.toScreen(c, (ar.x0 + ar.x1) / 2, ar.y1 - 24, p);
+          this.toScreen(c, (ar.x0 + ar.x1) / 2, ar.y1, p);
           const pr = this.stageProgress(s);
-          this.label('door', 'Stage 2: Earth', pr >= 1 ? 'Ready' : `${Math.floor(pr * 100)}%`, p[0], p[1], 'earth', 'center');
+          this.label('door', 'Stage 2: Earth', pr >= 1 ? 'Ready' : `${Math.floor(pr * 100)}%`, p[0], p[1] - 34, 'earth', 'center');
         }
       } else if (this.view === 'earth') {
         this.toScreen(c, 0, -0.27 * EARTH_R, p);
@@ -735,20 +792,6 @@ export class World {
       } else {
         this.toScreen(c, SUN_R * 0.75, SUN_R * 0.75, p);
         if (revealed(s, 'sun')) this.label('sun', name('sun'), countStr(owned(s, 'sun')), p[0] + 8, p[1]);
-        const [ex, ey] = earthPos(time);
-        this.toScreen(c, ex, ey, p);
-        this.label('earthp', 'Earth', '', p[0] + 18, p[1] - 13);
-        if (owned(s, 'pulsar') > 0) {
-          const R = skyDiscRadius(s);
-          const a = hash(1) * TAU;
-          const d = 0.55 + 0.4 * hash(2);
-          this.toScreen(c, Math.cos(a) * R * d, Math.sin(a) * R * d * 0.42, p);
-          this.label('pulsar', name('pulsar'), countStr(owned(s, 'pulsar')), p[0] + 14, p[1] - 30);
-        }
-        const [bx, by] = blackHoleAt(s);
-        this.toScreen(c, bx, by, p);
-        if (revealed(s, 'perseus')) this.label('bh', name('perseus'), countStr(owned(s, 'perseus')), p[0], p[1] + 34, '', 'center');
-        else this.label('bh', name('perseus'), 'Depth 57', p[0], p[1] + 34, 'dim', 'center');
         let n = 0;
         for (const id of [...WORKSHOP, ...EARTH_VOICES]) n += owned(s, id);
         if (n > 0) {
@@ -756,6 +799,20 @@ export class World {
           this.toScreen(c, -R * 0.62, -R * 0.42 * 0.62, p);
           this.label('disc', 'Workshop and Earth', countStr(n), p[0], p[1], '', 'center');
         }
+        const [bx, by] = blackHoleAt(s);
+        this.toScreen(c, bx, by, p);
+        if (revealed(s, 'perseus')) this.label('bh', name('perseus'), countStr(owned(s, 'perseus')), p[0], p[1] + 34, '', 'center');
+        else this.label('bh', name('perseus'), 'Depth 57', p[0], p[1] + 34, 'dim', 'center');
+        if (owned(s, 'pulsar') > 0) {
+          const R = skyDiscRadius(s);
+          const a = hash(1) * TAU;
+          const d = 0.55 + 0.4 * hash(2);
+          this.toScreen(c, Math.cos(a) * R * d, Math.sin(a) * R * d * 0.42, p);
+          this.label('pulsar', name('pulsar'), countStr(owned(s, 'pulsar')), p[0] + 14, p[1] - 30);
+        }
+        const [ex, ey] = earthPos(time);
+        this.toScreen(c, ex, ey, p);
+        this.label('earthp', 'Earth', '', p[0] + 18, p[1] - 13);
       }
     }
     for (const [k, el] of this.labelEls) {
@@ -764,6 +821,7 @@ export class World {
         this.labelEls.delete(k);
       }
     }
+    this.resolveLabels();
   }
 }
 

@@ -103,17 +103,17 @@
 
     <div class="group">
       <div class="item">
-        <span class="ic" style="background:#ff375f"><Icon name={game.ui.soundOn ? 'soundOn' : 'soundOff'} size={18} stroke={2.4} /></span>
+        <span class="ic" style="background:rgb(242 196 109 / 0.15);color:var(--accent)"><Icon name={game.ui.soundOn ? 'soundOn' : 'soundOff'} size={18} stroke={2.4} /></span>
         <span class="lb">Sound</span>
         <Toggle checked={game.ui.soundOn} onchange={setSound} label="Sound" />
       </div>
       <div class="item">
-        <span class="ic" style="background:#ff9f0a"><Icon name="soundOn" size={18} stroke={2.4} /></span>
+        <span class="ic" style="background:rgb(242 196 109 / 0.15);color:var(--accent)"><Icon name="soundOn" size={18} stroke={2.4} /></span>
         <span class="lb">Volume</span>
         <input class="vol" type="range" min="0" max="100" step="1" value={Math.round(game.ui.volume * 100)} oninput={setVolume} aria-label="Volume" />
       </div>
       <div class="item">
-        <span class="ic" style="background:#5856d6"><Icon name="sparkle" size={18} stroke={2.4} /></span>
+        <span class="ic" style="background:rgb(169 199 245 / 0.15);color:var(--gem)"><Icon name="sparkle" size={18} stroke={2.4} /></span>
         <span class="lb">Less motion</span>
         <Seg
           items={[
@@ -151,7 +151,7 @@
 
     <div class="group">
       <button class="item danger" type="button" onclick={() => game.openSheet('erase')} use:press={{ scale: 0.98 }}>
-        <span class="ic" style="background:var(--warn)"><Icon name="close" size={18} stroke={2.6} /></span>
+        <span class="ic" style="background:rgb(255 107 94 / 0.15);color:var(--warn)"><Icon name="close" size={18} stroke={2.6} /></span>
         <span class="lb">Delete save and start fresh</span>
       </button>
     </div>
@@ -163,7 +163,7 @@
     position: fixed;
     inset: 0;
     z-index: calc(var(--z-sheet) - 3);
-    background: rgb(10 14 40 / 0.45);
+    background: rgb(3 5 10 / 0.6);
     animation: fade 200ms ease-out;
   }
   .wrap {
@@ -181,10 +181,10 @@
     max-height: calc(100dvh - 48px);
     overflow-y: auto;
     padding: 18px 18px 22px;
-    border-radius: 28px;
-    background: var(--card-2);
+    border-radius: 24px;
+    background: #111826;
     color: var(--label);
-    box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 30px 80px rgb(0 0 0 / 0.6);
     outline: none;
     animation: rise 420ms cubic-bezier(0.3, 1.3, 0.5, 1);
   }
@@ -195,28 +195,32 @@
     padding: 4px 4px 12px;
   }
   h2 {
-    font-size: 24px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
   }
   .done {
-    min-height: 44px;
+    min-height: 36px;
     padding: 0 16px;
     border-radius: var(--r-pill);
     background: var(--card-3);
     font-weight: 600;
-    font-size: 16px;
-    color: var(--bg-deep);
+    font-size: 14px;
+    color: var(--accent);
   }
   .gh {
     margin: 18px 14px 6px;
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--label-2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--label-3);
   }
   .group {
     margin-top: 10px;
-    border-radius: 18px;
-    background: var(--card-3);
+    border-radius: 16px;
+    background: var(--card-2);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.06);
     overflow: hidden;
   }
   .gh + .group {
@@ -227,7 +231,7 @@
     align-items: center;
     gap: 12px;
     width: 100%;
-    min-height: 56px;
+    min-height: 52px;
     padding: 8px 14px;
     text-align: left;
   }
@@ -240,13 +244,12 @@
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    color: #fff;
     flex: none;
   }
   .lb {
     flex: 1;
-    font-size: 16px;
-    font-weight: 650;
+    font-size: 15px;
+    font-weight: 550;
   }
   .vol {
     width: 160px;
@@ -260,8 +263,9 @@
     gap: 10px;
   }
   .note {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.45;
     color: var(--label-2);
   }
   .row-btns {
@@ -282,9 +286,9 @@
     padding: 10px 12px;
     border: 0;
     border-radius: var(--r-control);
-    background: var(--card-2);
+    background: rgb(0 0 0 / 0.25);
     color: var(--label);
-    font: 600 13px/1.4 var(--font);
+    font: 500 12.5px/1.4 ui-monospace, 'Cascadia Mono', Consolas, monospace;
     word-break: break-all;
   }
   .msg {

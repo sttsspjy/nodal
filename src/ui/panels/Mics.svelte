@@ -141,8 +141,8 @@
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: rgb(242 196 109 / 0.16);
-    color: #fff;
+    background: rgb(95 201 185 / 0.16);
+    color: #7fd8ca;
     flex: none;
   }
   .stat {
@@ -176,8 +176,8 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgb(242 196 109 / 0.16);
-    color: #fff;
+    background: rgb(95 201 185 / 0.16);
+    color: #7fd8ca;
     flex: none;
   }
   .badge i {
@@ -187,8 +187,8 @@
     min-width: 20px;
     height: 20px;
     border-radius: 10px;
-    background: var(--label);
-    color: #fff;
+    background: #5fc9b9;
+    color: #04161a;
     font-style: normal;
     font-size: 11px;
     font-weight: 600;
@@ -241,8 +241,8 @@
     color: var(--label-2);
   }
   .pick button.on {
-    background: var(--label);
-    color: #fff;
+    background: rgb(95 201 185 / 0.18);
+    color: #9be7d9;
   }
   .snd {
     display: grid;
@@ -257,8 +257,8 @@
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: var(--card-2);
-    color: #fff;
+    background: rgb(95 201 185 / 0.14);
+    color: #7fd8ca;
   }
   .off .si {
     color: var(--label-3);
