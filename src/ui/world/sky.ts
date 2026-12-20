@@ -23,33 +23,90 @@ let pulsarBeam: ReturnType<typeof beam> | null = null;
 let star: ReturnType<typeof glowDot> | null = null;
 let band: HTMLCanvasElement | null = null;
 
-/** The Milky Way: a soft band of dust and light, built once. */
+// Value noise for the Milky Way (2D lattice, smooth interpolation).
+function lattice(ix: number, iy: number, seed: number): number {
+  return hash(ix * 374761393 + iy * 668265263 + seed * 1274126177);
+}
+function vnoise(x: number, y: number, seed: number): number {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = x - ix;
+  const fy = y - iy;
+  const ux = fx * fx * (3 - 2 * fx);
+  const uy = fy * fy * (3 - 2 * fy);
+  const a = lattice(ix, iy, seed);
+  const b = lattice(ix + 1, iy, seed);
+  const c = lattice(ix, iy + 1, seed);
+  const d = lattice(ix + 1, iy + 1, seed);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+function fbm(x: number, y: number, seed: number, oct: number): number {
+  let v = 0;
+  let amp = 0.5;
+  let f = 1;
+  for (let o = 0; o < oct; o++) {
+    v += amp * vnoise(x * f, y * f, seed + o * 17);
+    f *= 2.03;
+    amp *= 0.5;
+  }
+  return v;
+}
+
+export const BAND_W = 1280;
+export const BAND_H = 800;
+
+/**
+ * The Milky Way: a soft band of light with dark dust lanes, computed per pixel (no stacked
+ * low-alpha gradients, so no 8-bit blocks) and dithered so the faint gradients do not band.
+ * Additive: black where there is no band. Built once (~100 ms; the world builds it at idle
+ * before space is needed).
+ */
 export function milkyWay(): HTMLCanvasElement {
   if (band) return band;
+  const W = BAND_W;
+  const H = BAND_H;
   const c = document.createElement('canvas');
-  c.width = 900;
-  c.height = 560;
+  c.width = W;
+  c.height = H;
   const g = c.getContext('2d')!;
+  const img = g.createImageData(W, H);
+  const d = img.data;
+  const ca = Math.cos(-0.42);
+  const sa = Math.sin(-0.42);
   const r = rng(31);
-  g.translate(450, 280);
-  g.rotate(-0.42);
-  for (let i = 0; i < 2200; i++) {
-    const x = (r() - 0.5) * 1100;
-    const y = (r() + r() + r() - 1.5) * 80;
-    const s = r() * 30 + 4;
-    const gr = g.createRadialGradient(x, y, 0, x, y, s);
-    const a = 0.04 * r();
-    gr.addColorStop(0, `rgba(200,214,240,${a})`);
-    gr.addColorStop(1, 'rgba(200,214,240,0)');
-    g.fillStyle = gr;
-    g.fillRect(x - s, y - s, s * 2, s * 2);
+  for (let j = 0; j < H; j++) {
+    for (let i = 0; i < W; i++) {
+      // Band coordinates: u along the band, v across it (in units of the short side).
+      const x = (i - W / 2) / H;
+      const y = (j - H / 2) / H;
+      const u = x * ca - y * sa;
+      const v = x * sa + y * ca;
+      const wob = (fbm(u * 1.6, 3.1, 5, 3) - 0.5) * 0.12;
+      const vv = v - wob;
+      const width = 0.12 + 0.05 * fbm(u * 2.2, 7.7, 9, 2);
+      const core = Math.exp(-(vv * vv) / (width * width));
+      const halo = Math.exp(-(vv * vv) / (width * width * 5));
+      const cloud = fbm(u * 5.5, vv * 9, 3, 4);
+      let L = core * (0.35 + 0.9 * cloud * cloud) + halo * 0.18 * cloud;
+      // Dust lanes: dark filaments along the middle of the band.
+      const lane = fbm(u * 7 + 11, vv * 22, 13, 4);
+      const dark = Math.max(0, lane - 0.48) * 3.2 * Math.exp(-(vv * vv) / (width * width * 0.45));
+      L *= Math.max(0.1, 1 - dark);
+      // Brighter, warmer towards the middle of the band.
+      const mid = Math.exp(-(u * u) / 0.5);
+      L *= 0.55 + 0.6 * mid;
+      // Fine grain: the band is made of unresolved stars, not smoke.
+      L *= 0.8 + 0.4 * vnoise(i * 0.45, j * 0.45, 29);
+      const k = (j * W + i) * 4;
+      const n = r() + r() - 1; // triangular dither, one 8-bit step
+      const sp = r() < 0.0035 * (0.2 + core) ? 30 + 60 * r() : 0;
+      d[k] = Math.max(0, Math.min(255, L * (78 + 30 * mid) + n + sp));
+      d[k + 1] = Math.max(0, Math.min(255, L * (86 + 14 * mid) + n + sp));
+      d[k + 2] = Math.max(0, Math.min(255, L * (108 - 8 * mid) + n + sp));
+      d[k + 3] = 255;
+    }
   }
-  for (let i = 0; i < 900; i++) {
-    const x = (r() - 0.5) * 1100;
-    const y = (r() + r() - 1) * 56;
-    g.fillStyle = `rgba(6,8,14,${0.16 * r()})`;
-    g.fillRect(x, y, 14 * r(), 3 * r());
-  }
+  g.putImageData(img, 0, 0);
   band = c;
   return c;
 }
@@ -70,15 +127,29 @@ export function earthPos(time: number): [number, number] {
 
 export function drawSkyStatic(g: CanvasRenderingContext2D, f: SkyFrame): void {
   const Rs = SUN_R;
-  // The corona's glow.
-  const co = g.createRadialGradient(0, 0, Rs * 0.9, 0, 0, Rs * 2.4);
-  co.addColorStop(0, 'rgba(255,170,90,0.30)');
-  co.addColorStop(0.35, 'rgba(255,150,70,0.08)');
+  // The Sun's light: a wide warm halo, then the corona hugging the limb (brighter than anything
+  // on the disc, so the Sun reads as a star, not a ball).
+  g.globalCompositeOperation = 'lighter';
+  const far = g.createRadialGradient(0, 0, Rs * 0.9, 0, 0, Rs * 6);
+  far.addColorStop(0, 'rgba(255,176,96,0.22)');
+  far.addColorStop(0.2, 'rgba(255,150,70,0.07)');
+  far.addColorStop(0.55, 'rgba(255,140,60,0.018)');
+  far.addColorStop(1, 'rgba(255,140,60,0)');
+  g.fillStyle = far;
+  g.beginPath();
+  g.arc(0, 0, Rs * 6, 0, TAU);
+  g.fill();
+  const co = g.createRadialGradient(0, 0, Rs * 0.97, 0, 0, Rs * 2.1);
+  co.addColorStop(0, 'rgba(255,236,196,0.95)');
+  co.addColorStop(0.05, 'rgba(255,214,150,0.62)');
+  co.addColorStop(0.16, 'rgba(255,184,110,0.26)');
+  co.addColorStop(0.42, 'rgba(255,160,80,0.07)');
   co.addColorStop(1, 'rgba(255,150,70,0)');
   g.fillStyle = co;
   g.beginPath();
-  g.arc(0, 0, Rs * 2.4, 0, TAU);
+  g.arc(0, 0, Rs * 2.1, 0, TAU);
   g.fill();
+  g.globalCompositeOperation = 'source-over';
   // Earth's orbit, seen at the same tilt as the disc.
   g.beginPath();
   g.ellipse(0, 0, EARTH_ORBIT, EARTH_ORBIT * 0.42, 0, 0, TAU);
@@ -151,48 +222,78 @@ export function drawSkyMoving(g: CanvasRenderingContext2D, f: SkyFrame, time: nu
     g.drawImage(star as CanvasImageSource, x - ds, y - ds, ds * 2, ds * 2);
   }
   g.globalCompositeOperation = 'source-over';
-  // The black hole, once it is yours: an accretion ring around a dark heart.
+  // The black hole, once it is yours: a dark shadow inside a thin photon ring, an accretion
+  // disc with a hot inner edge (brighter on the side turning towards us), and the far side of
+  // the disc bent over the top and under the bottom of the hole by its gravity.
   if (revealed(f.s, 'perseus')) {
     const [bx, by] = blackHoleAt(f.s);
     const k = 1 + Math.min(1, owned(f.s, 'perseus') / 10) * 0.4;
     g.save();
     g.translate(bx, by);
     g.scale(k * px, k * px);
-    const lg = g.createRadialGradient(0, 0, 12, 0, 0, 54);
-    lg.addColorStop(0, 'rgba(255,196,136,0.22)');
-    lg.addColorStop(1, 'rgba(255,196,136,0)');
+    g.globalCompositeOperation = 'lighter';
+    const lg = g.createRadialGradient(0, 0, 10, 0, 0, 70);
+    lg.addColorStop(0, 'rgba(255,196,136,0.20)');
+    lg.addColorStop(0.4, 'rgba(255,170,100,0.06)');
+    lg.addColorStop(1, 'rgba(255,170,100,0)');
     g.fillStyle = lg;
     g.beginPath();
-    g.arc(0, 0, 54, 0, TAU);
+    g.arc(0, 0, 70, 0, TAU);
     g.fill();
-    // The accretion disc: its far half behind the hole, its near half in front, and the far
-    // side bent over the top by the hole's gravity.
-    const tilt = -0.18;
-    const shimmer = 0.85 + 0.15 * Math.sin(time * 1.7);
-    const disc = (from: number, to: number) => {
-      for (const [w, a] of [[7, 0.14], [3, 0.42], [1.1, 0.95]] as const) {
+    const tilt = -0.16;
+    const shimmer = 0.9 + 0.1 * Math.sin(time * 1.7);
+    g.lineCap = 'round';
+    // The disc: rings from the hot inner edge (white-gold) out to a dim orange rim. The side
+    // turning towards us (left) is brighter than the side turning away.
+    const disc = (from: number, to: number, a0: number) => {
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const rr = 17 + t * 30;
+        const gC = Math.round(240 - 96 * t);
+        const bC = Math.round(210 - 150 * t);
+        const a = (a0 * (1 - t) * (1 - t) * 0.95 + 0.035) * shimmer;
+        g.lineWidth = i === 0 ? 2.7 : 3.6;
+        // left half, then right half (dimmer)
+        const mid = from < Math.PI ? Math.PI / 2 : Math.PI * 1.5;
         g.beginPath();
-        g.ellipse(0, 0, 40, 8, tilt, from, to);
-        g.strokeStyle = `rgba(255,214,160,${a * shimmer})`;
-        g.lineWidth = w;
+        g.ellipse(0, 0, rr, rr * 0.2, tilt, from < Math.PI ? mid : from, from < Math.PI ? to : mid);
+        g.strokeStyle = `rgba(255,${gC},${bC},${a})`;
+        g.stroke();
+        g.beginPath();
+        g.ellipse(0, 0, rr, rr * 0.2, tilt, from < Math.PI ? from : mid, from < Math.PI ? mid : to);
+        g.strokeStyle = `rgba(255,${gC},${bC},${a * 0.55})`;
         g.stroke();
       }
     };
-    g.lineCap = 'round';
-    disc(Math.PI, TAU);
+    disc(Math.PI, TAU, 0.75);
+    // The lensed image of the far side: an arc over the top of the shadow, a fainter one under it.
+    for (const [w, a] of [[7, 0.1], [3.2, 0.32], [1.3, 0.9]] as const) {
+      g.beginPath();
+      g.ellipse(0, -1.5, 18.5, 16.5, tilt * 0.4, Math.PI * 1.04, Math.PI * 1.96);
+      g.strokeStyle = `rgba(255,228,184,${a * shimmer})`;
+      g.lineWidth = w;
+      g.stroke();
+    }
     g.beginPath();
-    g.arc(0, 0, 15.5, Math.PI * 1.08, Math.PI * 1.92);
-    g.strokeStyle = 'rgba(255,226,186,0.5)';
-    g.lineWidth = 2.2;
+    g.ellipse(0, 1.2, 16, 13.5, tilt * 0.4, Math.PI * 0.1, Math.PI * 0.9);
+    g.strokeStyle = `rgba(255,210,160,${0.32 * shimmer})`;
+    g.lineWidth = 1.1;
     g.stroke();
+    g.globalCompositeOperation = 'source-over';
+    // The shadow and its photon ring.
     g.beginPath();
     g.arc(0, 0, 12.5, 0, TAU);
     g.fillStyle = '#000';
     g.fill();
-    g.strokeStyle = 'rgba(255,232,196,0.75)';
-    g.lineWidth = 0.8;
+    g.globalCompositeOperation = 'lighter';
+    g.beginPath();
+    g.arc(0, 0, 13.2, 0, TAU);
+    g.strokeStyle = 'rgba(255,240,214,0.85)';
+    g.lineWidth = 0.9;
     g.stroke();
-    disc(0, Math.PI);
+    // The near half of the disc, in front of the shadow.
+    disc(0, Math.PI, 1);
+    g.globalCompositeOperation = 'source-over';
     g.restore();
   }
   // The Earth on its orbit (in front of the Sun's glow, behind the Sun when it passes).

@@ -191,9 +191,9 @@ export interface EarthFrame {
 export function drawEarthStatic(g: CanvasRenderingContext2D, f: EarthFrame, withCities: boolean): void {
   const R = EARTH_R;
   const at = g.createRadialGradient(0, 0, R * 0.92, 0, 0, R * 1.3);
-  at.addColorStop(0, 'rgba(95,201,185,0.24)');
-  at.addColorStop(0.3, 'rgba(95,201,185,0.07)');
-  at.addColorStop(1, 'rgba(95,201,185,0)');
+  at.addColorStop(0, 'rgba(110,190,220,0.17)');
+  at.addColorStop(0.3, 'rgba(110,190,220,0.05)');
+  at.addColorStop(1, 'rgba(110,190,220,0)');
   g.fillStyle = at;
   g.beginPath();
   g.arc(0, 0, R * 1.3, 0, TAU);
@@ -201,8 +201,8 @@ export function drawEarthStatic(g: CanvasRenderingContext2D, f: EarthFrame, with
   g.drawImage(globe(), -R, -R, R * 2, R * 2);
   g.beginPath();
   g.arc(0, 0, R, 0, TAU);
-  g.strokeStyle = 'rgba(180,240,230,0.30)';
-  g.lineWidth = 1.5 * f.px;
+  g.strokeStyle = 'rgba(170,225,235,0.12)';
+  g.lineWidth = 1 * f.px;
   g.stroke();
   if (withCities) cities(g, f, false);
   // The workshop: a gold pin where it all started.

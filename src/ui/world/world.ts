@@ -23,7 +23,7 @@ import {
 } from './layout';
 import { drawRoom, POP_S, type Arrivals } from './room';
 import { drawEarthStatic, drawEarthMoving, cities, globe, landVersion, loadLand, type EarthFrame } from './earth';
-import { drawSkyStatic, drawSkyMoving, milkyWay, bandAlpha, blackHoleAt, earthPos, type SkyFrame } from './sky';
+import { drawSkyStatic, drawSkyMoving, milkyWay, BAND_W, BAND_H, bandAlpha, blackHoleAt, earthPos, type SkyFrame } from './sky';
 import { Lights, FLOATS, type LightsView } from './lights';
 import { clamp, hash, lerp, rng, smooth, TAU, hex, mix, type RGB } from './math';
 
@@ -122,6 +122,8 @@ export class World {
   private stars: Float32Array;
   private plateKey = '';
   private metal = 1;
+  private surface: View | '' = '';
+  private plateVis = 1;
 
   constructor(private els: WorldEls) {
     this.g = els.scene.getContext('2d', { alpha: false })!;
@@ -447,11 +449,14 @@ export class World {
     } else {
       this.toScreen(cam, p.x, p.y, a);
     }
-    // On Earth the plate's metal is see-through (only the sand shows on the globe); it fades
-    // across the first half of a transition to or from there.
-    const fade = Math.round(20 * clamp((e - 0.1) / 0.45, 0, 1)) / 20;
-    const metal = this.view === 'earth' ? (this.trans ? 1 - fade : 0) : this.trans?.from === 'earth' ? fade : 1;
-    const key = `${a[0].toFixed(1)}:${a[1].toFixed(1)}:${size.toFixed(1)}:${metal}`;
+    // During a move the plate hides through the middle: the old surface fades out before the
+    // camera's morph peaks, and the new one fades in once the sand has formed its new figure.
+    // Its surface (plate, sand on the globe, the Sun) swaps while it is hidden.
+    const shown: View = this.trans ? (e < 0.5 ? this.trans.from : this.view) : this.view;
+    const vis = this.trans ? Math.round(20 * Math.max(1 - smooth(clamp((e - 0.03) / 0.2, 0, 1)), smooth(clamp((e - 0.78) / 0.2, 0, 1)))) / 20 : 1;
+    // On Earth the plate's metal is see-through (only the sand shows on the globe).
+    const metal = shown === 'earth' ? 0 : 1;
+    const key = `${a[0].toFixed(1)}:${a[1].toFixed(1)}:${size.toFixed(1)}:${shown}:${vis}`;
     if (key === this.plateKey) return;
     this.plateKey = key;
     const sl = this.slot;
@@ -460,6 +465,14 @@ export class World {
     if (metal !== this.metal) {
       this.metal = metal;
       game.plate?.setMetal(metal);
+    }
+    if (shown !== this.surface) {
+      this.surface = shown;
+      game.plate?.setSurface({ globe: shown === 'earth' ? 1 : 0, sun: shown === 'sky' ? 1 : 0 });
+    }
+    if (vis !== this.plateVis) {
+      this.plateVis = vis;
+      this.els.plateCanvas.style.opacity = vis >= 1 ? '' : String(vis);
     }
     const box = this.els.plateBox;
     box.style.transform = `translate(${(a[0] - size / 2).toFixed(1)}px, ${(a[1] - size / 2).toFixed(1)}px)`;
@@ -537,8 +550,14 @@ export class World {
       g.fillRect(0, 0, this.vw * this.dpr, this.vh * this.dpr);
       const ba = bandAlpha(s);
       if (ba > 0) {
+        // Cover-fit: the band keeps its shape on any window (a phone crops its ends).
+        const W = this.vw * this.dpr;
+        const H = this.vh * this.dpr;
+        const k = Math.max(W / BAND_W, H / BAND_H);
         g.globalAlpha = alpha * ba;
-        g.drawImage(milkyWay(), 0, 0, this.vw * this.dpr, this.vh * this.dpr);
+        g.globalCompositeOperation = 'lighter';
+        g.drawImage(milkyWay(), (W - BAND_W * k) / 2, (H - BAND_H * k) / 2, BAND_W * k, BAND_H * k);
+        g.globalCompositeOperation = 'source-over';
         g.globalAlpha = alpha;
       }
       this.drawStars(g, Math.round(360 + s.depth * 8), 0.85);

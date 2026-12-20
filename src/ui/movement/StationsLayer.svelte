@@ -21,6 +21,7 @@
   import { link, arrayNote, rememberCaptures } from './shared.svelte';
   import { SOUNDS, signalWord } from '../copy';
   import Icon from '../Icon.svelte';
+  import { plateToGlobe, globeToPlate } from '../../plate';
 
   rememberCaptures();
 
@@ -70,11 +71,20 @@
     return lr ? (box.w * lr.width) / 2 : 200;
   }
 
+  // On the Earth the plate's pattern is laid on the globe (plate/globe.ts): a mic is shown where
+  // its plate point lies on the globe, and a point under the finger is mapped back.
+  const gtmp = [0, 0];
+  function shownAt(x: number, y: number): [number, number] {
+    plateToGlobe(x, y, gtmp);
+    return [gtmp[0], gtmp[1]];
+  }
+
   function toPlate(cx: number, cy: number): { x: number; y: number } {
     const lr = layer!.getBoundingClientRect();
     const fx = (cx - lr.left) / lr.width;
     const fy = (cy - lr.top) / lr.height;
-    return { x: ((fx - box.x) / box.w) * 2 - 1, y: ((fy - box.y) / box.h) * 2 - 1 };
+    globeToPlate(((fx - box.x) / box.w) * 2 - 1, ((fy - box.y) / box.h) * 2 - 1, gtmp);
+    return { x: gtmp[0], y: gtmp[1] };
   }
 
   function clampDisc(x: number, y: number): { x: number; y: number } {
@@ -101,8 +111,9 @@
 
   function place(m: Mk) {
     if (!m.el) return;
-    m.el.style.left = leftPct(m.sx.value);
-    m.el.style.top = topPct(m.sy.value);
+    const [gx, gy] = shownAt(m.sx.value, m.sy.value);
+    m.el.style.left = leftPct(gx);
+    m.el.style.top = topPct(gy);
   }
 
   function marker(i: number, x: number, y: number): Mk {
@@ -454,7 +465,8 @@
   function flip(i: number): boolean {
     const m = mks[i];
     const x = drag?.i === i ? drag.x : kb?.i === i ? kb.x : (m?.x ?? 0);
-    return x > 0.3;
+    const y = drag?.i === i ? drag.y : kb?.i === i ? kb.y : (m?.y ?? 0);
+    return shownAt(x, y)[0] > 0.3;
   }
 </script>
 
@@ -464,7 +476,8 @@
       {#if showSpots}
         <div class="spots" transition:fade={{ duration: reduced ? 0 : 200 }}>
           {#each view.spots as sp, k (k)}
-            <i class="spot" style:left={leftPct(sp.x)} style:top={topPct(sp.y)}></i>
+            {@const g = shownAt(sp.x, sp.y)}
+            <i class="spot" style:left={leftPct(g[0])} style:top={topPct(g[1])}></i>
           {/each}
         </div>
       {/if}

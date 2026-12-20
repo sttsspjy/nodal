@@ -51,3 +51,4 @@ export function isPlateSupported(): boolean {
     return false;
   }
 }
+export { plateToGlobe, globeToPlate, GLOBE_ROT } from './globe';

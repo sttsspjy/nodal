@@ -398,6 +398,8 @@ uniform vec2 uShadowDir;      // plate offset of a shadow per unit hop height
 uniform float uParityFade;
 uniform float uBackFade;
 uniform float uWeight;
+uniform float uGlobe;         // 0 flat .. 1 the pattern laid on a globe (Stage 2, see globe.ts)
+uniform mat3 uGlobeRot;       // plate frame (y up) -> view frame
 flat out vec2 vC;
 flat out float vR;
 flat out vec2 vW;
@@ -418,9 +420,19 @@ void main() {
   } else {
     sp = p.xy;
     if (p.z > 0.5) vis *= uBackFade;
+    if (uGlobe > 0.0) {
+      // Wrap the disc onto a hemisphere and turn it: the lines curve over the globe. Grains fade
+      // towards the limb and near the plate's rim (that rim is a great circle on the globe).
+      float r2 = min(dot(p.xy, p.xy), 1.0);
+      vec3 g = uGlobeRot * vec3(p.x, -p.y, sqrt(1.0 - r2));
+      sp = mix(p.xy, vec2(g.x, -g.y), uGlobe);
+      float limb = smoothstep(-0.02, 0.62, g.z);
+      float rim = 1.0 - smoothstep(0.82, 0.97, sqrt(r2));
+      vis *= mix(1.0, limb * rim, uGlobe);
+    }
   }
   if ((id & 1u) == 1u) vis *= uParityFade;
-  float r = uGrainPx * (0.72 + 0.56 * rS);
+  float r = uGrainPx * (0.72 + 0.56 * rS) * (1.0 - 0.3 * uGlobe);
   float w = vis * uWeight;
   if (uPass == 0) {
     r *= 1.0 + h * 14.0;
@@ -539,11 +551,26 @@ uniform float uDensityScale;
 uniform float uE1;            // gradient tap distance, plate units
 uniform float uShimmer;       // 0 in reduced motion
 uniform vec2 uShine;          // x: sweep position (-1.3..1.3 along the diagonal), y: strength (0 = off)
+uniform float uGlobe;         // 0..1: the sand lies on a globe (Stage 2): thin, quiet lines, no rim
+uniform float uSun;           // 0..1: the sphere is a star (Stage 3): emissive, limb-darkened, no shadow
 
 const vec3 LAMP = vec3(-0.95, -1.15, 2.2);  // up-left, above the plate (y down)
 const vec3 EYE = vec3(0.0, 0.0, 7.0);
 
 vec2 duv(vec2 p) { return vec2(p.x, -p.y) * uMarginInv * 0.5 + 0.5; }
+float h3(vec3 i) {
+  uvec3 q = uvec3(ivec3(i) + 4096);
+  return u01(hash1(q.x * 73856093u ^ hash1(q.y * 19349663u ^ hash1(q.z * 83492791u))));
+}
+float vn3(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y),
+    f.z);
+}
 float hgt(vec2 p) {
   vec2 u = duv(p);
   float b = 0.6 * texture(uBlur1, u).r + 0.4 * texture(uBlur2, u).r;
@@ -583,7 +610,7 @@ void main() {
   bg = pow(mix(pow(bg, vec3(1.0 / 2.2)), pow(uGlowC, vec3(1.0 / 2.2)), roomA), vec3(2.2));
   float ds = seNorm(p + L2 * 0.05 - vec2(0.0, 0.035), uQ) - 1.0;
   float shadow = (1.0 - smoothstep(-0.08, 0.16, ds)) * 0.62 + (1.0 - smoothstep(-0.01, 0.025, ds)) * 0.25;
-  shadow = min(shadow, 0.82);
+  shadow = min(shadow, 0.82) * (1.0 - max(uSun, uGlobe));
   vec3 back = bg * (1.0 - shadow);
   float backA = mix(shadow * 0.75, 1.0, uBg.a);
   back *= uBg.a > 0.0 ? 1.0 : 0.0;
@@ -671,6 +698,28 @@ void main() {
   // (capped: under the bow arm it must not light the metal brighter than the sand)
   plate += uGlowC * (fa * fa) * min(uEnergy, 0.6) * mix(0.075, 0.025, uSphere);
 
+  // ---------- the Sun: the sphere gives light instead of reflecting it. A white-gold core,
+  // limb darkening to a deep orange (I = 1 - u(1 - mu), plus a redder limb), fine granulation
+  // from the lathe texture, and a hot thin edge where the corona starts.
+  vec3 sunC = vec3(0.0);
+  float sunFil = 1.0;
+  if (uSun > 0.0) {
+    float mu = max(zs, 0.0);
+    float ld = 0.22 + 0.78 * sqrt(mu);
+    vec3 coreC = vec3(1.30, 1.00, 0.56);
+    vec3 midC = vec3(1.06, 0.46, 0.10);
+    vec3 limbC = vec3(0.62, 0.13, 0.02);
+    sunC = mix(limbC, mix(midC, coreC, smoothstep(0.5, 1.0, mu)), smoothstep(0.0, 0.62, mu)) * ld;
+    // granulation (small cells) and larger bright and dark patches, carried round by the spin
+    float g1 = vn3(body * 26.0);
+    float g2 = vn3(body * 7.0 + 3.7);
+    sunC *= 1.0 + (g1 - 0.5) * 0.16 + (g2 - 0.5) * 0.16;
+    sunFil = 0.2 + 1.1 * smoothstep(0.32, 0.78, vn3(body * 4.0 + vec3(0.0, uTime * 0.04, 0.0)));
+    sunC += vec3(1.0, 0.62, 0.30) * pow(1.0 - mu, 6.0) * 0.12;
+    sunC += uGlowC * (fa * fa) * min(uEnergy, 0.6) * 0.12;
+    plate = mix(plate, sunC, uSun);
+  }
+
   // ---------- sand
   vec2 u0 = duv(p);
   vec4 D = texture(uDensity, u0) * uDensityScale;
@@ -688,7 +737,7 @@ void main() {
   float contact = texture(uBlur1, duv(p + L2 * px * 2.2)).r * uDensityScale;
   float shGround = 1.0 - exp(-contact * 0.85);
   float shAir = 1.0 - exp(-b1.g * 1.6);
-  plate *= (1.0 - 0.62 * shGround) * (1.0 - 0.5 * shAir);
+  plate *= mix((1.0 - 0.62 * shGround) * (1.0 - 0.5 * shAir), 1.0, uSun);
 
   float lit = clamp(dot(nS, Ld) * 1.15, 0.0, 1.0) * (1.0 - 0.55 * selfSh);
   vec3 sand = mix(uShadeC * 0.62, uSandC, lit);
@@ -702,9 +751,17 @@ void main() {
   sand += uRidgeC * max(tone - 1.25, 0.0) * 0.45 * lit;
   sand *= 1.0 - 0.35 * shAir;
   float alpha = 1.0 - exp(-cov * 1.1);
+  // On the globe only the dense core of each line shows, at low contrast: thin grain lines.
+  alpha = mix(alpha, smoothstep(0.22, 0.95, alpha) * 0.62, uGlobe);
   // the sand glows a little in the lamp's colour, more while the plate is played
   sand += uGlowC * (0.10 + 0.22 * min(uEnergy, 1.0)) * (0.5 + 0.5 * H0);
   vec3 col = mix(plate, sand, alpha);
+  // On the Sun the sand is light: faint bright filaments added to the surface, never a seam.
+  if (uSun > 0.0) {
+    float fil = (1.0 - exp(-cov * 0.7)) * (0.35 + 0.65 * H0) * sunFil;
+    vec3 sunCol = sunC + vec3(1.0, 0.82, 0.52) * fil * 0.38 * (0.45 + 0.55 * max(zs, 0.0));
+    col = mix(col, sunCol, uSun);
+  }
 
   // a new pattern settles: a band of light runs along the lines, with twinkles in it
   if (uShine.y > 0.0) {
@@ -713,7 +770,7 @@ void main() {
     vec2 cell = floor(p * 90.0);
     float rnd = fract(sin(dot(cell, vec2(12.9898, 78.233)) + floor(uTime * 14.0) * 7.13) * 43758.5453);
     float tw = smoothstep(0.9, 1.0, rnd);
-    col += (uRidgeC * 0.9 + uGlowC * 0.6) * alpha * uShine.y * (band * 0.75 + tw * (0.35 + band) * 0.9);
+    col += (uRidgeC * 0.9 + uGlowC * 0.6) * alpha * uShine.y * (band * 0.75 + tw * (0.35 + band) * 0.9) * (1.0 - 0.7 * uSun);
   }
 
   // ---------- centre clamp: a bronze nut on the post
@@ -742,8 +799,9 @@ void main() {
   float edgeW = max(px * 1.6, 0.004);
   float edge = smoothstep(-edgeW, 0.0, d);
   float facing = dot(en, L2);
-  col += uSheenC * edge * max(facing, 0.0) * 0.9 * (1.0 - uSphere * 0.6);
-  col *= 1.0 - edge * max(-facing, 0.0) * 0.55;
+  float edgeK = 1.0 - max(uSun, uGlobe);
+  col += uSheenC * edge * max(facing, 0.0) * 0.9 * (1.0 - uSphere * 0.6) * edgeK;
+  col *= 1.0 - edge * max(-facing, 0.0) * 0.55 * edgeK;
 
   // ---------- energy cues: bow contact, strike ring
   col += uGlowC * halo * 0.7;
@@ -755,7 +813,7 @@ void main() {
   }
 
   col = mix(back, col, inside);
-  o = vec4(col, mix(backA, mix(uMetalA, 1.0, alpha), inside));
+  o = vec4(col, mix(backA, mix(max(uMetalA, uSun), 1.0, alpha), inside));
   }
 
   // ---------- output: gentle shoulder, sRGB, dither

@@ -108,6 +108,12 @@ export interface Plate {
   setReducedMotion(on: boolean): void;
   /** Opacity of the bare metal, 0..1 (0 = only the sand shows; the centre clamp hides). */
   setMetal(alpha: number): void;
+  /**
+   * How the plate sits in the world, each 0..1. globe: a flat pattern is laid on a globe (its
+   * lines curve, thin and quiet, fading at the limb; see globe.ts). sun: a sphere is drawn as a
+   * star (emissive, limb-darkened, the sand as faint bright filaments, no shadow).
+   */
+  setSurface(s: { globe?: number; sun?: number }): void;
   /** Grain count or 'auto'. */
   setGrains(n: number | 'auto'): void;
   /** Move or resize the plate inside the canvas. Cheap; may be called every frame. */

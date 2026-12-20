@@ -3,6 +3,7 @@
 // splatted into a density buffer, blurred into a height field, and composited over a
 // brushed-metal plate lit by a lamp. See docs/PLATE_API.md.
 
+import { GLOBE_ROT, globeToPlate } from './globe';
 import {
   CIRCLE_PROFILE_RANGE,
   FigureField,
@@ -247,6 +248,11 @@ export class PlateImpl implements Plate {
   private reduced: boolean;
   /** Opacity of the bare metal: 1 = a plate, 0 = only the sand (drawn over a globe). */
   private metalA = 1;
+  /** 0..1: the flat pattern is laid on a globe (Stage 2). */
+  private globeK = 0;
+  /** 0..1: the sphere is drawn as a star (Stage 3). */
+  private sunK = 0;
+  private globeTmp = [0, 0];
 
   // sphere
   private spin = DEFAULT_SPHERE_VIEW.spin;
@@ -472,6 +478,11 @@ export class PlateImpl implements Plate {
 
   setMetal(alpha: number): void {
     this.metalA = Math.max(0, Math.min(1, alpha));
+  }
+
+  setSurface(s: { globe?: number; sun?: number }): void {
+    if (s.globe !== undefined) this.globeK = Math.max(0, Math.min(1, Number(s.globe) || 0));
+    if (s.sun !== undefined) this.sunK = Math.max(0, Math.min(1, Number(s.sun) || 0));
   }
 
   setGrains(n: number | 'auto'): void {
@@ -865,6 +876,12 @@ export class PlateImpl implements Plate {
   /** Domain coordinates of a plate point (flat: as is; sphere: body frame of the visible point). */
   private toDomain(x: number, y: number, out: number[]): void {
     if (this.domain === 0) {
+      if (this.globeK > 0.5) {
+        // On the globe a point on screen shows a different plate point (see globe.ts).
+        globeToPlate(x, y, this.globeTmp);
+        out[0] = this.globeTmp[0]; out[1] = this.globeTmp[1]; out[2] = 0;
+        return;
+      }
       out[0] = x; out[1] = y; out[2] = 0;
       return;
     }
@@ -944,6 +961,8 @@ export class PlateImpl implements Plate {
     gl.uniform1f(L.get('uParityFade') ?? null, this.parityFade);
     gl.uniform1f(L.get('uBackFade') ?? null, this.backFade);
     gl.uniform1f(L.get('uWeight') ?? null, (this.floatOK ? 1 : 1 / 8) * this.sandFade);
+    gl.uniform1f(L.get('uGlobe') ?? null, this.domain === 0 ? this.globeK : 0);
+    gl.uniformMatrix3fv(L.get('uGlobeRot') ?? null, false, GLOBE_ROT);
     gl.bindVertexArray(this.vaos[this.cur]);
     gl.uniform1i(L.get('uPass') ?? null, 1);
     gl.drawArrays(gl.POINTS, 0, this.grains);
@@ -1033,6 +1052,8 @@ export class PlateImpl implements Plate {
     gl.uniform3f(L.get('uClampC') ?? null, P[28], P[29], P[30]);
     gl.uniform1f(L.get('uClampR') ?? null, CLAMP_R * this.clampVis * (this.metalA > 0.5 ? 1 : 0));
     gl.uniform1f(L.get('uMetalA') ?? null, this.metalA);
+    gl.uniform1f(L.get('uGlobe') ?? null, this.domain === 0 ? this.globeK : 0);
+    gl.uniform1f(L.get('uSun') ?? null, this.sunK * this.sphereMix);
     gl.uniform1f(L.get('uEnergy') ?? null, this.energy());
     gl.uniform1f(L.get('uTime') ?? null, this.time);
     gl.uniform4f(L.get('uBow') ?? null, this.bowPlate[0], this.bowPlate[1], this.bowE, 0);
