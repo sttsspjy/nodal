@@ -588,6 +588,19 @@
   .is-reduced .mk {
     transition: none;
   }
+  /* On a phone the globe is small: the mics look smaller, the touch area stays 56 px. */
+  :global(.is-phone) .ring,
+  :global(.is-phone) .face {
+    transform: scale(0.72);
+  }
+  :global(.is-phone) .n {
+    right: 3px;
+    top: 3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
   .mk:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;

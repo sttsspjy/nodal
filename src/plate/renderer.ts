@@ -7,6 +7,7 @@ import { GLOBE_ROT, globeToPlate } from './globe';
 import {
   CIRCLE_PROFILE_RANGE,
   FigureField,
+  fieldFor,
   PROFILE_SAMPLES,
   normalizeFigure,
   sameFigure,
@@ -1187,7 +1188,7 @@ export class PlateImpl implements Plate {
 
   private bakeInto(fig: NormalizedFigure, domain: Domain, slot: number): void {
     const gl = this.gl;
-    const field = new FigureField(fig);
+    const field = fieldFor(fig);
     this.slotGrad[domain][slot] = field.lineGrad;
     if (domain === 1) this.ensureCubes();
     if (!this.floatOK) {

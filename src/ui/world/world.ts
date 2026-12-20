@@ -26,6 +26,7 @@ import { drawEarthStatic, drawEarthMoving, cities, globe, landVersion, loadLand,
 import { drawSkyStatic, drawSkyMoving, milkyWay, BAND_W, BAND_H, bandAlpha, blackHoleAt, earthPos, type SkyFrame } from './sky';
 import { Lights, FLOATS, type LightsView } from './lights';
 import { clamp, hash, lerp, rng, smooth, TAU, hex, mix, type RGB } from './math';
+import { fieldFor } from '../../plate';
 
 export interface WorldEls {
   root: HTMLElement;
@@ -103,6 +104,10 @@ export class World {
   private labelsDirty = true;
   private landV = -1;
   private prewarmed = false;
+  /** The stage whose next stage has been prepared at idle (pattern, Milky Way). */
+  private nextWarmed = 0;
+  /** The workshop as it was when the zoom out began: scaled each frame instead of redrawn. */
+  private leaveImg: HTMLCanvasElement | null = null;
 
   // transitions between views
   private trans: { from: View; to: View; t0: number; fromCam: Cam; fromState: G.GameState } | null = null;
@@ -113,7 +118,9 @@ export class World {
 
   // labels
   private labelEls = new Map<string, HTMLElement>();
-  private placed: { el: HTMLElement; x: number; y: number; center: boolean }[] = [];
+  private placed: { el: HTMLElement; x: number; y: number; center: boolean; onPlate: boolean }[] = [];
+  /** The plate on screen (CSS px): centre and side. Labels keep off it. */
+  private plateScr = { x: 0, y: 0, s: 0 };
   private avoid: number[] = [];
   private lightsDrawn = 0;
   private avoidAt = -1e9;
@@ -324,6 +331,19 @@ export class World {
       // build it now, at idle, so the move to the Earth does not stall on the click.
       if (s.movement === 1) idle(() => G.figureList('circle'));
     }
+    // The goal is ready: prepare the next stage at idle (its first pattern's field and listening
+    // spots, the Milky Way) so the click that moves there does not stall.
+    if (this.nextWarmed !== s.movement && s.movement < 3 && G.canRest(s)) {
+      this.nextWarmed = s.movement;
+      const st = G.cloneState(s);
+      idle(() => {
+        G.rest(st);
+        const fig = G.currentFigure(st);
+        fieldFor(fig);
+        G.antinodeSpots(fig, Math.max(st.stations.length, 4));
+      });
+      if (s.movement === 2) idle(() => milkyWay());
+    }
     if (this.landV !== landVersion()) {
       this.landV = landVersion();
       this.baseDirty = true;
@@ -385,7 +405,10 @@ export class World {
       tw = clamp((now - this.trans.t0) / 2.8, 0, 1);
       this.baseDirty = true;
       this.labelsDirty = true;
-      if (tw >= 1) this.trans = null;
+      if (tw >= 1) {
+        this.trans = null;
+        this.leaveImg = null;
+      }
     }
     const e = smooth(tw);
 
@@ -475,6 +498,9 @@ export class World {
       this.plateVis = vis;
       this.els.plateCanvas.style.opacity = vis >= 1 ? '' : String(vis);
     }
+    this.plateScr.x = a[0];
+    this.plateScr.y = a[1];
+    this.plateScr.s = size;
     const box = this.els.plateBox;
     box.style.transform = `translate(${(a[0] - size / 2).toFixed(1)}px, ${(a[1] - size / 2).toFixed(1)}px)`;
     box.style.width = `${size.toFixed(1)}px`;
@@ -596,11 +622,42 @@ export class World {
     g.fillStyle = '#05080F';
     g.fillRect(0, 0, this.base.width, this.base.height);
     if (this.trans) {
-      this.drawViewStatic(g, this.trans.from, this.trans.fromState, this.transCam(this.trans.from, e, true), 1 - e, now);
+      if (this.trans.from === 'room') this.drawLeavingRoom(g, e, now);
+      else this.drawViewStatic(g, this.trans.from, this.trans.fromState, this.transCam(this.trans.from, e, true), 1 - e, now);
       this.drawViewStatic(g, this.view, s, this.transCam(this.view, e, false), e, now);
     } else {
       this.drawViewStatic(g, this.view, s, this.cam, 1, now);
     }
+  }
+
+  /**
+   * The workshop shrinking away. Thousands of instruments would be drawn again every frame of the
+   * zoom; instead they are drawn once, as the zoom begins, and the picture is scaled about the
+   * world's centre (the same motion the camera makes).
+   */
+  private drawLeavingRoom(g: CanvasRenderingContext2D, e: number, now: number): void {
+    const tr = this.trans!;
+    if (!this.leaveImg || this.leaveImg.width !== this.base.width || this.leaveImg.height !== this.base.height) {
+      const c = this.leaveImg ?? document.createElement('canvas');
+      c.width = this.base.width;
+      c.height = this.base.height;
+      const lg = c.getContext('2d', { alpha: false })!;
+      lg.setTransform(1, 0, 0, 1, 0, 0);
+      lg.fillStyle = '#05080F';
+      lg.fillRect(0, 0, c.width, c.height);
+      this.drawViewStatic(lg, 'room', tr.fromState, tr.fromCam, 1, now);
+      lg.globalAlpha = 1;
+      this.leaveImg = c;
+    }
+    const d = this.dpr;
+    const sc = Math.exp(lerp(0, Math.log(1 / 14), e));
+    const cx = (this.slot.x + this.slot.w / 2) * d;
+    const cy = (this.slot.y + this.slot.h / 2) * d;
+    g.setTransform(sc, 0, 0, sc, cx - cx * sc, cy - cy * sc);
+    g.globalAlpha = 1 - e;
+    g.drawImage(this.leaveImg, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
   }
 
   private renderScene(s: G.GameState, now: number, time: number, e: number): void {
@@ -725,7 +782,7 @@ export class World {
 
   // ------------------------------------------------------------------ labels
 
-  private label(key: string, title: string, value: string, x: number, y: number, tone: '' | 'dim' | 'earth' | 'sky' = '', align: 'left' | 'center' = 'left'): void {
+  private label(key: string, title: string, value: string, x: number, y: number, tone: '' | 'dim' | 'earth' | 'sky' = '', align: 'left' | 'center' = 'left', onPlate = false): void {
     let el = this.labelEls.get(key);
     if (!el) {
       el = document.createElement('div');
@@ -751,7 +808,7 @@ export class World {
       el.dataset.cls = cls;
       el.className = cls + (el.classList.contains('hid') ? ' hid' : '');
     }
-    this.placed.push({ el, x, y, center: align === 'center' });
+    this.placed.push({ el, x, y, center: align === 'center', onPlate });
   }
 
   /** Keeps labels on screen and drops the less important one where two would overlap. */
@@ -780,8 +837,8 @@ export class World {
       let x = p.center ? p.x - w / 2 : p.x;
       x = Math.min(Math.max(x, 8), this.vw - 8 - w);
       const y = Math.min(Math.max(p.y, this.slot.y - 4), this.vh - 8 - H);
-      let hit = false;
-      for (let i = 0; i < kept.length; i += 4) {
+      let hit = !p.onPlate && this.overPlate(x, y, w, H);
+      for (let i = 0; !hit && i < kept.length; i += 4) {
         if (x < kept[i + 2] + pad && x + w + pad > kept[i] && y < kept[i + 3] + pad && y + H + pad > kept[i + 1]) {
           hit = true;
           break;
@@ -792,6 +849,17 @@ export class World {
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
     this.placed.length = 0;
+  }
+
+  /** Would a label (CSS px rect) cover the plate? Square in the workshop, round elsewhere. */
+  private overPlate(x: number, y: number, w: number, h: number): boolean {
+    const P = this.plateScr;
+    if (P.s <= 0) return false;
+    const r = P.s / 2;
+    if (this.view === 'room') return x < P.x + r && x + w > P.x - r && y < P.y + r && y + h > P.y - r;
+    const cx = Math.max(x, Math.min(P.x, x + w));
+    const cy = Math.max(y, Math.min(P.y, y + h));
+    return (cx - P.x) ** 2 + (cy - P.y) ** 2 < (r * 0.98) ** 2;
   }
 
   private updateLabels(s: G.GameState, time: number): void {
@@ -849,10 +917,14 @@ export class World {
           }
         }
         this.toScreen(c, 0, -0.27 * EARTH_R, p);
-        this.label('pin', 'Your workshop', '', p[0] + 12, p[1] - 13);
+        this.label('pin', 'Your workshop', '', p[0] + 12, p[1] - 13, '', 'left', true);
       } else {
-        this.toScreen(c, SUN_R * 0.75, SUN_R * 0.75, p);
-        if (revealed(s, 'sun')) this.label('sun', name('sun'), countStr(owned(s, 'sun')), p[0] + 8, p[1]);
+        // The Earth first: its label wins over the others where they meet.
+        const [ex, ey] = earthPos(time);
+        this.toScreen(c, ex, ey, p);
+        this.label('earthp', 'Earth', '', p[0] + 18, p[1] - 13);
+        this.toScreen(c, SUN_R * 0.78, SUN_R * 0.78, p);
+        if (revealed(s, 'sun')) this.label('sun', name('sun'), countStr(owned(s, 'sun')), p[0] + 6, p[1]);
         let n = 0;
         for (const id of [...WORKSHOP, ...EARTH_VOICES]) n += owned(s, id);
         if (n > 0) {
@@ -862,8 +934,9 @@ export class World {
         }
         const [bx, by] = blackHoleAt(s);
         this.toScreen(c, bx, by, p);
-        if (revealed(s, 'perseus')) this.label('bh', name('perseus'), countStr(owned(s, 'perseus')), p[0], p[1] + 34, '', 'center');
-        else this.label('bh', name('perseus'), 'Depth 57', p[0], p[1] + 34, 'dim', 'center');
+        // Above the black hole: the Earth's orbit runs below it.
+        if (revealed(s, 'perseus')) this.label('bh', name('perseus'), countStr(owned(s, 'perseus')), p[0], p[1] - 58, '', 'center');
+        else this.label('bh', name('perseus'), 'Depth 57', p[0], p[1] - 58, 'dim', 'center');
         if (owned(s, 'pulsar') > 0) {
           const R = skyDiscRadius(s);
           const a = hash(1) * TAU;
@@ -871,9 +944,6 @@ export class World {
           this.toScreen(c, Math.cos(a) * R * d, Math.sin(a) * R * d * 0.42, p);
           this.label('pulsar', name('pulsar'), countStr(owned(s, 'pulsar')), p[0] + 14, p[1] - 30);
         }
-        const [ex, ey] = earthPos(time);
-        this.toScreen(c, ex, ey, p);
-        this.label('earthp', 'Earth', '', p[0] + 18, p[1] - 13);
       }
     }
     for (const [k, el] of this.labelEls) {

@@ -226,6 +226,10 @@ export function cities(g: CanvasRenderingContext2D, f: EarthFrame, onlyNew: bool
   bigDot ??= glowDot('255,236,200');
   const R = EARTH_R;
   const nc = Math.min(320, owned(f.s, 'choir'));
+  // Lights keep their size relative to the globe, so a small globe (a phone) is not blown out.
+  const rScreen = R / f.px;
+  const dot = Math.min(7, Math.max(3, rScreen * 0.03));
+  const bigD = Math.min(12, Math.max(5, rScreen * 0.052));
   const nn = Math.min(160, owned(f.s, 'nave'));
   let any = false;
   g.globalCompositeOperation = 'lighter';
@@ -234,7 +238,7 @@ export function cities(g: CanvasRenderingContext2D, f: EarthFrame, onlyNew: bool
     if (onlyNew !== age < 1) continue;
     any = true;
     const p = land[i % land.length];
-    const s = 7 * f.px * pop(age) * (1 + (age < 1 ? 1.2 * (1 - age) : 0));
+    const s = dot * f.px * pop(age) * (1 + (age < 1 ? 1.2 * (1 - age) : 0));
     g.drawImage(cityDot as CanvasImageSource, p[0] * R - s, p[1] * R - s, s * 2, s * 2);
   }
   for (let i = 0; i < nn; i++) {
@@ -242,7 +246,7 @@ export function cities(g: CanvasRenderingContext2D, f: EarthFrame, onlyNew: bool
     if (onlyNew !== age < 1) continue;
     any = true;
     const p = land[(i * 5 + 101) % land.length];
-    const s = 12 * f.px * pop(age) * (1 + (age < 1 ? 1.2 * (1 - age) : 0));
+    const s = bigD * f.px * pop(age) * (1 + (age < 1 ? 1.2 * (1 - age) : 0));
     g.drawImage(bigDot as CanvasImageSource, p[0] * R - s, p[1] * R - s, s * 2, s * 2);
   }
   g.globalCompositeOperation = 'source-over';

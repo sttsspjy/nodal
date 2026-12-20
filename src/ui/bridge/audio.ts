@@ -24,6 +24,38 @@ let pendingMilestone: G.VoiceId | null = null;
 /** Silenced while another tab plays (the sound setting itself is untouched). */
 let paused = false;
 let watchedCtx: BaseAudioContext | null = null;
+let warming = false;
+
+/**
+ * Render the big cues' sounds and the cathedral reverb at idle, one piece per idle callback,
+ * so a start-over or a new stage does not stall on its first frame. Run after the sound
+ * starts, and again after each big moment (the chord and the root may have changed).
+ */
+function warmAudio(delay = 4000): void {
+  if (warming || !audio) return;
+  warming = true;
+  const ric = (window as Window & { requestIdleCallback?: (cb: (d: { timeRemaining(): number }) => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  const later = (fn: () => void) => (ric ? ric(() => fn(), { timeout: 4000 }) : window.setTimeout(fn, 200));
+  window.setTimeout(() => {
+    const steps = audio?.warmSteps() ?? [];
+    const next = () => {
+      const s = steps.shift();
+      if (!s || !audio) {
+        warming = false;
+        return;
+      }
+      // Not while a big moment plays: the card and the camera have the frames then.
+      if (game.ui.ceremony) {
+        steps.unshift(s);
+        window.setTimeout(next, 1000);
+        return;
+      }
+      s();
+      later(next);
+    };
+    later(next);
+  }, delay);
+}
 
 function ensure(): AudioEngine {
   if (!audio) {
@@ -84,6 +116,7 @@ export function installAudio(): () => void {
     a.unlock()
       .then(() => {
         watchContext();
+        warmAudio();
         if (contextState() === 'running' || !game.ui.soundOn) {
           game.ui.audioReady = true;
           if (game.ui.notice === SOUND_LOCKED) game.ui.notice = null;
@@ -197,6 +230,7 @@ function onEvent(e: G.GameEvent): void {
       break;
     case 'prestige':
       audio.cue('prestige');
+      warmAudio(8000);
       break;
   }
   // Purchases change the chord: follow at once instead of waiting for the next sync.

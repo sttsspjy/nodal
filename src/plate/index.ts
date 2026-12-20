@@ -20,6 +20,7 @@ export {
   sameFigure,
   nodalSegments,
   FigureField,
+  fieldFor,
   besselJ,
   besselZero,
   legendreBar,

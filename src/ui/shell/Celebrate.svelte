@@ -29,6 +29,24 @@
   let btn: HTMLButtonElement | undefined = $state();
   let confetti: HTMLDivElement | undefined = $state();
   let timers: number[] = [];
+  /** Offset (px) from the viewport centre to the world's centre: the card sits over the world, not the shop. */
+  let off = $state({ x: 0, y: 0 });
+
+  function placeOnWorld() {
+    const slot = document.querySelector<HTMLElement>('[data-world-slot]');
+    if (!slot || game.ui.phone) {
+      off = { x: 0, y: 0 };
+      return;
+    }
+    const r = slot.getBoundingClientRect();
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const maxX = Math.max(0, (vw - 400) / 2 - 16);
+    const maxY = Math.max(0, (vh - 360) / 2 - 16);
+    const x = r.left + r.width / 2 - vw / 2;
+    const y = r.top + r.height / 2 - vh / 2;
+    off = { x: Math.round(Math.max(-maxX, Math.min(maxX, x))), y: Math.round(Math.max(-maxY, Math.min(maxY, y))) };
+  }
 
   $effect(() => {
     const c = game.ui.ceremony;
@@ -126,6 +144,7 @@
     }
     const show = () => {
       if (game.ui.ceremony?.startedAt !== c.startedAt) return;
+      placeOnWorld();
       card = build(game.ui.ceremony);
       void tick().then(() => {
         btn?.focus({ preventScroll: true });
@@ -187,7 +206,7 @@
 </script>
 
 {#if card}
-  <div class="cel" class:leaving role="dialog" aria-modal="true" aria-labelledby="nd-cel-title" tabindex="-1" onkeydown={onKey}>
+  <div class="cel" class:leaving style:--dx="{off.x}px" style:--dy="{off.y}px" role="dialog" aria-modal="true" aria-labelledby="nd-cel-title" tabindex="-1" onkeydown={onKey}>
     <div class="confetti" bind:this={confetti} aria-hidden="true"></div>
     <div class="card">
       <div class="badge" style:background={card.color}><Icon name={card.icon} size={44} stroke={2.4} /></div>
@@ -222,6 +241,7 @@
   }
   .card {
     position: relative;
+    translate: var(--dx, 0) var(--dy, 0);
     width: min(400px, 100%);
     padding: 30px 24px 22px;
     border-radius: 30px;
@@ -280,6 +300,7 @@
     left: 0;
     right: 0;
     top: 50%;
+    translate: var(--dx, 0) var(--dy, 0);
     height: 0;
     pointer-events: none;
   }

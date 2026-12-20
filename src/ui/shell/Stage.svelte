@@ -61,7 +61,7 @@
       const extra = bv.full / voices;
       bonus = extra < 1 ? `+${Math.round(extra * 100)}%` : `×${Math.round((1 + extra) * 10) / 10}`;
     }
-    return { first: !game.ui.bowHintDone, bonus, arm };
+    return { first: !game.ui.bowHintDone, bonus, arm, movement: s.movement };
   });
 
   // ---- Holding: the plate presses in, a ring spreads from the finger, the sand jumps there,
@@ -166,19 +166,58 @@
           if (t && pops.childElementCount < 28) {
             // Start low enough that the whole rise stays on the plate, not over the score above it.
             const top = Math.min(0.5, 134 / Math.max(1, pops.clientHeight));
-            spawn(t, clamp(x, 0.1, 0.9), clamp(y - 0.07, top, 0.88), 'big');
+            const at = freeSpot(t, clamp(x, 0.1, 0.9), clamp(y - 0.07, top, 0.88), 'big');
+            if (at) spawn(t, at[0], at[1], 'big');
             sincePop = 0;
           }
         }
       } else if (!held && since >= 1.5) {
         const t = quiet ? null : takeWhole();
-        if (t && f.rates.total > 0 && pops.childElementCount < 28) spawn(t, 0.2 + Math.random() * 0.6, 0.25 + Math.random() * 0.5, 'small');
+        if (t && f.rates.total > 0 && pops.childElementCount < 28) {
+          const at = freeSpot(t, 0.2 + Math.random() * 0.6, 0.25 + Math.random() * 0.5, 'small');
+          if (at) spawn(t, at[0], at[1], 'small');
+        }
         since = 0;
       }
     }),
   );
   function clamp(v: number, a: number, b: number) {
     return Math.min(b, Math.max(a, v));
+  }
+  /**
+   * A place for a pop (fractions of the plate box) whose whole rise keeps clear of the world's
+   * labels, the mics and the chips. Big pops (while holding) always show; small ones are
+   * skipped when there is no clear place.
+   */
+  function freeSpot(text: string, x: number, y: number, size: 'big' | 'small'): [number, number] | null {
+    const r = box.getBoundingClientRect();
+    if (r.width < 2) return [x, y];
+    const blockers: DOMRect[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>('.wl:not(.hid), .mk, [data-avoid]')) {
+      const b = el.getBoundingClientRect();
+      if (b.width > 0) blockers.push(b);
+    }
+    const w = (size === 'big' ? 14 : 10) * text.length + 10;
+    const h = size === 'big' ? 30 : 22;
+    const rise = size === 'big' ? 110 : 56;
+    const cands: [number, number][] = [[x, y], [0.5, 0.55], [0.36, 0.62], [0.64, 0.62], [0.5, 0.74], [0.3, 0.45], [0.7, 0.45], [0.5, 0.4], [0.5, 0.86]];
+    for (const [cx, cy] of cands) {
+      const px = r.left + cx * r.width;
+      const py = r.top + cy * r.height;
+      const x0 = px - w / 2;
+      const x1 = px + w / 2;
+      const y0 = py - h / 2 - rise;
+      const y1 = py + h / 2;
+      let hit = false;
+      for (const b of blockers) {
+        if (x0 < b.right + 4 && x1 > b.left - 4 && y0 < b.bottom + 4 && y1 > b.top - 4) {
+          hit = true;
+          break;
+        }
+      }
+      if (!hit) return [cx, cy];
+    }
+    return size === 'big' ? [x, y] : null;
   }
   function plateXY(x: number, y: number): [number, number] {
     const r = box.getBoundingClientRect();
@@ -266,7 +305,7 @@
     <div class="pops" bind:this={pops} aria-hidden="true"></div>
   </div>
 
-  {#if hint.arm > 0}
+  {#if hint.arm > 0 && !(game.ui.phone && hint.movement > 1)}
     <span class="chip auto" data-avoid title="The Auto-play upgrade plays the plate for you at {Math.round(hint.arm * 100)}% of a full hold. Hold the plate yourself for 100%.">
       <Icon name="hand" size={15} stroke={2.2} /> Auto-play at {Math.round(hint.arm * 100)}% power
     </span>

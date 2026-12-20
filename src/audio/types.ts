@@ -105,6 +105,12 @@ export interface AudioEngine {
    * e.g. an overtone rung bought: pass the harmonic number as the ratio.
    */
   note(ratio: number, opts?: { kind?: 'pluck' | 'bell'; velocity?: number }): void;
+  /**
+   * Prepare what the big cues (start over, a new stage) need: the cathedral reverb and their bell
+   * sounds at the current root and chord. Returns one call per piece of work (a few ms each), for
+   * the caller to run at idle; the cue itself then does not stall the frame it plays on.
+   */
+  warmSteps(): (() => void)[];
   readonly enabled: boolean;
   readonly volume: number;
   /** Release everything and close the context if the engine created it. */

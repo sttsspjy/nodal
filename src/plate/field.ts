@@ -204,6 +204,26 @@ export const CIRCLE_PROFILE_RANGE = 1.5;
  * Evaluates a figure's displacement field, normalised so max |f| = 1 on the plate.
  * Circles and spheres go through a pre-scaled 1D profile, exactly as the GPU does.
  */
+const fieldCache = new Map<string, FigureField>();
+
+/**
+ * The field for a figure, memoised (the last 24): the plate, the thumbnails and the nodal
+ * lines all build the same one, and a circle's Bessel profile costs several milliseconds.
+ */
+export function fieldFor(f: Figure): FigureField {
+  const key = figureKey(f);
+  let F = fieldCache.get(key);
+  if (F) {
+    fieldCache.delete(key);
+    fieldCache.set(key, F);
+    return F;
+  }
+  F = new FigureField(f);
+  fieldCache.set(key, F);
+  if (fieldCache.size > 24) fieldCache.delete(fieldCache.keys().next().value as string);
+  return F;
+}
+
 export class FigureField {
   readonly fig: NormalizedFigure;
   /** Square: multiplier applied to the raw formula. Circle/sphere: already folded into profile. */
@@ -381,7 +401,7 @@ function squareRaw(m: number, n: number, variant: 0 | 1, x: number, y: number): 
  * in plate coordinates: [x1, y1, x2, y2, x1, y1, ...]. `res` cells per side.
  */
 export function nodalSegments(f: Figure, res = 160, view: SphereView = DEFAULT_SPHERE_VIEW): Float32Array {
-  const F = new FigureField(f);
+  const F = fieldFor(f);
   const N = Math.max(8, Math.round(res));
   const rot = sphereRotation(view);
   const W = N + 1;

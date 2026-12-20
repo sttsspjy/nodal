@@ -487,6 +487,30 @@ class Graph {
     this.shots.play(buffer, rate, dest, when, gain, o.group ?? key, o.max ?? 6, o.pan ?? 0);
   }
 
+  /** See AudioEngine.warmSteps. Cached work is skipped, so calling it again is cheap. */
+  warmSteps(): (() => void)[] {
+    const steps: (() => void)[] = [];
+    if (!this.naveIR) steps.push(() => void this.getNaveIR());
+    if (!this.naveConv) steps.push(() => this.buildNave());
+    const hi = foldInto(this.root, 520);
+    const mid = hi / 2;
+    const want: [RecipeKey, number, number][] = [
+      ['glassbell', mid * 0.5, mid * 4],
+      ['bell', foldInto(this.root, 160), foldInto(this.root, 160) * 2],
+      ['swell', mid / 4, (mid / 2) * 2],
+    ];
+    for (const [key, lo, top] of want) {
+      for (let ref = Math.pow(2, Math.ceil(Math.log2(Math.max(1, lo)))); ref < top * 2; ref *= 2) {
+        const k = `${key}@${ref}`;
+        if (this.modals.has(k)) continue;
+        steps.push(() => {
+          if (!this.modals.has(k)) this.modals.set(k, renderModal(this.ctx, RECIPES[key], ref, this.rand, 0.72));
+        });
+      }
+    }
+    return steps;
+  }
+
   private getNaveIR(): AudioBuffer {
     if (!this.naveIR) {
       this.naveIR = makeImpulse(this.ctx, { seconds: 7, t60Low: 6.8, t60High: 2.4, crossover: 900, predelay: 0.045, early: 0.12, rise: 0.06, channels: 1 }, this.rand);
@@ -496,6 +520,15 @@ class Graph {
 
   private ensureNave(t: number, keep: number): void {
     this.naveKeepUntil = Math.max(this.naveKeepUntil, t + keep);
+    this.buildNave();
+    if (!this.naveConnected) {
+      this.naveIn.connect(this.naveConv!);
+      this.naveConnected = true;
+    }
+  }
+
+  /** The cathedral reverb's nodes (not yet fed: ensureNave connects its input). */
+  private buildNave(): void {
     if (!this.naveConv) {
       const ctx = this.ctx;
       // The cathedral is the most expensive node in the engine, so it is a
@@ -532,10 +565,6 @@ class Graph {
       this.naveConv = conv;
       this.navePeak = peak;
       this.naveRet = ret;
-    }
-    if (!this.naveConnected) {
-      this.naveIn.connect(this.naveConv);
-      this.naveConnected = true;
     }
   }
 
@@ -1110,6 +1139,9 @@ export function createAudio(opts: AudioEngineOptions = {}): AudioEngine {
     },
     note(ratio: number, opts?: { kind?: 'pluck' | 'bell'; velocity?: number }) {
       g?.note(ratio, opts);
+    },
+    warmSteps() {
+      return g ? g.warmSteps() : [];
     },
     get enabled() {
       return st.enabled;
