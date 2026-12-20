@@ -47,6 +47,8 @@ interface Cam {
 }
 
 const MIN_HIT = 200;
+/** Label positions to try, in half-widths (x) and rows (y) from where it belongs. */
+const LABEL_TRIES: [number, number][] = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]];
 /** Run work when the browser is idle (or soon, where idle callbacks are missing). */
 function idle(fn: () => void): void {
   const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
@@ -915,15 +917,23 @@ export class World {
         w = el.offsetWidth || 80;
         el.dataset.w = String(w);
       }
-      let x = p.center ? p.x - w / 2 : p.x;
-      x = Math.min(Math.max(x, 8), this.vw - 8 - w);
-      const y = Math.min(Math.max(p.y, this.slot.y - 4), this.vh - 8 - H);
-      let hit = !p.onPlate && this.overPlate(x, y, w, H);
-      for (let i = 0; !hit && i < kept.length; i += 4) {
-        if (x < kept[i + 2] + pad && x + w + pad > kept[i] && y < kept[i + 3] + pad && y + H + pad > kept[i + 1]) {
-          hit = true;
-          break;
+      const x0 = Math.min(Math.max(p.center ? p.x - w / 2 : p.x, 8), this.vw - 8 - w);
+      const y0 = Math.min(Math.max(p.y, this.slot.y - 4), this.vh - 8 - H);
+      // Where it belongs, else a step up, down or to the side; hidden if none is free.
+      let x = x0;
+      let y = y0;
+      let hit = true;
+      for (let c = 0; c < LABEL_TRIES.length && hit; c++) {
+        x = Math.min(Math.max(x0 + LABEL_TRIES[c][0] * (w * 0.5 + 6), 8), this.vw - 8 - w);
+        y = Math.min(Math.max(y0 + LABEL_TRIES[c][1] * (H + 6), this.slot.y - 4), this.vh - 8 - H);
+        hit = !p.onPlate && this.overPlate(x, y, w, H);
+        for (let i = 0; !hit && i < kept.length; i += 4) {
+          if (x < kept[i + 2] + pad && x + w + pad > kept[i] && y < kept[i + 3] + pad && y + H + pad > kept[i + 1]) hit = true;
         }
+      }
+      if (hit) {
+        x = x0;
+        y = y0;
       }
       el.classList.toggle('hid', hit);
       if (!hit) kept.push(x, y, x + w, y + H);
@@ -936,7 +946,8 @@ export class World {
   private overPlate(x: number, y: number, w: number, h: number): boolean {
     const P = this.plateScr;
     if (P.s <= 0) return false;
-    const r = P.s / 2;
+    // The plate's own square, inside its shadow and rim.
+    const r = P.s * 0.46;
     if (this.view === 'room') return x < P.x + r && x + w > P.x - r && y < P.y + r && y + h > P.y - r;
     const cx = Math.max(x, Math.min(P.x, x + w));
     const cy = Math.max(y, Math.min(P.y, y + h));
