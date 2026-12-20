@@ -1,7 +1,8 @@
 import { chromium } from 'playwright-core';
 const url = process.argv[2]; const w = +process.argv[3] || 1440; const h = +process.argv[4] || 900;
 const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--ignore-gpu-blocklist', '--disable-frame-rate-limit', '--disable-gpu-vsync'] });
-const page = await browser.newPage({ viewport: { width: w, height: h } });
+const dpr = Number(process.argv[6] || 1);
+const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
 page.on('console', (m) => { if (m.type() === 'error') console.log('[console.error]', m.text()); });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 const throttle = Number(process.argv[5] || 1);

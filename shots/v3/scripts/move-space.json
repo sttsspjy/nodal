@@ -1,0 +1,4 @@
+{ "w": 1440, "h": 900, "url": "http://127.0.0.1:4611/?min=95&nointro&grant=1e45",
+  "steps": [ { "wait": 2500 },
+    { "eval": "(() => { const n = window.__nodal; const s = n.game.s; const r = n.G.REST[2]; s.voices[r.voice].revealed = true; s.voices[r.voice].owned = 1; if (r.capture) s.captures[r.capture] = 1; return n.G.canRest(s); })()" },
+    { "wait": 800 }, { "shot": "shots/v3/final/move-space-0.png" }, { "click": "button.gc.bonus.ready" }, { "wait": 700 }, { "click": "button.btn.wide" }, { "wait": 500 }, { "shot": "shots/v3/final/move-space-1.png" }, { "wait": 700 }, { "shot": "shots/v3/final/move-space-2.png" }, { "wait": 1600 }, { "shot": "shots/v3/final/move-space-3.png" }, { "click": "text=Let's go" }, { "wait": 3000 }, { "shot": "shots/v3/final/move-space-4.png" } ] }

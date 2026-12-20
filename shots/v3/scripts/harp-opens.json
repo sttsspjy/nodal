@@ -1,0 +1,2 @@
+{ "w": 1440, "h": 900, "url": "http://127.0.0.1:4611/?min=4&nointro&grant=20000",
+  "steps": [ { "wait": 3000 }, { "shot": "shots/v3/final/harp-opens-0.png" }, { "click": "button.row:has-text(\"Harp\")" }, { "wait": 250 }, { "shot": "shots/v3/final/harp-opens-1.png" }, { "wait": 900 }, { "shot": "shots/v3/final/harp-opens-2.png" }, { "wait": 2500 }, { "shot": "shots/v3/final/harp-opens-3.png" } ] }

@@ -1,0 +1,2 @@
+{ "w": 1440, "h": 900, "url": "http://127.0.0.1:4611/?min=4&nointro&grant=3000",
+  "steps": [ { "wait": 2500 }, { "click": "button:has-text(\"×10\")" }, { "wait": 300 }, { "click": "button.row:has-text(\"Tuning fork\")" }, { "wait": 60 }, { "shot": "shots/v3/final/forks-land-1.png" }, { "wait": 120 }, { "shot": "shots/v3/final/forks-land-2.png" }, { "wait": 600 }, { "shot": "shots/v3/final/forks-land-3.png" } ] }

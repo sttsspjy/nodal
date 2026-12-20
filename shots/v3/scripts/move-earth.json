@@ -1,0 +1,2 @@
+{ "w": 1440, "h": 900, "url": "http://127.0.0.1:4611/?min=58&nointro&grant=2e17",
+  "steps": [ { "wait": 3000 }, { "shot": "shots/v3/final/move-earth-0.png" }, { "click": "button.gc.bonus.ready" }, { "wait": 700 }, { "shot": "shots/v3/final/move-earth-sheet.png" }, { "click": "button.btn.wide" }, { "wait": 300 }, { "shot": "shots/v3/final/move-earth-1.png" }, { "wait": 700 }, { "shot": "shots/v3/final/move-earth-2.png" }, { "wait": 900 }, { "shot": "shots/v3/final/move-earth-3.png" }, { "wait": 3000 }, { "shot": "shots/v3/final/move-earth-4.png" } ] }
