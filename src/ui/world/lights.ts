@@ -18,12 +18,13 @@ uniform float uAlpha;
 uniform float uSizeK;
 uniform float uR0;
 uniform float uTwinkle;
+uniform float uSpin;
 out vec3 vCol;
 out float vA;
 out float vCore;
 void main() {
   float r = aOrbit.x;
-  float a = aOrbit.y + aOrbit.z * uTime;
+  float a = aOrbit.y + aOrbit.z * uTime * uSpin;
   a += aExtra.x * sin(2.0 * (a - 3.2 * log(max(r, 1.0) / uR0)));
   float yy = sin(a) * r;
   vec2 w = vec2(cos(a) * r, yy * uCosI);
@@ -75,6 +76,8 @@ export interface LightsView {
   sizeK: number;
   r0: number;
   twinkle: number;
+  /** 1: lights go round their orbits; 0: they hold still (less motion). */
+  spin: number;
 }
 
 export class Lights {
@@ -104,7 +107,7 @@ export class Lights {
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link');
     this.prog = p;
-    for (const n of ['uTime', 'uRes', 'uOrigin', 'uCam', 'uCosI', 'uOcc', 'uAlpha', 'uSizeK', 'uR0', 'uTwinkle']) this.u[n] = gl.getUniformLocation(p, n);
+    for (const n of ['uTime', 'uRes', 'uOrigin', 'uCam', 'uCosI', 'uOcc', 'uAlpha', 'uSizeK', 'uR0', 'uTwinkle', 'uSpin']) this.u[n] = gl.getUniformLocation(p, n);
     this.vao = gl.createVertexArray()!;
     this.buf = gl.createBuffer()!;
     gl.bindVertexArray(this.vao);
@@ -168,6 +171,7 @@ export class Lights {
     gl.uniform1f(u.uSizeK, v.sizeK);
     gl.uniform1f(u.uR0, v.r0);
     gl.uniform1f(u.uTwinkle, v.twinkle);
+    gl.uniform1f(u.uSpin, v.spin);
     gl.bindVertexArray(this.vao);
     gl.drawArrays(gl.POINTS, 0, this.count);
     gl.bindVertexArray(null);

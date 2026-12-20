@@ -676,6 +676,7 @@ export class World {
       sizeK: ld * clamp(Math.sqrt(c.k * 2.2), 0.75, 1.6),
       r0: SUN_R * 1.3,
       twinkle: isReduced() ? 0 : 0.35,
+      spin: isReduced() ? 0 : 1,
     };
     // Born times are stored on the world clock; the shader compares them with uTime.
     this.lights.draw(isReduced() ? now : time || now, lv);
