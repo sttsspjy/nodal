@@ -24,28 +24,37 @@ export function viewFor(s: Pick<GameState, 'movement'>): View {
 }
 
 // ---------------------------------------------------------------- the workshop (cm)
+//
+// A compact room: the bench in the middle of a 3 x 3 grid of corners, so the whole room still
+// frames the plate at ~140 px on a desktop window.
+//
+//   [ harp ] [ organ ] [ bell ]
+//   [ forks] [ BENCH ] [glass ]
+//   [ bowl ] [ (hold)] [ door ]
 
-export const ROOM: Rect = { x0: -580, x1: 580, y0: -272, y1: 272 };
-export const BENCH: Rect = { x0: -145, x1: 145, y0: -75, y1: 75 };
+export const ROOM: Rect = { x0: -320, x1: 320, y0: -166, y1: 166 };
+export const BENCH: Rect = { x0: -116, x1: 116, y0: -62, y1: 62 };
 /** The plate on the bench: centre and side length. */
-export const PLATE = { x: 0, y: -2, size: 84 };
-export const FORK_TRAY = { x0: -137, x1: -56, y0: -56, y1: 56, cols: 8, rows: 4 };
-export const GLASS_TRAY = { x0: 56, x1: 137, y0: -56, y1: 56, cols: 6, rows: 8 };
-export const FORKS_ON_BENCH = FORK_TRAY.cols * FORK_TRAY.rows; // 32
-export const GLASSES_ON_BENCH = GLASS_TRAY.cols * GLASS_TRAY.rows; // 48
+export const PLATE = { x: 0, y: 0, size: 96 };
+export const FORK_TRAY = { x0: -110, x1: -54, y0: -52, y1: 52, cols: 6, rows: 4 };
+export const GLASS_TRAY = { x0: 54, x1: 110, y0: -52, y1: 52, cols: 5, rows: 7 };
+export const FORKS_ON_BENCH = FORK_TRAY.cols * FORK_TRAY.rows; // 24
+export const GLASSES_ON_BENCH = GLASS_TRAY.cols * GLASS_TRAY.rows; // 35
 
-export const AREAS: Record<'forkWall' | 'glassWall' | 'harp' | 'organ' | 'bell' | 'bowl' | 'door', Rect> = {
-  forkWall: { x0: -556, x1: -424, y0: -246, y1: 246 },
-  glassWall: { x0: 424, x1: 556, y0: -246, y1: 246 },
-  harp: { x0: -400, x1: -170, y0: -250, y1: -112 },
-  organ: { x0: -130, x1: 130, y0: -258, y1: -124 },
-  bell: { x0: 170, x1: 400, y0: -250, y1: -112 },
-  bowl: { x0: -400, x1: -170, y0: 112, y1: 250 },
-  door: { x0: 170, x1: 400, y0: 112, y1: 250 },
+type AreaKey = 'forkWall' | 'glassWall' | 'harp' | 'organ' | 'bell' | 'bowl' | 'door';
+
+export const AREAS: Record<AreaKey, Rect> = {
+  harp: { x0: -304, x1: -128, y0: -152, y1: -74 },
+  organ: { x0: -108, x1: 108, y0: -152, y1: -74 },
+  bell: { x0: 128, x1: 304, y0: -152, y1: -74 },
+  forkWall: { x0: -304, x1: -128, y0: -56, y1: 56 },
+  glassWall: { x0: 128, x1: 304, y0: -56, y1: 56 },
+  bowl: { x0: -304, x1: -128, y0: 74, y1: 152 },
+  door: { x0: 128, x1: 304, y0: 74, y1: 152 },
 };
 
 /** Which area holds each workshop instrument (forks and glasses: the walls, past the bench). */
-export const AREA_OF: Partial<Record<VoiceId, keyof typeof AREAS>> = {
+export const AREA_OF: Partial<Record<VoiceId, AreaKey>> = {
   fork: 'forkWall',
   glass: 'glassWall',
   string: 'harp',
@@ -54,15 +63,33 @@ export const AREA_OF: Partial<Record<VoiceId, keyof typeof AREAS>> = {
   bowl: 'bowl',
 };
 
+/**
+ * Where each area's objects start (0..1 across, 0..1 down): the corner nearest the bench, so a
+ * collection grows outward from the plate. The organ starts at the bottom (its console faces
+ * the bench).
+ */
+const ANCHOR: Record<AreaKey, [number, number]> = {
+  harp: [1, 1],
+  organ: [0.5, 1],
+  bell: [0, 1],
+  forkWall: [1, 0.5],
+  glassWall: [0, 0.5],
+  bowl: [1, 0],
+  door: [0.5, 0.5],
+};
+
 /** Base cell (cm) of one object in its area: width, height. */
 export const CELL: Partial<Record<VoiceId, [number, number]>> = {
   fork: [5.2, 19],
   glass: [10, 10],
-  string: [11, 31],
-  bowl: [16, 16],
-  bell: [25, 25],
-  pipe: [9, 13.5],
+  string: [17, 29],
+  bowl: [20, 15],
+  bell: [24, 27],
+  pipe: [6.4, 31],
 };
+
+/** The organ's console sits under its pipes; this much of the area is the console's. */
+export const ORGAN_CONSOLE_H = 17;
 
 /** Most objects drawn in one area; past this they are counted, not drawn. */
 export const AREA_CAP = 1600;
@@ -88,39 +115,110 @@ export function wallInUse(s: GameState, id: 'fork' | 'glass'): boolean {
   return id === 'fork' ? owned(s, 'fork') > FORKS_ON_BENCH : owned(s, 'glass') > GLASSES_ON_BENCH;
 }
 
-/** The open areas of the workshop, in the order they open. */
-export function openAreas(s: GameState): (keyof typeof AREAS)[] {
-  const out: (keyof typeof AREAS)[] = [];
-  if (revealed(s, 'string')) out.push('harp');
-  if (revealed(s, 'bowl')) out.push('bowl');
-  if (revealed(s, 'pipe')) out.push('organ');
-  if (revealed(s, 'bell')) out.push('bell', 'door');
-  if (wallInUse(s, 'fork')) out.push('forkWall');
-  if (wallInUse(s, 'glass')) out.push('glassWall');
+/** How many objects of a voice stand in its area (forks and glasses: those past the bench). */
+export function inArea(s: GameState, id: VoiceId): number {
+  const n = owned(s, id);
+  if (id === 'fork') return Math.max(0, n - FORKS_ON_BENCH);
+  if (id === 'glass') return Math.max(0, n - GLASSES_ON_BENCH);
+  return n;
+}
+
+/** The objects of an area laid out: their box (sized to what is there) and each one's cell. */
+export interface AreaLayout {
+  /** The box the objects fill (the rug or rack is drawn around it). */
+  box: Rect;
+  cols: number;
+  rows: number;
+  /** Cell size (cm) after packing. */
+  cw: number;
+  ch: number;
+  /** Object scale (1 = natural size). */
+  s: number;
+  n: number;
+  /** Fill from the right / from the bottom (towards the bench). */
+  fromRight: boolean;
+  fromBottom: boolean;
+}
+
+const layouts = new Map<string, AreaLayout>();
+
+/** Lay out n objects of a voice in its area (cached per count). */
+export function areaLayout(id: VoiceId, n: number): AreaLayout | null {
+  const key = AREA_OF[id];
+  if (!key || n <= 0) return null;
+  const ck = `${id}:${n}`;
+  const hit = layouts.get(ck);
+  if (hit) return hit;
+  let area = AREAS[key];
+  if (id === 'pipe') area = { ...area, y1: area.y1 - ORGAN_CONSOLE_H };
+  const cell = CELL[id]!;
+  const count = Math.min(n, AREA_CAP);
+  const p = pack(area, cell[0], cell[1], count);
+  const cols = Math.min(count, p.cols);
+  const rows = Math.ceil(count / cols);
+  const w = cols * p.cw;
+  const h = rows * p.ch;
+  const [ax, ay] = ANCHOR[key];
+  const x0 = area.x0 + (area.x1 - area.x0 - w) * ax;
+  const y0 = area.y0 + (area.y1 - area.y0 - h) * ay;
+  const out: AreaLayout = {
+    box: { x0, x1: x0 + w, y0, y1: y0 + h },
+    cols, rows, cw: p.cw, ch: p.ch, s: p.s, n: count,
+    fromRight: ax === 1,
+    fromBottom: ay === 1,
+  };
+  if (layouts.size > 400) layouts.clear();
+  layouts.set(ck, out);
+  return out;
+}
+
+/** Centre of object i in an area layout. */
+export function areaCell(l: AreaLayout, i: number, out: [number, number]): [number, number] {
+  let cx = i % l.cols;
+  let cy = Math.floor(i / l.cols);
+  if (l.fromRight) cx = l.cols - 1 - cx;
+  if (l.fromBottom) cy = l.rows - 1 - cy;
+  out[0] = l.box.x0 + l.cw * (cx + 0.5);
+  out[1] = l.box.y0 + l.ch * (cy + 0.5);
+  return out;
+}
+
+/** The box an instrument's objects take in the room (null while there are none there). */
+export function contentRect(s: GameState, id: VoiceId): Rect | null {
+  const l = areaLayout(id, inArea(s, id));
+  if (!l) return null;
+  if (id === 'pipe') {
+    // The organ: its pipes and the console under them.
+    const a = AREAS.organ;
+    return { x0: Math.min(l.box.x0, -38), x1: Math.max(l.box.x1, 38), y0: l.box.y0, y1: a.y1 };
+  }
+  return l.box;
+}
+
+/** The open areas of the workshop (an area opens with its first object), in a fixed order. */
+export function openAreas(s: GameState): VoiceId[] {
+  const out: VoiceId[] = [];
+  for (const id of ['string', 'bowl', 'pipe', 'bell', 'fork', 'glass'] as VoiceId[]) if (inArea(s, id) > 0) out.push(id);
   return out;
 }
 
 /**
- * What the camera frames in the workshop: the plate and the fork tray at first, the whole bench
- * once the glass arrives, then every open area.
+ * What the camera frames in the workshop: the bench, and every corner that holds something,
+ * sized to what is there. The camera pulls back when a corner gets its first object and as it
+ * fills, never for an empty corner.
  */
 export function roomBounds(s: GameState): Rect {
-  // The whole bench from the start (the glass tray waits there, labelled), then the room.
   let r: Rect = { ...BENCH };
-  for (const a of openAreas(s)) r = union(r, AREAS[a]);
-  // Once the room has opened, the camera also shows where the next instrument will go.
-  if (revealed(s, 'string')) {
-    const next = WORKSHOP.find((id) => !revealed(s, id));
-    const a = next ? AREA_OF[next] : undefined;
-    if (a) r = union(r, AREAS[a]);
-    if (next === 'bell') r = union(r, AREAS.door);
-    // Keep the bench in the middle of the frame: the room opens out to both sides.
-    const half = Math.max(-r.x0, r.x1);
-    r = { ...r, x0: -half, x1: half };
+  for (const id of openAreas(s)) {
+    const c = contentRect(s, id);
+    if (c) r = union(r, { x0: c.x0 - 8, x1: c.x1 + 8, y0: c.y0 - 8, y1: c.y1 + 8 });
   }
-  const pad = Math.max(14, (r.x1 - r.x0) * 0.035);
-  // Extra room at the top for the labels that sit above each corner.
-  return { x0: r.x0 - pad, x1: r.x1 + pad, y0: r.y0 - pad - Math.max(10, (r.y1 - r.y0) * 0.07), y1: r.y1 + pad };
+  // The door (the light that shows Stage 2 progress) opens with the first big bell.
+  if (owned(s, 'bell') > 0) r = union(r, AREAS.door);
+  const pad = Math.max(10, (r.x1 - r.x0) * 0.02);
+  // Room at the top for the labels that sit above the top corners.
+  const top = r.y0 < BENCH.y0 - 1 ? Math.max(14, (r.y1 - r.y0) * 0.05) : 6;
+  return { x0: r.x0 - pad, x1: r.x1 + pad, y0: r.y0 - pad - top, y1: r.y1 + pad };
 }
 
 /** The camera's frame for each view. Earth and sky are centred on the plate. */

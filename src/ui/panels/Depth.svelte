@@ -54,7 +54,7 @@
     {#if view.d.canDescend}
       <div class="row">
         <span class="t num">You can reach depth {view.d.reachable}</span>
-        <button class="btn btn-gem go" type="button" onclick={() => game.openSheet('descend')} use:press={{ scale: 0.96 }}>Go deeper</button>
+        <button class="btn btn-green go" type="button" onclick={() => game.openSheet('descend')} use:press={{ scale: 0.96 }}>Go deeper</button>
       </div>
     {:else}
       <span class="t num">Depth {view.d.depth + 1} at {shortWords(view.d.nextThreshold)} {NOTES}{view.round}</span>

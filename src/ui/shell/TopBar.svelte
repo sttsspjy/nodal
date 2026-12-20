@@ -35,14 +35,15 @@
 <header class="bar">
   <div class="title">
     <span class="logo" aria-hidden="true">
+      <!-- The game's first pattern: one line corner to corner, two arcs in the other corners. -->
       <svg viewBox="0 0 32 32"
-        ><rect x="1" y="1" width="30" height="30" rx="8" fill="#182030" /><rect x="1.25" y="1.25" width="29.5" height="29.5" rx="7.75" fill="none" stroke="rgb(255 255 255 / 0.12)" stroke-width="0.5" /><path
-          d="M8 8l16 16M24 8L8 24"
+        ><rect x="1" y="1" width="30" height="30" rx="8" fill="#182030" /><rect x="1.25" y="1.25" width="29.5" height="29.5" rx="7.75" fill="none" stroke="rgb(255 255 255 / 0.12)" stroke-width="0.5" /><g
           fill="none"
           stroke="#ede3cf"
-          stroke-width="2"
+          stroke-width="1.7"
           stroke-linecap="round"
-        /><circle cx="16" cy="16" r="2.6" fill="#f2c46d" /></svg
+          ><path d="M8.6 23.4L23.4 8.6" /><path d="M7.4 13.6Q13.4 13.6 13.6 7.4" /><path d="M24.6 18.4Q18.6 18.4 18.4 24.6" /></g
+        ><circle cx="16" cy="16" r="2.2" fill="#f2c46d" /></svg
       >
     </span>
     <span class="name">Nodal</span>

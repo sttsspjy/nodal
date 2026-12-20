@@ -1,6 +1,6 @@
 ﻿<script lang="ts">
   // Mics (Stage 2): each mic records one sound. Recordings unlock instruments and boost the one
-  // that makes that sound. Drag the mics on the plate onto bright spots to record faster.
+  // that makes that sound. Drag the mics on the globe onto bright spots to record faster.
   import * as G from '../../game';
   import { game } from '../game.svelte';
   import { press } from '../motion/actions';
@@ -37,7 +37,7 @@
   {#if view.placeable && !view.arrayOn}
     <div class="tip">
       <span class="ti"><Icon name="hand" size={22} stroke={2.4} /></span>
-      <span>Drag the mics on the plate onto the <b>bright spots</b> between the lines. Better spot, faster recording.</span>
+      <span>Drag the mics on the globe onto the <b>bright spots</b> between the lines. Better spot, faster recording.</span>
     </div>
   {/if}
 

@@ -194,8 +194,8 @@
     background: var(--card-2);
   }
   .start.ready {
-    background: rgb(169 199 245 / 0.16);
-    color: var(--gem);
+    background: rgb(242 196 109 / 0.10);
+    box-shadow: inset 0 0 0 1px rgb(242 196 109 / 0.35);
   }
   .st-top {
     display: flex;
@@ -208,13 +208,13 @@
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: rgb(169 199 245 / 0.12);
-    color: var(--gem);
+    background: var(--card-3);
+    color: var(--label-2);
     flex: none;
   }
   .ready .st-ic {
-    background: rgb(255 255 255 / 0.22);
-    color: #fff;
+    background: rgb(242 196 109 / 0.16);
+    color: var(--accent);
   }
   .st-body {
     flex: 1;
@@ -230,12 +230,12 @@
     color: var(--label-2);
   }
   .ready .st-s {
-    color: rgb(255 255 255 / 0.9);
-    font-weight: 650;
+    color: var(--label);
+    font-weight: 600;
   }
   .st-btn {
-    background: var(--gem);
-    color: #0b1220;
+    background: var(--accent);
+    color: var(--on-accent);
     min-height: 44px;
     padding: 0 18px;
   }
@@ -247,7 +247,7 @@
     font-weight: 450;
   }
   .ready .st-note {
-    color: rgb(255 255 255 / 0.85);
+    color: var(--label-2);
   }
   .bar {
     margin-top: 12px;
@@ -260,7 +260,7 @@
     display: block;
     height: 100%;
     border-radius: 2px;
-    background: var(--gem);
+    background: var(--accent);
     transform-origin: 0 0;
   }
   h3 {

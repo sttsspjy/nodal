@@ -5,7 +5,7 @@
   import { game } from '../game.svelte';
   import { frameRates } from '../loop';
   import { press } from '../motion/actions';
-  import { short, times, timeStr, NOTES } from '../copy';
+  import { short, shortWords, times, timeStr, NOTES } from '../copy';
   import Icon from '../Icon.svelte';
   import PatternThumb from '../PatternThumb.svelte';
   import { bonusCard } from './goals';
@@ -65,14 +65,14 @@
         {#if wide}
           <span class="s">{`All notes ${times(mode.perMode)}`}</span>
         {:else}
-          <span class="price num" class:on={mode.canBuy}>
+          <span class="price num" class:on={mode.canBuy} title="{shortWords(mode.nextCost)} {NOTES}">
             <Icon name="note" size={14} stroke={2.6} />
             {short(mode.nextCost)}
           </span>
         {/if}
       </span>
       {#if wide}
-        <span class="price num" class:on={mode.canBuy}>
+        <span class="price num" class:on={mode.canBuy} title="{shortWords(mode.nextCost)} {NOTES}">
           <Icon name="note" size={16} stroke={2.6} />
           {short(mode.nextCost)}
         </span>
@@ -221,15 +221,15 @@
     color: var(--label-2);
   }
   .gem-tile {
-    background: rgb(169 199 245 / 0.16);
-    color: var(--gem);
+    background: rgb(242 196 109 / 0.14);
+    color: var(--accent);
   }
   .gem-tile.dim {
     background: var(--card-2);
-    color: var(--gem);
+    color: var(--label-2);
   }
   .bonus.ready {
-    box-shadow: var(--glass-edge), 0 0 0 1.5px rgb(169 199 245 / 0.6), 0 0 24px rgb(169 199 245 / 0.16);
+    box-shadow: var(--glass-edge), 0 0 0 1.5px rgb(242 196 109 / 0.7), 0 0 24px rgb(242 196 109 / 0.18);
   }
   .bonus.kind-rest,
   .bonus.kind-ending {
@@ -247,8 +247,8 @@
     align-items: center;
     padding: 0 14px;
     border-radius: var(--r-control);
-    background: var(--gem);
-    color: #0b1220;
+    background: var(--accent);
+    color: var(--on-accent);
     font-weight: 600;
     font-size: 14px;
   }
@@ -267,7 +267,7 @@
   .bar i {
     display: block;
     height: 100%;
-    background: var(--gem);
+    background: var(--accent);
     border-radius: 3px;
     transform-origin: 0 0;
   }

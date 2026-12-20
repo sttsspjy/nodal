@@ -58,5 +58,5 @@
 {#if patience}<p class="sh-note num">{patience}</p>{/if}
 <div class="sh-actions">
   <button class="btn btn-grey" type="button" onclick={() => game.closeSheet()} use:press={{ scale: 0.97 }}>Not yet</button>
-  <button class="btn btn-gem wide" type="button" onclick={confirm} use:press={{ scale: 0.97 }}>Go deeper</button>
+  <button class="btn btn-green wide" type="button" onclick={confirm} use:press={{ scale: 0.97 }}>Go deeper</button>
 </div>

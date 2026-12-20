@@ -267,8 +267,8 @@
   </div>
 
   {#if hint.arm > 0}
-    <span class="chip auto" data-avoid title="Auto-play keeps the plate going for you">
-      <Icon name="hand" size={15} stroke={2.2} /> Auto-play {Math.round(hint.arm * 100)}%
+    <span class="chip auto" data-avoid title="The Auto-play upgrade plays the plate for you at {Math.round(hint.arm * 100)}% of a full hold. Hold the plate yourself for 100%.">
+      <Icon name="hand" size={15} stroke={2.2} /> Auto-play at {Math.round(hint.arm * 100)}% power
     </span>
   {/if}
   {#if !showStations || game.s.movement !== 2}

@@ -98,7 +98,7 @@
           if (game.s.overtonesEarned === 0) push({ icon: 'gem', color: 'rgb(169 199 245 / 0.16)', ink: '#a9c7f5', title: 'You can start over with a bonus', sub: `Trade your ${NOTES} for gems` });
           break;
         case 'restReady':
-          push({ icon: 'star', color: 'rgb(242 196 109 / 0.15)', ink: '#f2c46d', title: 'Next stage is open', sub: 'Tap the gold card to go' });
+          push({ icon: 'star', color: 'rgb(242 196 109 / 0.15)', ink: '#f2c46d', title: 'Next stage is open', sub: game.ui.phone ? 'Tap “Go” on the gold card below' : 'Use “Go” on the gold card under the plate' });
           break;
         case 'stationCapture':
           if (e.firstTime) {

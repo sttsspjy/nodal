@@ -5,7 +5,7 @@
   import * as G from '../../game';
   import { game, type BuyAmountUI } from '../game.svelte';
   import { press } from '../motion/actions';
-  import { INSTRUMENTS, NOTES, countStr, short, timeStr, unlockText } from '../copy';
+  import { INSTRUMENTS, NOTES, countStr, short, shortWords, timeStr, unlockText } from '../copy';
   import Icon from '../Icon.svelte';
   import { spent } from '../fx';
 
@@ -37,8 +37,8 @@
     return t < 86400 ? `in ${timeStr(t)}` : null;
   });
   const sub = $derived.by(() => {
-    if (view.owned <= 0) return `Makes ${short(view.unitRate)} / sec each`;
-    return `${short(view.rate)} / sec`;
+    if (view.owned <= 0) return `Makes ${shortWords(view.unitRate)} / sec each`;
+    return `${shortWords(view.rate)} / sec`;
   });
   const milestone = $derived.by(() => {
     if (view.nextMilestone === null || view.owned <= 0) return null;
@@ -101,7 +101,14 @@
         }
       }
       if (e.type === 'milestone' && e.id === id) {
-        row?.animate([{ backgroundColor: 'rgb(255 214 10 / 0.45)' }, { backgroundColor: 'rgb(255 214 10 / 0)' }], { duration: 1200, easing: 'ease-out' });
+        // A clean gold glow round the row (not a fill: a fill over the dark row reads as olive).
+        row?.animate(
+          [
+            { boxShadow: 'inset 0 0 0 1.5px rgb(242 196 109 / 0.95), 0 0 24px rgb(242 196 109 / 0.32)', backgroundColor: 'rgb(242 196 109 / 0.08)' },
+            { boxShadow: 'inset 0 0 0 1.5px rgb(242 196 109 / 0), 0 0 24px rgb(242 196 109 / 0)', backgroundColor: 'rgb(242 196 109 / 0)' },
+          ],
+          { duration: 1400, easing: 'cubic-bezier(.2,.7,.3,1)' },
+        );
       }
     }),
   );
@@ -151,7 +158,7 @@
     </span>
     <span class="owned num" aria-hidden="true" bind:this={ownedEl}>{countStr(view.owned)}</span>
     <span class="buy">
-      <span class="price num" class:on={affordable} bind:this={priceEl}>
+      <span class="price num" class:on={affordable} bind:this={priceEl} title="{shortWords(cost)} {NOTES}">
         {#if amount !== 1}<span class="x">×{countStr(buyCount)}</span>{/if}
         <Icon name="note" size={14} stroke={2.8} />
         {short(cost)}

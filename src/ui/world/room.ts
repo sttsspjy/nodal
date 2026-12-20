@@ -4,10 +4,10 @@
 
 import type { GameState, VoiceId } from '../../game';
 import {
-  AREAS, BENCH, CELL, FORK_TRAY, GLASS_TRAY, FORKS_ON_BENCH, GLASSES_ON_BENCH, PLATE, ROOM, AREA_CAP,
-  owned, revealed, wallInUse, pack, cellAt, type Rect, type Packing,
+  AREAS, BENCH, FORK_TRAY, GLASS_TRAY, FORKS_ON_BENCH, GLASSES_ON_BENCH, PLATE, ROOM,
+  owned, revealed, inArea, areaLayout, areaCell, contentRect, type Rect,
 } from './layout';
-import { FORK, GLASS, HARP, BOWL, BELL, PIPE, level, type Sprite } from './sprites';
+import { FORK, GLASS, HARP, BOWL, BELL, PIPE, CONSOLE, level, type Sprite } from './sprites';
 import { TAU, rng, pop, clamp } from './math';
 import { milestonesReached } from './milestones';
 
@@ -74,20 +74,20 @@ function floor(g: CanvasRenderingContext2D, ppc: number, view: Rect): void {
 
 function walls(g: CanvasRenderingContext2D, ppc: number): void {
   // Moonlight through three windows on the top wall.
-  for (const wx of [-260, 0, 260]) {
-    const gr = g.createLinearGradient(0, ROOM.y0, 0, ROOM.y0 + 260);
-    gr.addColorStop(0, 'rgba(157,192,242,0.075)');
+  for (const wx of [-200, 0, 200]) {
+    const gr = g.createLinearGradient(0, ROOM.y0, 0, ROOM.y0 + 190);
+    gr.addColorStop(0, 'rgba(157,192,242,0.07)');
     gr.addColorStop(1, 'rgba(157,192,242,0)');
     g.fillStyle = gr;
     g.beginPath();
-    g.moveTo(wx - 60, ROOM.y0);
-    g.lineTo(wx + 60, ROOM.y0);
-    g.lineTo(wx + 120, ROOM.y0 + 260);
-    g.lineTo(wx - 20, ROOM.y0 + 260);
+    g.moveTo(wx - 42, ROOM.y0);
+    g.lineTo(wx + 42, ROOM.y0);
+    g.lineTo(wx + 92, ROOM.y0 + 190);
+    g.lineTo(wx - 8, ROOM.y0 + 190);
     g.fill();
   }
   // The lamp over the bench lights the middle of the room.
-  const pool = g.createRadialGradient(0, 0, 40, 0, 0, 560);
+  const pool = g.createRadialGradient(0, 0, 30, 0, 0, 380);
   pool.addColorStop(0, 'rgba(255,214,160,0.11)');
   pool.addColorStop(0.5, 'rgba(255,214,160,0.035)');
   pool.addColorStop(1, 'rgba(255,214,160,0)');
@@ -101,42 +101,38 @@ function walls(g: CanvasRenderingContext2D, ppc: number): void {
   g.strokeStyle = 'rgba(255,255,255,0.07)';
   g.lineWidth = 1.2 / ppc;
   g.strokeRect(ROOM.x0, ROOM.y0, ROOM.x1 - ROOM.x0, ROOM.y1 - ROOM.y0);
-  for (const wx of [-260, 0, 260]) {
-    g.fillStyle = 'rgba(157,192,242,0.24)';
-    g.fillRect(wx - 60, ROOM.y0 - 12, 120, 5);
+  for (const wx of [-200, 0, 200]) {
+    g.fillStyle = 'rgba(157,192,242,0.12)';
+    g.fillRect(wx - 42, ROOM.y0 - 8, 84, 3);
   }
 }
 
-/** A rug under an instrument's corner, with a lamp that brightens at each milestone. */
-function station(g: CanvasRenderingContext2D, area: Rect, ms: number, ppc: number, flash: number): void {
+/**
+ * A rug (or rack) under an instrument's objects, sized to what is there, with a lamp that
+ * brightens at each milestone.
+ */
+function station(g: CanvasRenderingContext2D, box: Rect, ms: number, ppc: number, flash: number): void {
+  const pad = 6;
+  const x0 = box.x0 - pad;
+  const y0 = box.y0 - pad;
+  const w = box.x1 - box.x0 + pad * 2;
+  const h = box.y1 - box.y0 + pad * 2;
   g.beginPath();
-  g.roundRect(area.x0 - 8, area.y0 - 8, area.x1 - area.x0 + 16, area.y1 - area.y0 + 16, 12);
+  g.roundRect(x0, y0, w, h, 8);
   g.fillStyle = 'rgba(22,30,46,0.86)';
   g.fill();
   g.strokeStyle = 'rgba(255,255,255,0.05)';
   g.lineWidth = 1 / ppc;
   g.stroke();
-  const mx = (area.x0 + area.x1) / 2;
-  const my = (area.y0 + area.y1) / 2;
-  const rr = Math.max(area.x1 - area.x0, area.y1 - area.y0) * 0.75;
+  const mx = x0 + w / 2;
+  const my = y0 + h / 2;
+  const rr = Math.max(w, h) * 0.8;
   const a = Math.min(0.22, 0.035 + 0.035 * ms) + 0.25 * flash;
   const gl = g.createRadialGradient(mx, my, 0, mx, my, rr);
   gl.addColorStop(0, `rgba(255,214,150,${a})`);
   gl.addColorStop(1, 'rgba(255,214,150,0)');
   g.fillStyle = gl;
   g.fillRect(mx - rr, my - rr, rr * 2, rr * 2);
-}
-
-/** A dashed outline where the next instrument will go. */
-function promised(g: CanvasRenderingContext2D, area: Rect, ppc: number): void {
-  g.save();
-  g.setLineDash([6 / ppc, 7 / ppc]);
-  g.strokeStyle = 'rgba(255,255,255,0.22)';
-  g.lineWidth = 1.3 / ppc;
-  g.beginPath();
-  g.roundRect(area.x0 - 8, area.y0 - 8, area.x1 - area.x0 + 16, area.y1 - area.y0 + 16, 12);
-  g.stroke();
-  g.restore();
 }
 
 // ---------------------------------------------------------------- the room
@@ -157,93 +153,73 @@ export interface RoomFrame {
   stageProgress: number;
 }
 
-const packs: Partial<Record<VoiceId, { n: number; p: Packing }>> = {};
-function packFor(id: VoiceId, area: Rect, n: number): Packing {
-  const c = packs[id];
-  if (c && c.n === n) return c.p;
-  const cell = CELL[id]!;
-  const p = pack(area, cell[0], cell[1], n);
-  packs[id] = { n, p };
-  return p;
-}
-
 const SPRITE: Partial<Record<VoiceId, Sprite>> = { fork: FORK, glass: GLASS, string: HARP, bowl: BOWL, bell: BELL, pipe: PIPE };
-const SCALE: Partial<Record<VoiceId, number>> = { fork: 1.05, glass: 1.0, string: 1.0, bowl: 1.0, bell: 0.94, pipe: 1.0 };
 
-function areaObjects(g: CanvasRenderingContext2D, f: RoomFrame, id: VoiceId, area: Rect, from: number, n: number): void {
-  if (n <= 0) return;
+/** Each object's size in its cell (fraction of the cell it fills at scale 1). */
+const SCALE: Partial<Record<VoiceId, number>> = { fork: 1.05, glass: 1.0, string: 0.92, bowl: 0.9, bell: 0.88, pipe: 1.0 };
+
+function areaObjects(g: CanvasRenderingContext2D, f: RoomFrame, id: VoiceId, from: number, n: number): void {
+  const l = areaLayout(id, n);
+  if (!l) return;
   const sp = SPRITE[id]!;
-  const count = Math.min(n, AREA_CAP);
-  const p = packFor(id, area, count);
-  const base = (SCALE[id] ?? 1) * p.s;
-  for (let i = 0; i < count; i++) {
-    cellAt(p, area, i, tmp);
+  const base = (SCALE[id] ?? 1) * l.s;
+  for (let i = 0; i < l.n; i++) {
+    areaCell(l, i, tmp);
     const s = base * landing(f.arrivals, id, from + i, f.now);
-    const rot = id === 'bell' ? Math.sin(i * 1.7) * 0.25 : id === 'string' ? 0 : 0;
-    put(g, sp, f.ppc, tmp[0], tmp[1], s, rot);
+    put(g, sp, f.ppc, tmp[0], tmp[1], s, 0);
   }
 }
 
+/** The organ: a case of pipes sized to what is in it, the console under it facing the bench. */
 function organ(g: CanvasRenderingContext2D, f: RoomFrame, n: number): void {
+  const l = areaLayout('pipe', n);
+  if (!l) return;
   const ar = AREAS.organ;
-  // The console faces the bench.
-  g.save();
-  g.shadowColor = 'rgba(0,0,0,0.5)';
-  g.shadowBlur = 10 * f.ppc;
-  g.shadowOffsetY = 4 * f.ppc;
-  g.beginPath();
-  g.roundRect(-50, ar.y1 - 16, 100, 26, 3);
-  g.fillStyle = '#3A2716';
-  g.fill();
-  g.restore();
-  g.fillStyle = '#E9E4DA';
-  g.fillRect(-44, ar.y1, 88, 6);
-  g.fillStyle = '#121212';
-  for (let k = 0; k < 22; k++) {
-    if (k % 7 === 2 || k % 7 === 6) continue;
-    g.fillRect(-44 + k * 4 + 2.6, ar.y1, 2, 3.6);
-  }
-  if (n <= 0) return;
-  // The case, sized to the pipes it holds.
-  const pipes: Rect = { x0: ar.x0 + 6, x1: ar.x1 - 6, y0: ar.y0 + 6, y1: ar.y1 - 22 };
-  const count = Math.min(n, AREA_CAP);
-  const p = packFor('pipe', pipes, count);
+  const box = l.box;
+  const caseR: Rect = { x0: Math.min(box.x0, -38) - 4, x1: Math.max(box.x1, 38) + 4, y0: box.y0 - 4, y1: ar.y1 - 15 };
   g.save();
   g.shadowColor = 'rgba(0,0,0,0.5)';
   g.shadowBlur = 14 * f.ppc;
   g.shadowOffsetY = 5 * f.ppc;
   g.beginPath();
-  g.roundRect(ar.x0, ar.y0, ar.x1 - ar.x0, Math.min(ar.y1 - ar.y0 - 18, p.rows * p.ch + 12), 4);
+  g.roundRect(caseR.x0, caseR.y0, caseR.x1 - caseR.x0, caseR.y1 - caseR.y0, 3);
   g.fillStyle = '#2B1D12';
   g.fill();
   g.restore();
-  g.strokeStyle = 'rgba(255,220,170,0.12)';
-  g.lineWidth = 0.6;
+  g.strokeStyle = 'rgba(255,220,170,0.14)';
+  g.lineWidth = Math.max(0.4, 1 / f.ppc);
   g.stroke();
-  // Big pipes in the middle of each row, smaller towards the ends.
-  for (let i = 0; i < count; i++) {
-    cellAt(p, pipes, i, tmp);
-    const mid = (pipes.x0 + pipes.x1) / 2;
-    const k = 1 - 0.35 * Math.min(1, Math.abs(tmp[0] - mid) / ((pipes.x1 - pipes.x0) / 2));
-    put(g, PIPE, f.ppc, tmp[0], tmp[1], p.s * k * landing(f.arrivals, 'pipe', i, f.now));
+  // A windchest under each rank of pipes.
+  g.fillStyle = 'rgba(0,0,0,0.35)';
+  for (let r = 0; r < l.rows; r++) g.fillRect(caseR.x0 + 2, box.y0 + (r + 1) * l.ch - 1.2, caseR.x1 - caseR.x0 - 4, 1.4);
+  // Pipes stand on their windchest: tall in the middle of each rank, shorter towards the ends.
+  const mid = (box.x0 + box.x1) / 2;
+  const half = Math.max(1, (box.x1 - box.x0) / 2);
+  for (let i = 0; i < l.n; i++) {
+    areaCell(l, i, tmp);
+    const k = 1 - 0.38 * Math.min(1, Math.abs(tmp[0] - mid) / half);
+    const s = l.s * k * landing(f.arrivals, 'pipe', i, f.now);
+    const bottom = tmp[1] + l.ch / 2 - 1.2;
+    put(g, PIPE, f.ppc, tmp[0], bottom - (PIPE.h * s) / 2, s, 0);
   }
+  put(g, CONSOLE, f.ppc, 0, ar.y1 - 8, 1, 0);
 }
 
 function door(g: CanvasRenderingContext2D, p: number): void {
   const ar = AREAS.door;
   const dx = (ar.x0 + ar.x1) / 2;
-  const gr = g.createLinearGradient(0, ROOM.y1, 0, ROOM.y1 - 150);
+  const gr = g.createLinearGradient(0, ROOM.y1, 0, ROOM.y1 - 100);
   gr.addColorStop(0, `rgba(95,201,185,${0.1 + 0.2 * p})`);
   gr.addColorStop(1, 'rgba(95,201,185,0)');
   g.fillStyle = gr;
   g.beginPath();
-  g.moveTo(dx - 44, ROOM.y1);
-  g.lineTo(dx + 44, ROOM.y1);
-  g.lineTo(dx + 92, ROOM.y1 - 150);
-  g.lineTo(dx - 92, ROOM.y1 - 150);
+  g.moveTo(dx - 34, ROOM.y1);
+  g.lineTo(dx + 34, ROOM.y1);
+  g.lineTo(dx + 70, ROOM.y1 - 100);
+  g.lineTo(dx - 70, ROOM.y1 - 100);
   g.fill();
   g.fillStyle = `rgba(150,235,220,${0.45 + 0.4 * p})`;
-  g.fillRect(dx - 44, ROOM.y1 - 2, 88, 6);
+  g.fillRect(dx - 34, ROOM.y1 - 2, 68, 5);
 }
 
 function bench(g: CanvasRenderingContext2D, f: RoomFrame): void {
@@ -294,7 +270,7 @@ function bench(g: CanvasRenderingContext2D, f: RoomFrame): void {
       const cx = i % FORK_TRAY.cols;
       const cy = Math.floor(i / FORK_TRAY.cols);
       g.beginPath();
-      g.roundRect(FORK_TRAY.x0 + cx * fcw + fcw / 2 - 2.2, FORK_TRAY.y0 + cy * fch + fch / 2 - 8.5, 4.4, 17, 1.8);
+      g.roundRect(FORK_TRAY.x0 + cx * fcw + fcw / 2 - 2.2, FORK_TRAY.y0 + cy * fch + fch / 2 - 9, 4.4, 18, 1.8);
       g.stroke();
     }
     if (revealed(s, 'glass')) {
@@ -315,12 +291,12 @@ function bench(g: CanvasRenderingContext2D, f: RoomFrame): void {
   for (let i = 0; i < ng; i++) {
     const cx = i % GLASS_TRAY.cols;
     const cy = Math.floor(i / GLASS_TRAY.cols);
-    put(g, GLASS, ppc, GLASS_TRAY.x0 + (cx + 0.5) * gcw, GLASS_TRAY.y0 + (cy + 0.5) * gch, 1.15 * landing(f.arrivals, 'glass', i, f.now));
+    put(g, GLASS, ppc, GLASS_TRAY.x0 + (cx + 0.5) * gcw, GLASS_TRAY.y0 + (cy + 0.5) * gch, 1.04 * landing(f.arrivals, 'glass', i, f.now));
   }
   // The bow lies along the front edge.
   g.save();
-  g.translate(-52, 62);
-  g.rotate(-0.04);
+  g.translate(-50, 56);
+  g.rotate(-0.03);
   g.fillStyle = 'rgba(0,0,0,0.4)';
   g.fillRect(1, 2.2, 110, 1.6);
   g.fillStyle = '#4A2A18';
@@ -349,36 +325,47 @@ export function drawRoom(g: CanvasRenderingContext2D, f: RoomFrame): void {
   floor(g, ppc, f.view);
   walls(g, ppc);
 
-  // Corners of the room: open ones get a rug and their objects; the next one a dashed outline.
+  // Corners of the room: a corner appears with its first object, its rug sized to what is there.
   const ms = (id: VoiceId) => milestonesReached(owned(s, id));
   const fl = (id: VoiceId) => clamp(f.flash[id] ?? 0, 0, 1);
-  if (revealed(s, 'string')) station(g, AREAS.harp, ms('string'), ppc, fl('string'));
-  // (the harp's place is still out of frame while it is next: no outline yet)
-  if (revealed(s, 'bowl')) station(g, AREAS.bowl, ms('bowl'), ppc, fl('bowl'));
-  else if (f.next === 'bowl') promised(g, AREAS.bowl, ppc);
-  if (revealed(s, 'bell')) station(g, AREAS.bell, ms('bell'), ppc, fl('bell'));
-  else if (f.next === 'bell') promised(g, AREAS.bell, ppc);
-  if (wallInUse(s, 'fork')) station(g, AREAS.forkWall, ms('fork'), ppc, fl('fork'));
-  if (wallInUse(s, 'glass')) station(g, AREAS.glassWall, ms('glass'), ppc, fl('glass'));
-  if (!revealed(s, 'pipe') && f.next === 'pipe') promised(g, AREAS.organ, ppc);
-
-  if (wallInUse(s, 'fork')) areaObjects(g, f, 'fork', AREAS.forkWall, FORKS_ON_BENCH, owned(s, 'fork') - FORKS_ON_BENCH);
-  if (wallInUse(s, 'glass')) areaObjects(g, f, 'glass', AREAS.glassWall, GLASSES_ON_BENCH, owned(s, 'glass') - GLASSES_ON_BENCH);
-  if (revealed(s, 'string')) areaObjects(g, f, 'string', AREAS.harp, 0, owned(s, 'string'));
-  if (revealed(s, 'bowl')) areaObjects(g, f, 'bowl', AREAS.bowl, 0, owned(s, 'bowl'));
-  if (revealed(s, 'bell')) areaObjects(g, f, 'bell', AREAS.bell, 0, owned(s, 'bell'));
-  if (revealed(s, 'pipe')) organ(g, f, owned(s, 'pipe'));
-  if (revealed(s, 'bell')) door(g, f.stageProgress);
+  for (const id of ['string', 'bowl', 'bell', 'fork', 'glass'] as VoiceId[]) {
+    const box = contentRect(s, id);
+    if (box) station(g, box, ms(id), ppc, fl(id));
+  }
+  if (inArea(s, 'fork') > 0) areaObjects(g, f, 'fork', FORKS_ON_BENCH, inArea(s, 'fork'));
+  if (inArea(s, 'glass') > 0) areaObjects(g, f, 'glass', GLASSES_ON_BENCH, inArea(s, 'glass'));
+  areaObjects(g, f, 'string', 0, owned(s, 'string'));
+  areaObjects(g, f, 'bowl', 0, owned(s, 'bowl'));
+  areaObjects(g, f, 'bell', 0, owned(s, 'bell'));
+  if (owned(s, 'pipe') > 0) {
+    organ(g, f, owned(s, 'pipe'));
+    // The organ's lamp brightens with its milestones too.
+    const box = contentRect(s, 'pipe');
+    if (box && (ms('pipe') > 0 || fl('pipe') > 0)) {
+      const mx = (box.x0 + box.x1) / 2;
+      const my = (box.y0 + box.y1) / 2;
+      const rr = Math.max(box.x1 - box.x0, box.y1 - box.y0) * 0.8;
+      const a = Math.min(0.18, 0.03 * ms('pipe')) + 0.25 * fl('pipe');
+      const gl = g.createRadialGradient(mx, my, 0, mx, my, rr);
+      gl.addColorStop(0, `rgba(255,214,150,${a})`);
+      gl.addColorStop(1, 'rgba(255,214,150,0)');
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = gl;
+      g.fillRect(mx - rr, my - rr, rr * 2, rr * 2);
+      g.globalCompositeOperation = 'source-over';
+    }
+  }
+  if (owned(s, 'bell') > 0) door(g, f.stageProgress);
 
   bench(g, f);
 
   // The lamp over the bench.
   g.globalCompositeOperation = 'lighter';
-  const lg = g.createRadialGradient(10, -6, 0, 10, -6, 180);
+  const lg = g.createRadialGradient(8, -6, 0, 8, -6, 160);
   lg.addColorStop(0, 'rgba(255,214,160,0.09)');
   lg.addColorStop(1, 'rgba(255,214,160,0)');
   g.fillStyle = lg;
-  g.fillRect(-190, -190, 380, 380);
+  g.fillRect(-170, -170, 340, 340);
   g.globalCompositeOperation = 'source-over';
 }
 
@@ -398,13 +385,8 @@ export function slotOf(s: GameState, id: VoiceId, i: number, out: [number, numbe
     out[1] = GLASS_TRAY.y0 + (Math.floor(i / GLASS_TRAY.cols) + 0.5) * ch;
     return out;
   }
-  const areaKey = id === 'fork' ? 'forkWall' : id === 'glass' ? 'glassWall' : id === 'string' ? 'harp' : id === 'pipe' ? 'organ' : id === 'bell' ? 'bell' : id === 'bowl' ? 'bowl' : null;
-  if (!areaKey) return null;
-  const area = AREAS[areaKey];
   const from = id === 'fork' ? FORKS_ON_BENCH : id === 'glass' ? GLASSES_ON_BENCH : 0;
-  const n = Math.min(AREA_CAP, owned(s, id) - from);
-  if (n <= 0) return null;
-  const cell = CELL[id]!;
-  const p = pack(area, cell[0], cell[1], n);
-  return cellAt(p, area, Math.min(n - 1, i - from), out);
+  const l = areaLayout(id, inArea(s, id));
+  if (!l) return null;
+  return areaCell(l, Math.max(0, Math.min(l.n - 1, i - from)), out);
 }

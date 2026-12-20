@@ -6,7 +6,7 @@
   import { game, type BuyAmountUI } from '../game.svelte';
   import { frameRates } from '../loop';
   import { press } from '../motion/actions';
-  import { STAGES, countStr, short } from '../copy';
+  import { STAGES, countStr, shortWords } from '../copy';
   import Icon from '../Icon.svelte';
   import Seg from '../Seg.svelte';
   import Toggle from '../Toggle.svelte';
@@ -115,7 +115,7 @@
   {#each folds as f (f.m)}
     <button class="fold" type="button" aria-expanded={!!open[f.m]} onclick={() => (open[f.m] = !open[f.m])} use:press={{ scale: 0.98 }}>
       <span class="fold-t">{STAGES[f.m].name} instruments</span>
-      <span class="fold-s num">{countStr(f.owned)} owned · {short(f.rate)} / sec</span>
+      <span class="fold-s num">{countStr(f.owned)} owned · {shortWords(f.rate)} / sec</span>
       <span class="chev" class:open={open[f.m]}><Icon name="chevron" size={18} stroke={2.6} /></span>
     </button>
     {#if open[f.m]}

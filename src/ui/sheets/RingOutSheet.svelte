@@ -47,5 +47,5 @@
 </div>
 <div class="sh-actions">
   <button class="btn btn-grey" type="button" onclick={() => game.closeSheet()} use:press={{ scale: 0.97 }}>Not yet</button>
-  <button class="btn btn-gem wide" type="button" onclick={confirm} use:press={{ scale: 0.97 }}>Start over</button>
+  <button class="btn btn-green wide" type="button" onclick={confirm} use:press={{ scale: 0.97 }}>Start over</button>
 </div>

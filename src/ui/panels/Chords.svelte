@@ -11,6 +11,19 @@
   import Icon from '../Icon.svelte';
   import Toggle from '../Toggle.svelte';
 
+  /** The notes sounding, one chip per piano key (two tunings can share a key). */
+  const keys = $derived.by(() => {
+    const seen = new Set<string>();
+    const out: { name: string; color: string }[] = [];
+    for (const r of view.notes) {
+      const name = noteName(r);
+      if (seen.has(name)) continue;
+      seen.add(name);
+      out.push({ name, color: noteColor(r) });
+    }
+    return out;
+  });
+
   const view = $derived.by(() => {
     game.v;
     const s = game.s;
@@ -30,6 +43,11 @@
     rows.sort((a, b) => order[a.state] - order[b.state] || Number(b.found) - Number(a.found));
     // The biggest chord sounding names what is playing ("Octave" hides inside most chords).
     const playing = rows.filter((r) => r.state === 'playing').sort((a, b) => b.need - a.need || b.heldBonus - a.heldBonus);
+    // The chord that names what is playing goes first; the smaller chords inside it follow.
+    if (playing[0]) {
+      const i = rows.indexOf(playing[0]);
+      if (i > 0) rows.unshift(...rows.splice(i, 1));
+    }
     const found = cv.chords.filter((c) => c.found).length;
     const autoOwned = G.getMods(s).autos.has('tune');
     return {
@@ -108,8 +126,8 @@
       <div class="bonus num" title="Harmony bonus">{times(view.bonus)}</div>
     </div>
     <div class="chips">
-      {#each view.notes as r (r)}
-        <span class="chip" style="background:{noteColor(r)}">{noteName(r)}</span>
+      {#each keys as k (k.name)}
+        <span class="chip"><i class="dot" style="background:{k.color}"></i>{k.name}</span>
       {/each}
     </div>
     <div class="now-foot">
@@ -145,8 +163,10 @@
             {/if}
           </span>
         </span>
-        {#if c.state === 'playing'}
+        {#if c.state === 'playing' && c.id === view.playing[0]?.id}
           <span class="pill on"><Icon name="soundOn" size={16} stroke={2.4} /> Playing</span>
+        {:else if c.state === 'playing'}
+          <span class="pill inc" title="These notes are part of the chord you are playing">Included</span>
         {:else if c.state === 'play'}
           <button class="pill go" type="button" onclick={() => play(c.id)} use:press={{ scale: 0.95 }} aria-label="Play {chordName(c.id)}">
             <Icon name="play" size={16} stroke={2.6} /> Play
@@ -219,16 +239,25 @@
     margin-top: 12px;
   }
   .chip {
-    min-width: 36px;
-    height: 36px;
-    padding: 0 8px;
-    display: grid;
-    place-items: center;
+    min-width: 44px;
+    height: 34px;
+    padding: 0 11px 0 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
     border-radius: 10px;
-    color: #10141d;
-    font-weight: 650;
+    background: var(--card-3);
+    color: var(--label);
+    font-weight: 600;
     font-size: 14px;
-    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.4);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.08);
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
   }
   .now-foot {
     display: flex;
@@ -353,8 +382,14 @@
     justify-content: center;
   }
   .pill.on {
-    background: rgb(255 255 255 / 0.06);
-    color: var(--text-2);
+    background: rgb(242 196 109 / 0.14);
+    color: var(--accent);
+  }
+  .pill.inc {
+    background: none;
+    color: var(--label-3);
+    font-weight: 550;
+    padding: 0 4px;
   }
   :global(.is-phone) .now-foot {
     flex-wrap: wrap;

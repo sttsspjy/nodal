@@ -16,9 +16,9 @@ import * as G from '../../game';
 import { game } from '../game.svelte';
 import { onFrame, type FrameInfo } from '../loop';
 import { isReduced } from '../motion/reduced';
-import { instrumentName, countStr, unlockText } from '../copy';
+import { instrumentName, countStr } from '../copy';
 import {
-  viewFor, viewBounds, plateFor, owned, revealed, wallInUse, WORKSHOP, EARTH_VOICES, AREAS, AREA_OF, FORK_TRAY, GLASS_TRAY,
+  viewFor, viewBounds, plateFor, owned, revealed, contentRect, WORKSHOP, EARTH_VOICES, AREAS, BENCH, FORK_TRAY, GLASS_TRAY,
   EARTH_R, SUN_R, skyDiscRadius, type View, type Rect,
 } from './layout';
 import { drawRoom, POP_S, type Arrivals } from './room';
@@ -197,10 +197,11 @@ export class World {
     // On a narrow screen the globe matters more than the ring around it: let the ring run off
     // the sides.
     if (this.view === 'earth' && this.slot.w < 600) b = { x0: b.x0 * 0.74, x1: b.x1 * 0.74, y0: b.y0 * 0.9, y1: b.y1 * 0.9 };
-    // Leave room for the auto-play chip at the top and the "Hold" prompt at the bottom.
-    const top = this.view === 'room' ? 30 : 6;
+    // Leave room for the "Hold" prompt at the bottom. In the workshop it sits in the empty
+    // middle of the bottom row once that row is open, so the room can use the full height.
+    const top = this.view === 'room' ? 10 : 6;
     // On Earth the mics replace the "Hold" prompt.
-    const bottom = this.view === 'earth' ? 12 : 44;
+    const bottom = this.view === 'earth' ? 12 : this.view === 'room' && b.y1 > BENCH.y1 + 20 ? 6 : 44;
     const h = Math.max(40, this.slot.h - top - bottom);
     const k = Math.min(this.slot.w / (b.x1 - b.x0), h / (b.y1 - b.y0));
     return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 - (top - bottom) / (2 * k), k };
@@ -804,27 +805,30 @@ export class World {
       if (this.view === 'room') {
         const near = c.k > 2.4;
         const sl = this.slot;
-        const at = (key: string, id: G.VoiceId, r: { x0: number; y0: number }, value: string, tone: '' | 'dim' = '') => {
-          this.toScreen(c, r.x0, r.y0, p);
-          // A place that is not in the frame yet gets no label (it would be pinned to the edge).
-          if (tone === 'dim' && (p[0] < sl.x - 10 || p[0] > sl.x + sl.w - 40 || p[1] < sl.y - 10 || p[1] > sl.y + sl.h)) return;
-          this.label(key, name(id), value, p[0], p[1] - 30, tone);
+        const at = (key: string, id: G.VoiceId, r: Rect, value: string, below = false) => {
+          // Labels sit above a corner's objects; in the bottom row they sit under them, so they
+          // never cover the bench and the plate.
+          // The label sits on the edge of the corner's rug, like a name plate.
+          this.toScreen(c, r.x0 - 6, below ? r.y1 + 6 : r.y0 - 6, p);
+          if (p[0] < sl.x - 40 || p[0] > sl.x + sl.w || p[1] < sl.y - 40 || p[1] > sl.y + sl.h + 30) return;
+          this.label(key, name(id), value, p[0] + 8, p[1] - 12);
         };
+        const trayRect = (t: { x0: number; x1: number; y0: number; y1: number }): Rect => ({ x0: t.x0, x1: t.x1, y0: t.y0, y1: t.y1 });
         // Forks and glasses: on the bench when close, on the wall racks once they spill over.
-        if (near || !wallInUse(s, 'fork')) at('fork', 'fork', FORK_TRAY, countStr(owned(s, 'fork')));
-        else at('fork', 'fork', AREAS.forkWall, countStr(owned(s, 'fork')));
+        const fw = contentRect(s, 'fork');
+        if (near || !fw) at('fork', 'fork', trayRect(FORK_TRAY), countStr(owned(s, 'fork')));
+        else at('fork', 'fork', fw, countStr(owned(s, 'fork')));
         if (revealed(s, 'glass')) {
-          if (near || !wallInUse(s, 'glass')) at('glass', 'glass', GLASS_TRAY, countStr(owned(s, 'glass')));
-          else at('glass', 'glass', AREAS.glassWall, countStr(owned(s, 'glass')));
-        } else if (near) {
-          at('glass', 'glass', GLASS_TRAY, unlockText('glass'), 'dim');
+          const gw = contentRect(s, 'glass');
+          if (near || !gw) at('glass', 'glass', trayRect(GLASS_TRAY), countStr(owned(s, 'glass')));
+          else at('glass', 'glass', gw, countStr(owned(s, 'glass')));
         }
+        // The other instruments: a label once their corner holds something.
         for (const id of ['string', 'bowl', 'pipe', 'bell'] as G.VoiceId[]) {
-          const area = AREAS[AREA_OF[id]!];
-          if (revealed(s, id)) at(id, id, { x0: area.x0, y0: area.y0 - 8 }, countStr(owned(s, id)));
-          else if (nextWorkshopVoice(s) === id) at(id, id, { x0: area.x0, y0: area.y0 - 8 }, unlockText(id), 'dim');
+          const r = contentRect(s, id);
+          if (r) at(id, id, r, countStr(owned(s, id)), id === 'bowl');
         }
-        if (revealed(s, 'bell')) {
+        if (owned(s, 'bell') > 0) {
           const ar = AREAS.door;
           this.toScreen(c, (ar.x0 + ar.x1) / 2, ar.y1, p);
           const pr = this.stageProgress(s);
@@ -834,18 +838,18 @@ export class World {
         let n = 0;
         for (const id of WORKSHOP) n += owned(s, id);
         this.toScreen(c, EARTH_R * 1.3 * Math.cos(-0.5), EARTH_R * 1.3 * Math.sin(-0.5) * 0.3, p);
-        if (n > 0) this.label('ring', 'Workshop', countStr(n), p[0] + 12, p[1] - 13);
+        if (n > 0) this.label('ring', 'Workshop instruments', countStr(n), p[0] + 12, p[1] - 13);
         // The list of Earth instruments down the left side, where there is room for it.
         if (this.slot.w >= 560) {
           let k = 0;
           for (const id of EARTH_VOICES) {
-            if (!revealed(s, id)) continue;
+            if (!revealed(s, id) || owned(s, id) <= 0) continue;
             this.label(`e-${id}`, name(id), countStr(owned(s, id)), this.slot.x + 8, this.slot.y + 44 + k * 32, 'earth');
             k++;
           }
         }
         this.toScreen(c, 0, -0.27 * EARTH_R, p);
-        this.label('pin', 'Workshop', '', p[0] + 12, p[1] - 13);
+        this.label('pin', 'Your workshop', '', p[0] + 12, p[1] - 13);
       } else {
         this.toScreen(c, SUN_R * 0.75, SUN_R * 0.75, p);
         if (revealed(s, 'sun')) this.label('sun', name('sun'), countStr(owned(s, 'sun')), p[0] + 8, p[1]);
@@ -854,7 +858,7 @@ export class World {
         if (n > 0) {
           const R = skyDiscRadius(s);
           this.toScreen(c, -R * 0.62, -R * 0.42 * 0.62, p);
-          this.label('disc', 'Workshop and Earth', countStr(n), p[0], p[1], '', 'center');
+          this.label('disc', 'Your instruments', countStr(n), p[0], p[1], '', 'center');
         }
         const [bx, by] = blackHoleAt(s);
         this.toScreen(c, bx, by, p);
