@@ -131,6 +131,12 @@
   .cards.solo {
     grid-template-columns: 1fr;
   }
+  /* A narrow play column (small laptop windows): one card per row, so titles and prices never collide. */
+  @media (min-width: 761px) and (max-width: 940px) {
+    :global(html:not(.is-phone)) .cards {
+      grid-template-columns: 1fr;
+    }
+  }
   .slot {
     display: grid;
     min-width: 0;

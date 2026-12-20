@@ -266,15 +266,17 @@
     text-transform: none;
   }
   .sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 6px;
     font-size: 12.5px;
     color: var(--label-2);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
   .ms {
-    margin-left: 6px;
     padding: 1px 6px;
     border-radius: 6px;
     background: rgb(242 196 109 / 0.14);

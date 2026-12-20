@@ -25,8 +25,9 @@
   import Depth from '../panels/Depth.svelte';
   import { visibleTabs, tabHasNew, TAB_FEATURE_KEYS, type TabDef } from './tabs';
 
-  // ---- Phone or desktop: one breakpoint.
-  const mq = typeof matchMedia !== 'undefined' ? matchMedia('(max-width: 760px)') : null;
+  // ---- Phone or desktop. Portrait tablets (up to 1100 px wide) use the phone's stacked layout:
+  // side by side, the play area would be too narrow for the world and the cards.
+  const mq = typeof matchMedia !== 'undefined' ? matchMedia('(max-width: 760px), (max-width: 1100px) and (orientation: portrait)') : null;
   game.ui.phone = !!mq?.matches;
   onMount(() => {
     const on = () => (game.ui.phone = !!mq?.matches);
