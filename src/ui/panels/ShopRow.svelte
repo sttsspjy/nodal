@@ -217,11 +217,15 @@
   }
   .quiet {
     font-size: 13px;
+    line-height: 1.35;
     color: var(--label-3);
     font-weight: 500;
-    white-space: nowrap;
+    /* Long unlock hints wrap to a second line instead of being cut. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
   .quiet b {
     color: var(--label-2);

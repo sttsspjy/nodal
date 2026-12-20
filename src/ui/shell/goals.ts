@@ -129,7 +129,8 @@ export function bonusCard(s: G.GameState): BonusCard {
     return card({
       kind: 'previewDepth',
       title: 'Go deeper',
-      sub: `Depth ${d.depth + 1} at ${shortWords(d.nextThreshold)} ${NOTES}${roundWord(s)}`,
+      // No " this round" here: with spelled-out numbers it no longer fits; the Depth tab says it.
+      sub: `Depth ${d.depth + 1} at ${shortWords(d.nextThreshold)} ${NOTES}`,
       subShort: `Depth ${d.depth + 1} at ${short(d.nextThreshold)}`,
       button: '',
       progress: d.progress,
