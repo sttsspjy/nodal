@@ -63,7 +63,7 @@
       <span class="body">
         <span class="t">New pattern</span>
         {#if wide}
-          <span class="s">{`All notes ${times(mode.perMode)}${mode.auto ? ' · Auto' : ''}`}</span>
+          <span class="s">{`All notes ${times(mode.perMode)}`}</span>
         {:else}
           <span class="price num" class:on={mode.canBuy}>
             <Icon name="note" size={14} stroke={2.6} />
@@ -77,7 +77,7 @@
           {short(mode.nextCost)}
         </span>
         {#if !mode.canBuy && mode.wait !== null && mode.wait < 86400}
-          <span class="wait num">in {timeStr(mode.wait)}</span>
+          <span class="wait num">{mode.auto ? 'Auto-buy in' : 'in'} {timeStr(mode.wait)}</span>
         {/if}
       {/if}
     </button>
