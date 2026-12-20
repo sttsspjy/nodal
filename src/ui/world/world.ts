@@ -25,7 +25,6 @@ import { drawRoom, POP_S, type Arrivals } from './room';
 import { drawEarthStatic, drawEarthMoving, cities, globe, landVersion, loadLand, type EarthFrame } from './earth';
 import { drawSkyStatic, drawSkyMoving, milkyWay, bandAlpha, blackHoleAt, earthPos, type SkyFrame } from './sky';
 import { Lights, FLOATS, type LightsView } from './lights';
-import { milestonesReached } from './milestones';
 import { clamp, hash, lerp, rng, smooth, TAU, hex, mix, type RGB } from './math';
 
 export interface WorldEls {
@@ -47,6 +46,15 @@ interface Cam {
 }
 
 const MIN_HIT = 200;
+/** Run work when the browser is idle (or soon, where idle callbacks are missing). */
+function idle(fn: () => void): void {
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  if (ric) ric(fn, { timeout: 3000 });
+  else setTimeout(fn, 500);
+}
+
+/** Star colours by alpha in 1/32 steps (no string building per star). */
+const STAR_STYLES = Array.from({ length: 33 }, (_, q) => `rgba(226,234,248,${(q / 32).toFixed(3)})`);
 const SCENE_DPR = 2;
 const LIGHTS_DPR = 1.5;
 
@@ -309,10 +317,16 @@ export class World {
     if (!this.prewarmed && (s.movement >= 2 || s.voices.bell.revealed)) {
       this.prewarmed = true;
       loadLand();
+      // The next stage's pattern list (Bessel zeros, ~110 ms) is memoised by the engine:
+      // build it now, at idle, so the move to the Earth does not stall on the click.
+      if (s.movement === 1) idle(() => G.figureList('circle'));
     }
     if (this.landV !== landVersion()) {
       this.landV = landVersion();
       this.baseDirty = true;
+      // Build the globe texture (~50 ms) while the player is still in the workshop, so the
+      // move to the Earth does not stall on its first frame.
+      if (this.prewarmed && this.view === 'room' && this.landV > 0) idle(() => globe());
     }
     for (const id in this.flash) {
       const k = id as G.VoiceId;
@@ -362,6 +376,9 @@ export class World {
     // Transition progress.
     let tw = 1;
     if (this.trans) {
+      // A long frame (the stage change builds sounds and the new plate) pauses the zoom instead
+      // of letting it jump.
+      if (f.dt > 0.05) this.trans.t0 += f.dt - 1 / 60;
       tw = clamp((now - this.trans.t0) / 2.8, 0, 1);
       this.baseDirty = true;
       this.labelsDirty = true;
@@ -485,10 +502,14 @@ export class World {
     const W = this.vw * d;
     const H = this.vh * d;
     const n = Math.min(900, count);
+    let last = -1;
     for (let i = 0; i < n; i++) {
-      const a = this.stars[i * 4 + 3] * alpha;
+      const q = Math.min(32, Math.round(this.stars[i * 4 + 3] * alpha * 32));
+      if (q !== last) {
+        g.fillStyle = STAR_STYLES[q];
+        last = q;
+      }
       const sz = this.stars[i * 4 + 2] * d;
-      g.fillStyle = `rgba(226,234,248,${a.toFixed(3)})`;
       g.fillRect(this.stars[i * 4] * W, this.stars[i * 4 + 1] * H, sz, sz);
     }
   }
@@ -848,9 +869,3 @@ export function nextWorkshopVoice(s: G.GameState): G.VoiceId | null {
   return null;
 }
 
-// Keep the globe texture warm once the Earth is near (it takes ~50 ms to build).
-export function prewarm(s: G.GameState): void {
-  if (s.movement >= 2 || s.voices.bell.revealed) globe();
-}
-
-void milestonesReached;
