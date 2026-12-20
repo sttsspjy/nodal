@@ -919,14 +919,17 @@ export class World {
         w = el.offsetWidth || 80;
         el.dataset.w = String(w);
       }
-      const x0 = Math.min(Math.max(p.center ? p.x - w / 2 : p.x, 8), this.vw - 8 - w);
+      // Inside the world's column: never under the shop card beside it.
+      const xLo = Math.max(8, this.slot.x - 16);
+      const xHi = Math.min(this.vw - 8, this.slot.x + this.slot.w + 8) - w;
+      const x0 = Math.min(Math.max(p.center ? p.x - w / 2 : p.x, xLo), xHi);
       const y0 = Math.min(Math.max(p.y, this.slot.y - 4), this.vh - 8 - H);
       // Where it belongs, else a step up, down or to the side; hidden if none is free.
       let x = x0;
       let y = y0;
       let hit = true;
       for (let c = 0; c < LABEL_TRIES.length && hit; c++) {
-        x = Math.min(Math.max(x0 + LABEL_TRIES[c][0] * (w * 0.5 + 6), 8), this.vw - 8 - w);
+        x = Math.min(Math.max(x0 + LABEL_TRIES[c][0] * (w * 0.5 + 6), xLo), xHi);
         y = Math.min(Math.max(y0 + LABEL_TRIES[c][1] * (H + 6), this.slot.y - 4), this.vh - 8 - H);
         hit = !p.onPlate && this.overPlate(x, y, w, H);
         for (let i = 0; !hit && i < kept.length; i += 4) {

@@ -37,8 +37,10 @@
     return t < 86400 ? `in ${timeStr(t)}` : null;
   });
   const sub = $derived.by(() => {
-    if (view.owned <= 0) return `Makes ${shortWords(view.unitRate)} / sec each`;
-    return `${shortWords(view.rate)} / sec`;
+    // A narrow card may break the line only before "/ sec": the amount and its word stay together.
+    const nb = (x: number) => shortWords(x).replace(/ /g, '\u00a0');
+    if (view.owned <= 0) return `Makes ${nb(view.unitRate)} /\u00a0sec each`;
+    return `${nb(view.rate)} /\u00a0sec`;
   });
   const milestone = $derived.by(() => {
     if (view.nextMilestone === null || view.owned <= 0) return null;
@@ -152,7 +154,7 @@
         {#if isNew}<span class="new">New</span>{/if}
       </span>
       <span class="sub num">
-        {sub}
+        <span class="rate">{sub}</span>
         {#if milestone}<span class="ms" title="{countStr(milestone.at)} owned: each makes ×{milestone.step}">×{milestone.step} at {countStr(milestone.at)}</span>{/if}
       </span>
     </span>
@@ -271,10 +273,17 @@
     align-items: center;
     gap: 3px 6px;
     font-size: 12.5px;
+    line-height: 1.3;
     color: var(--label-2);
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
     overflow: hidden;
+  }
+  /* A long rate ("6.61 sextillion / sec") wraps in a narrow card instead of being cut. */
+  .rate {
+    min-width: 0;
+  }
+  .ms {
+    white-space: nowrap;
   }
   .ms {
     padding: 1px 6px;
