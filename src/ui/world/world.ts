@@ -184,9 +184,13 @@ export class World {
 
   /** The camera that frames a view's bounds in the slot. */
   private fit(b: Rect): Cam {
+    // On a narrow screen the globe matters more than the ring around it: let the ring run off
+    // the sides.
+    if (this.view === 'earth' && this.slot.w < 600) b = { x0: b.x0 * 0.74, x1: b.x1 * 0.74, y0: b.y0 * 0.9, y1: b.y1 * 0.9 };
     // Leave room for the auto-play chip at the top and the "Hold" prompt at the bottom.
     const top = this.view === 'room' ? 30 : 6;
-    const bottom = 44;
+    // On Earth the mics replace the "Hold" prompt.
+    const bottom = this.view === 'earth' ? 12 : 44;
     const h = Math.max(40, this.slot.h - top - bottom);
     const k = Math.min(this.slot.w / (b.x1 - b.x0), h / (b.y1 - b.y0));
     return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 - (top - bottom) / (2 * k), k };
@@ -758,8 +762,11 @@ export class World {
       const name = (id: G.VoiceId) => instrumentName(id);
       if (this.view === 'room') {
         const near = c.k > 2.4;
+        const sl = this.slot;
         const at = (key: string, id: G.VoiceId, r: { x0: number; y0: number }, value: string, tone: '' | 'dim' = '') => {
           this.toScreen(c, r.x0, r.y0, p);
+          // A place that is not in the frame yet gets no label (it would be pinned to the edge).
+          if (tone === 'dim' && (p[0] < sl.x - 10 || p[0] > sl.x + sl.w - 40 || p[1] < sl.y - 10 || p[1] > sl.y + sl.h)) return;
           this.label(key, name(id), value, p[0], p[1] - 30, tone);
         };
         // Forks and glasses: on the bench when close, on the wall racks once they spill over.
@@ -783,19 +790,21 @@ export class World {
           this.label('door', 'Stage 2: Earth', pr >= 1 ? 'Ready' : `${Math.floor(pr * 100)}%`, p[0], p[1] - 34, 'earth', 'center');
         }
       } else if (this.view === 'earth') {
-        this.toScreen(c, 0, -0.27 * EARTH_R, p);
-        this.label('pin', 'Workshop', '', p[0] + 12, p[1] - 13);
         let n = 0;
         for (const id of WORKSHOP) n += owned(s, id);
         this.toScreen(c, EARTH_R * 1.3 * Math.cos(-0.5), EARTH_R * 1.3 * Math.sin(-0.5) * 0.3, p);
         if (n > 0) this.label('ring', 'Workshop', countStr(n), p[0] + 12, p[1] - 13);
-        let k = 0;
-        for (const id of EARTH_VOICES) {
-          if (!revealed(s, id)) continue;
-          const left = this.slot.x + 8;
-          this.label(`e-${id}`, name(id), countStr(owned(s, id)), left, this.slot.y + 8 + k * 36, 'earth');
-          k++;
+        // The list of Earth instruments down the left side, where there is room for it.
+        if (this.slot.w >= 560) {
+          let k = 0;
+          for (const id of EARTH_VOICES) {
+            if (!revealed(s, id)) continue;
+            this.label(`e-${id}`, name(id), countStr(owned(s, id)), this.slot.x + 8, this.slot.y + 44 + k * 32, 'earth');
+            k++;
+          }
         }
+        this.toScreen(c, 0, -0.27 * EARTH_R, p);
+        this.label('pin', 'Workshop', '', p[0] + 12, p[1] - 13);
       } else {
         this.toScreen(c, SUN_R * 0.75, SUN_R * 0.75, p);
         if (revealed(s, 'sun')) this.label('sun', name('sun'), countStr(owned(s, 'sun')), p[0] + 8, p[1]);

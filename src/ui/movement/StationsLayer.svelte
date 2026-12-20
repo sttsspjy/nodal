@@ -476,6 +476,7 @@
         <button
           type="button"
           class="mk"
+          data-avoid
           class:is-poor={poor}
           class:is-big={big}
           class:is-lifted={drag?.i === i}
