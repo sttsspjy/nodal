@@ -146,7 +146,7 @@
       </span>
       <span class="sub num">
         {sub}
-        {#if milestone}<span class="ms">{countStr(milestone.at)} owned: ×{milestone.step}</span>{/if}
+        {#if milestone}<span class="ms" title="{countStr(milestone.at)} owned: each makes ×{milestone.step}">×{milestone.step} at {countStr(milestone.at)}</span>{/if}
       </span>
     </span>
     <span class="owned num" aria-hidden="true" bind:this={ownedEl}>{countStr(view.owned)}</span>

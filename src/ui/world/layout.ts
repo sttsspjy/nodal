@@ -105,7 +105,8 @@ export function openAreas(s: GameState): (keyof typeof AREAS)[] {
  * once the glass arrives, then every open area.
  */
 export function roomBounds(s: GameState): Rect {
-  let r: Rect = revealed(s, 'glass') ? { ...BENCH } : { x0: BENCH.x0, x1: PLATE.size / 2 + 12, y0: BENCH.y0, y1: BENCH.y1 };
+  // The whole bench from the start (the glass tray waits there, labelled), then the room.
+  let r: Rect = { ...BENCH };
   for (const a of openAreas(s)) r = union(r, AREAS[a]);
   // Once the room has opened, the camera also shows where the next instrument will go.
   if (revealed(s, 'string')) {

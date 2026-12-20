@@ -103,7 +103,7 @@ export function drawSkyMoving(g: CanvasRenderingContext2D, f: SkyFrame, time: nu
   const Rs = SUN_R;
   const px = f.px;
   streamer ??= beam('255,196,130');
-  pulsarBeam ??= beam('200,225,255', 128, 12);
+  pulsarBeam ??= beam('214,226,245', 128, 12);
   star ??= glowDot('235,244,255');
   // One streamer in the corona per Sun you own.
   const nsun = Math.min(180, owned(f.s, 'sun'));
@@ -132,17 +132,22 @@ export function drawSkyMoving(g: CanvasRenderingContext2D, f: SkyFrame, time: nu
     const y = Math.sin(a) * R * d * 0.42;
     const age = f.bornPulsar && i < f.bornPulsar.length ? (f.now - f.bornPulsar[i]) / 1.0 : 9;
     const s = pop(age);
-    const ba = time * (1.2 + hash(i) * 1.5) + i;
-    const L = 70 * px * s;
-    const bw = 10 * px;
-    g.save();
-    g.translate(x, y);
-    g.rotate(ba);
-    g.drawImage(pulsarBeam as CanvasImageSource, 0, -bw / 2, L, bw);
-    g.rotate(Math.PI);
-    g.drawImage(pulsarBeam as CanvasImageSource, 0, -bw / 2, L, bw);
-    g.restore();
-    const ds = 9 * px * (1 + (age < 1 ? 1.5 * (1 - age) : 0));
+    // The first two dozen sweep a beam; the rest are bright points (a sky full of beams is noise).
+    if (i < 24) {
+      const ba = time * (1.2 + hash(i) * 1.5) + i;
+      const L = (np > 12 ? 40 : 56) * px * s;
+      const bw = 6 * px;
+      g.globalAlpha = 0.5 + (age < 1 ? 0.5 * (1 - age) : 0);
+      g.save();
+      g.translate(x, y);
+      g.rotate(ba);
+      g.drawImage(pulsarBeam as CanvasImageSource, 0, -bw / 2, L, bw);
+      g.rotate(Math.PI);
+      g.drawImage(pulsarBeam as CanvasImageSource, 0, -bw / 2, L, bw);
+      g.restore();
+      g.globalAlpha = 1;
+    }
+    const ds = 7 * px * (1 + (age < 1 ? 1.5 * (1 - age) : 0));
     g.drawImage(star as CanvasImageSource, x - ds, y - ds, ds * 2, ds * 2);
   }
   g.globalCompositeOperation = 'source-over';
@@ -152,26 +157,42 @@ export function drawSkyMoving(g: CanvasRenderingContext2D, f: SkyFrame, time: nu
     const k = 1 + Math.min(1, owned(f.s, 'perseus') / 10) * 0.4;
     g.save();
     g.translate(bx, by);
-    g.scale(k * px * 1.4, k * px * 1.4);
-    const lg = g.createRadialGradient(0, 0, 14, 0, 0, 64);
-    lg.addColorStop(0, 'rgba(255,200,140,0.35)');
-    lg.addColorStop(1, 'rgba(255,200,140,0)');
+    g.scale(k * px, k * px);
+    const lg = g.createRadialGradient(0, 0, 12, 0, 0, 54);
+    lg.addColorStop(0, 'rgba(255,196,136,0.22)');
+    lg.addColorStop(1, 'rgba(255,196,136,0)');
     g.fillStyle = lg;
     g.beginPath();
-    g.arc(0, 0, 64, 0, TAU);
+    g.arc(0, 0, 54, 0, TAU);
     g.fill();
+    // The accretion disc: its far half behind the hole, its near half in front, and the far
+    // side bent over the top by the hole's gravity.
+    const tilt = -0.18;
+    const shimmer = 0.85 + 0.15 * Math.sin(time * 1.7);
+    const disc = (from: number, to: number) => {
+      for (const [w, a] of [[7, 0.14], [3, 0.42], [1.1, 0.95]] as const) {
+        g.beginPath();
+        g.ellipse(0, 0, 40, 8, tilt, from, to);
+        g.strokeStyle = `rgba(255,214,160,${a * shimmer})`;
+        g.lineWidth = w;
+        g.stroke();
+      }
+    };
+    g.lineCap = 'round';
+    disc(Math.PI, TAU);
     g.beginPath();
-    g.ellipse(0, 0, 46, 10, -0.3 + time * 0.02, 0, TAU);
-    g.strokeStyle = 'rgba(255,214,160,0.85)';
-    g.lineWidth = 3;
+    g.arc(0, 0, 15.5, Math.PI * 1.08, Math.PI * 1.92);
+    g.strokeStyle = 'rgba(255,226,186,0.5)';
+    g.lineWidth = 2.2;
     g.stroke();
     g.beginPath();
-    g.arc(0, 0, 15, 0, TAU);
+    g.arc(0, 0, 12.5, 0, TAU);
     g.fillStyle = '#000';
     g.fill();
-    g.strokeStyle = 'rgba(255,220,170,0.9)';
-    g.lineWidth = 1.5;
+    g.strokeStyle = 'rgba(255,232,196,0.75)';
+    g.lineWidth = 0.8;
     g.stroke();
+    disc(0, Math.PI);
     g.restore();
   }
   // The Earth on its orbit (in front of the Sun's glow, behind the Sun when it passes).

@@ -287,7 +287,7 @@ function bench(g: CanvasRenderingContext2D, f: RoomFrame): void {
   const gcw = (GLASS_TRAY.x1 - GLASS_TRAY.x0) / GLASS_TRAY.cols;
   const gch = (GLASS_TRAY.y1 - GLASS_TRAY.y0) / GLASS_TRAY.rows;
   // Empty places still to fill, when close enough to see them.
-  if (ppc > 2.2) {
+  if (ppc > 1.1) {
     g.strokeStyle = 'rgba(255,255,255,0.07)';
     g.lineWidth = Math.max(0.3, 1 / ppc);
     for (let i = nf; i < FORKS_ON_BENCH; i++) {
@@ -353,7 +353,7 @@ export function drawRoom(g: CanvasRenderingContext2D, f: RoomFrame): void {
   const ms = (id: VoiceId) => milestonesReached(owned(s, id));
   const fl = (id: VoiceId) => clamp(f.flash[id] ?? 0, 0, 1);
   if (revealed(s, 'string')) station(g, AREAS.harp, ms('string'), ppc, fl('string'));
-  else if (f.next === 'string') promised(g, AREAS.harp, ppc);
+  // (the harp's place is still out of frame while it is next: no outline yet)
   if (revealed(s, 'bowl')) station(g, AREAS.bowl, ms('bowl'), ppc, fl('bowl'));
   else if (f.next === 'bowl') promised(g, AREAS.bowl, ppc);
   if (revealed(s, 'bell')) station(g, AREAS.bell, ms('bell'), ppc, fl('bell'));
