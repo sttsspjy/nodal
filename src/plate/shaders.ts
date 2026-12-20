@@ -530,6 +530,7 @@ uniform vec3 uRidgeC;
 uniform vec3 uGlowC;
 uniform vec3 uClampC;
 uniform float uClampR;        // 0 = no clamp
+uniform float uMetalA;        // opacity of the bare metal (0 = only the sand shows, e.g. over a globe)
 uniform float uEnergy;
 uniform float uTime;
 uniform vec4 uBow;            // xy rim contact (plate), z level
@@ -754,7 +755,7 @@ void main() {
   }
 
   col = mix(back, col, inside);
-  o = vec4(col, mix(backA, 1.0, inside));
+  o = vec4(col, mix(backA, mix(uMetalA, 1.0, alpha), inside));
   }
 
   // ---------- output: gentle shoulder, sRGB, dither

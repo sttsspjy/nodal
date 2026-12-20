@@ -65,3 +65,17 @@ export function debugJumpTo(point: JumpPoint, seed = 0x5eed1): GameState {
   s.unseen = s.unseen.slice(-UNSEEN_KEPT_AFTER_JUMP);
   return s;
 }
+
+/**
+ * The attentive player's state after `minutes` of play from a new game (deterministic).
+ * For screenshots of the progression at 5 min, 45 min, 2 h. Cost: ~1-2 s for 2 h.
+ */
+export function debugJumpMinutes(minutes: number, seed = 0x5eed1): GameState {
+  const s = newGame(seed);
+  const secs = Math.max(0, Math.min(6 * 3600, minutes * 60));
+  if (secs > 0) autoplay(s, { ...ATTENTIVE }, secs, { step: 1 });
+  s.bow.pressure = 0;
+  s.events = [];
+  s.unseen = s.unseen.slice(-UNSEEN_KEPT_AFTER_JUMP);
+  return s;
+}

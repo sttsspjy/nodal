@@ -245,6 +245,8 @@ export class PlateImpl implements Plate {
   private shineAge = 10;
   private kickStrength = 0;
   private reduced: boolean;
+  /** Opacity of the bare metal: 1 = a plate, 0 = only the sand (drawn over a globe). */
+  private metalA = 1;
 
   // sphere
   private spin = DEFAULT_SPHERE_VIEW.spin;
@@ -466,6 +468,10 @@ export class PlateImpl implements Plate {
 
   setReducedMotion(on: boolean): void {
     this.reduced = !!on;
+  }
+
+  setMetal(alpha: number): void {
+    this.metalA = Math.max(0, Math.min(1, alpha));
   }
 
   setGrains(n: number | 'auto'): void {
@@ -1025,7 +1031,8 @@ export class PlateImpl implements Plate {
     gl.uniform3f(L.get('uRidgeC') ?? null, P[20], P[21], P[22]);
     gl.uniform3f(L.get('uGlowC') ?? null, P[24], P[25], P[26]);
     gl.uniform3f(L.get('uClampC') ?? null, P[28], P[29], P[30]);
-    gl.uniform1f(L.get('uClampR') ?? null, CLAMP_R * this.clampVis);
+    gl.uniform1f(L.get('uClampR') ?? null, CLAMP_R * this.clampVis * (this.metalA > 0.5 ? 1 : 0));
+    gl.uniform1f(L.get('uMetalA') ?? null, this.metalA);
     gl.uniform1f(L.get('uEnergy') ?? null, this.energy());
     gl.uniform1f(L.get('uTime') ?? null, this.time);
     gl.uniform4f(L.get('uBow') ?? null, this.bowPlate[0], this.bowPlate[1], this.bowE, 0);
@@ -1352,7 +1359,13 @@ export class PlateImpl implements Plate {
     this.cyDown = Math.round(this.center[1] * H);
     const maxTex = Math.min(this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE) as number, 4096);
     const need = Math.min(maxTex, Math.ceil((2 * this.half * MARGIN) / 8) * 8);
-    if (!this.dens || need > this.dSize || need < this.dSize * 0.9) this.allocTargets(need);
+    // Shrink only when much smaller: the camera animates the plate's size and reallocating
+    // the targets every few frames would stutter.
+    if (!this.dens || need > this.dSize || need < this.dSize * 0.5) {
+      // Growing: leave headroom so a zoom-in does not reallocate on every frame.
+      const grow = this.dens && need > this.dSize ? Math.min(maxTex, Math.ceil((need * 1.3) / 8) * 8) : need;
+      this.allocTargets(grow);
+    }
     this.statsObj.dpr = this.dpr;
     this.statsObj.platePx = this.half * 2;
   }

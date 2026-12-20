@@ -10,19 +10,22 @@ html {
   text-size-adjust: 100%;
 }
 body {
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%) fixed;
+  background: var(--bg);
   color: var(--label);
   font-family: var(--font);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.006em;
+  font-optical-sizing: auto;
+  font-feature-settings: 'cv11', 'ss03';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100dvh;
   overscroll-behavior: none;
 }
 p, h1, h2, h3, h4, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
-h1, h2, h3, h4 { font-weight: 800; }
+h1, h2, h3, h4 { font-weight: 650; letter-spacing: -0.015em; }
 ol, ul { list-style: none; }
 button {
   font: inherit;
@@ -37,7 +40,7 @@ button {
 }
 button:disabled { cursor: default; }
 input { font: inherit; }
-::selection { background: rgb(52 120 246 / 0.25); }
+::selection { background: rgb(242 196 109 / 0.3); }
 [hidden] { display: none !important; }
 
 .sr {
@@ -53,34 +56,36 @@ sup { font-size: 0.6em; line-height: 0; vertical-align: 0.7em; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 50px;
-  padding: 0 22px;
-  border-radius: var(--r-control);
-  font-weight: 800;
-  font-size: 17px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: background-color 160ms linear, color 160ms linear;
+  transition: background-color 160ms linear, color 160ms linear, transform 160ms cubic-bezier(.2,.9,.25,1.12);
 }
-.btn-green { background: var(--buy); color: #fff; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn-green { background: var(--buy); color: var(--on-buy); }
 .btn-green:hover { background: var(--buy-deep); }
-.btn-gem { background: var(--gem); color: #fff; }
+.btn-gem { background: var(--gem); color: #0b1220; }
 .btn-gem:hover { background: var(--gem-deep); }
-.btn-grey { background: var(--card-2); color: var(--label); }
-.btn-grey:hover { background: var(--sep); }
-.btn-red { background: var(--warn); color: #fff; }
+.btn-grey { background: var(--card-3); color: var(--label); }
+.btn-grey:hover { background: rgb(255 255 255 / 0.13); }
+.btn-red { background: var(--warn); color: #1a0705; }
 .btn:disabled { background: var(--off); color: var(--off-label); }
 
 /* Old class names some kept components still use. */
 .btn-lamp, .btn-bronze-fill, .btn-danger-fill, .btn-quiet, .btn-danger, .btn-bronze {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 20px; border-radius: var(--r-control);
-  font-weight: 800; font-size: 16px; white-space: nowrap;
+  min-height: 44px; padding: 0 18px; border-radius: 12px;
+  font-weight: 600; font-size: 15px; white-space: nowrap;
 }
-.btn-lamp { background: var(--buy); color: #fff; }
-.btn-bronze-fill, .btn-bronze { background: var(--gem); color: #fff; }
-.btn-danger-fill { background: var(--warn); color: #fff; }
-.btn-quiet { background: var(--card-2); color: var(--label); }
-.btn-danger { background: rgb(255 59 48 / 0.1); color: var(--warn); }
-.text-btn { color: var(--label-2); font-weight: 700; padding: 10px 4px; }
+.btn-lamp { background: var(--buy); color: var(--on-buy); }
+.btn-bronze-fill, .btn-bronze { background: var(--gem); color: #0b1220; }
+.btn-danger-fill { background: var(--warn); color: #1a0705; }
+.btn-quiet { background: var(--card-3); color: var(--label); }
+.btn-danger { background: rgb(255 107 94 / 0.12); color: var(--warn); }
+.text-btn { color: var(--label-2); font-weight: 550; padding: 10px 4px; }
 
-* { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / 0.18) transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.16) transparent; }

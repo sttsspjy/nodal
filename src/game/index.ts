@@ -30,7 +30,7 @@ export {
   figureFor, figureList, figureKey, parseFigureKey, figureAmplitude, figureIntensity, antinodeSpots, shapeForMovement,
   besselJ, besselZeros, circleRadial,
 } from './figures';
-export { debugGrant, debugJumpTo, JUMP_POINTS, UNSEEN_KEPT_AFTER_JUMP, type JumpPoint, type Grant } from './debug';
+export { debugGrant, debugJumpTo, debugJumpMinutes, JUMP_POINTS, UNSEEN_KEPT_AFTER_JUMP, type JumpPoint, type Grant } from './debug';
 export {
   VOICES, VOICE_BY_ID, CHORDS, UPGRADES, PHENOMENA, RATIO_NAMES, MILESTONES, MILESTONE_MULT, OFFLINE, AUTOSAVE_MS,
   DESCENT, MIDDLE_C_HZ, SERIES_ON_ROOT, SAVE_VERSION, REST, MOVEMENT_MULT, MODE_MULT, CODA_MULT, MAX_NUMBER,

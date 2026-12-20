@@ -2,6 +2,7 @@
 //
 // URL params
 //   ?jump=<point>   start from G.debugJumpTo(point) instead of the save (never autosaves).
+//   ?min=<n>        start from the attentive player's state after n minutes (never autosaves).
 //                   points: start, tuning, firstRingOut, movement2, movement3, perseus, ending, freePlay
 //   ?nosave         load the save but never write it.
 //   ?fresh          a new game; the save is neither read nor written (shows the intro).
@@ -22,6 +23,7 @@ import type { Tab, SheetKind } from './game.svelte';
 
 export interface DebugParams {
   jump: G.JumpPoint | null;
+  min: number | null;
   nosave: boolean;
   fresh: boolean;
   speed: number;
@@ -43,6 +45,7 @@ function parse(): DebugParams {
   const sheetNorm = sheet === 'ringout' ? 'ringOut' : sheet;
   return {
     jump: jump && (G.JUMP_POINTS as readonly string[]).includes(jump) ? (jump as G.JumpPoint) : null,
+    min: q.has('min') && Number.isFinite(Number(q.get('min'))) ? Math.max(0, Number(q.get('min'))) : null,
     nosave: q.has('nosave'),
     fresh: q.has('fresh'),
     speed: Number.isFinite(speed) && speed > 0 ? Math.min(10000, speed) : 1,
@@ -57,7 +60,7 @@ export const params: DebugParams = parse();
 
 /** Writes are disabled for every parameter that changes the game (see the header). */
 export const savingDisabled =
-  params.nosave || params.fresh || params.jump !== null || params.grant > 0 || params.speed !== 1 || params.sheet !== null;
+  params.nosave || params.fresh || params.jump !== null || params.min !== null || params.grant > 0 || params.speed !== 1 || params.sheet !== null;
 
 /** Mutable time multiplier (window.__nodal.speed(n) changes it). */
 export const clock = { speed: params.speed };

@@ -136,13 +136,15 @@
   const showTabs = $derived(tabs.length > 1);
 </script>
 
+<Stage />
 <div class="app" class:is-phone={phone} class:has-tabs={showTabs} data-ceremony={ceremony} inert={game.ui.elsewhere}>
   <TopBar />
 
   <main class="main" inert={inert}>
     <section class="left" aria-label="Play">
       <Score />
-      <Stage />
+      <!-- The world's camera frames the scene in this gap (src/ui/world/world.ts). -->
+      <div class="world-slot" data-world-slot></div>
       {#if !phone}<NextBar />{/if}
       <GoalCards />
     </section>
@@ -192,34 +194,53 @@
 
 <style>
   .app {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     height: 100dvh;
     overflow: hidden;
     color: var(--on-bg);
+    pointer-events: none;
+  }
+  .app > :global(*) {
+    pointer-events: auto;
+  }
+  .app > .main {
+    pointer-events: none;
   }
   .main {
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(400px, 540px);
-    gap: 28px;
-    padding: 4px 28px 24px;
-    max-width: 1480px;
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 440px);
+    gap: 24px;
+    padding: 0 24px 24px;
     width: 100%;
-    margin: 0 auto;
   }
   .left {
     min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+  }
+  .left > :global(*) {
+    pointer-events: auto;
+  }
+  .left > .world-slot {
+    pointer-events: none;
+  }
+  .world-slot {
+    flex: 1;
+    min-height: 120px;
+    width: 100%;
   }
   .right {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    pointer-events: auto;
   }
   .card {
     flex: 1;
@@ -227,13 +248,15 @@
     display: flex;
     flex-direction: column;
     background: var(--card);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
     color: var(--label);
     border-radius: var(--r-card);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--glass-edge), var(--shadow-card);
     overflow: hidden;
   }
   .tabs-top {
-    padding: 14px 14px 6px;
+    padding: 12px 12px 4px;
   }
   .list {
     flex: 1;
@@ -243,7 +266,7 @@
     -webkit-overflow-scrolling: touch;
   }
   .panel {
-    padding: 8px 14px 20px;
+    padding: 6px 12px 20px;
     animation: panel-in 220ms ease-out;
   }
   @keyframes panel-in {
@@ -257,13 +280,14 @@
   .is-phone .main {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 0 0 0;
+    gap: 8px;
+    padding: 0;
   }
   .is-phone .left {
     flex: none;
-    gap: 10px;
-    padding: 0 16px;
+    height: 47dvh;
+    gap: 8px;
+    padding: 0 12px;
   }
   .is-phone .right {
     flex: 1;
@@ -272,14 +296,13 @@
     border-radius: var(--r-card) var(--r-card) 0 0;
   }
   .is-phone .panel {
-    padding: 6px 12px 16px;
+    padding: 6px 10px 16px;
   }
   .tabs-bottom {
     flex: none;
     border-top: 1px solid var(--sep);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgb(255 255 255 / 0.92);
-    backdrop-filter: blur(20px);
+    background: rgb(10 14 22 / 0.6);
   }
   @media (prefers-reduced-motion: reduce) {
     .panel {

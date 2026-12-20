@@ -1,58 +1,72 @@
 /*
- * Nodal tokens (redesign 2026-12-11). A bright game: each stage has its own strong colour,
- * the shop sits on white cards, anything you can afford is green. One rounded sans (Nunito).
+ * Nodal tokens (v3, 2026-12-21). Night: the world (src/ui/world) is drawn dark, the interface
+ * is dark glass over it, one warm accent (gold) for what you can do, one tint per stage
+ * (workshop gold, Earth teal, space blue). Inter for everything; numbers use tabular figures.
  * Fonts are loaded by src/ui/fonts.ts.
  */
 
 :root {
-  /* ---------- Stage colour (Stage 1: Workshop, blue) ---------- */
-  --bg: #3478f6;
-  --bg-deep: #255fdc;
-  --bg-tint: #5b93ff;        /* chips and wells on the coloured ground */
-  --on-bg: #ffffff;
-  --on-bg-2: rgb(255 255 255 / 0.78);
+  /* ---------- Night: the world is dark, the interface is dark glass over it ---------- */
+  --bg: #070a11;
+  --bg-deep: #05080f;
+  --bg-tint: rgb(255 255 255 / 0.08);  /* chips and wells on the dark ground */
+  --on-bg: #f3f5f9;
+  --on-bg-2: rgb(233 238 247 / 0.64);
+
+  --text: #f3f5f9;
+  --text-2: rgb(233 238 247 / 0.64);
+  --text-3: rgb(233 238 247 / 0.40);
+  --accent: #f2c46d;          /* one warm accent: buy, the notes, the bow */
+  --accent-deep: #d9a84e;
+  --on-accent: #1c1407;
+  --stage: #e8b86e;           /* the stage's tint (workshop gold, Earth teal, space blue) */
 
   /* ---------- Plate (mirrors src/plate/palette.ts, crossfaded by motion/look.ts) ---------- */
-  --plate-base: #3f2cc4;
-  --plate-sheen: #8d7bff;
-  --plate-grain: #ffdf4d;
-  --plate-grain-shade: #ffa41f;
-  --plate-ridge: #fff9d6;
-  --plate-glow: #ffd23a;
-  --plate-clamp: #ff9f0a;
+  --plate-base: #283043;
+  --plate-sheen: #8c9ab5;
+  --plate-grain: #ede3cf;
+  --plate-grain-shade: #9c8f78;
+  --plate-ridge: #fff8ea;
+  --plate-glow: #f2c46d;
+  --plate-clamp: #b8813f;
 
-  /* ---------- Cards (white, like iOS grouped lists) ---------- */
-  --card: #ffffff;
-  --card-2: #f2f2f7;         /* inset wells, segmented trough, locked rows */
-  --label: #1c1c1e;
-  --label-2: #6e6e73;
-  --label-3: #aeaeb2;
-  --sep: #e5e5ea;
+  /* ---------- Surfaces: glass panels over the world ---------- */
+  --card: rgb(14 19 30 / 0.80);
+  --card-solid: #101622;
+  --card-2: rgb(255 255 255 / 0.055);  /* inset wells, segmented trough, rows */
+  --card-3: rgb(255 255 255 / 0.09);   /* raised rows, hover */
+  --label: var(--text);
+  --label-2: var(--text-2);
+  --label-3: var(--text-3);
+  --sep: rgb(255 255 255 / 0.08);
+  --glass-blur: blur(22px) saturate(1.35);
+  --glass-edge: inset 0 0 0 0.5px rgb(255 255 255 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.05);
 
   /* ---------- Game colours ---------- */
-  --buy: #30c45a;            /* you can afford it */
-  --buy-deep: #24a84a;
-  --off: #e9e9ee;            /* you cannot yet */
-  --off-label: #8e8e93;
-  --note: #ffd60a;           /* the notes currency */
-  --gem: #bf5af2;            /* gems */
-  --gem-deep: #9b3fd0;
-  --warn: #ff3b30;
-  --focus: #ffd60a;
+  --buy: var(--accent);       /* you can afford it */
+  --buy-deep: var(--accent-deep);
+  --on-buy: var(--on-accent);
+  --off: rgb(255 255 255 / 0.06); /* you cannot yet */
+  --off-label: rgb(233 238 247 / 0.42);
+  --note: #f2c46d;            /* the notes currency */
+  --gem: #a9c7f5;             /* gems */
+  --gem-deep: #7fa6e3;
+  --warn: #ff6b5e;
+  --focus: #f2c46d;
 
-  /* ---------- Type ---------- */
-  --font: 'Nunito Variable', 'Nunito', ui-rounded, -apple-system, 'SF Pro Rounded', 'Pretendard', system-ui, sans-serif;
+  /* ---------- Type: Inter (InterVariable with optical sizes), Pretendard for Korean ---------- */
+  --font: 'Inter Variable', 'Inter', 'Pretendard Variable', 'Pretendard', -apple-system, 'Segoe UI', system-ui, sans-serif;
 
   /* ---------- Shape ---------- */
-  --r-card: 22px;
-  --r-control: 12px;
-  --r-tile: 12px;
+  --r-card: 20px;
+  --r-control: 10px;
+  --r-tile: 10px;
   --r-pill: 999px;
   --hit: 44px;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.12);
+  --shadow-card: 0 24px 60px rgb(0 0 0 / 0.42), 0 2px 8px rgb(0 0 0 / 0.25);
   --shadow-plate: 0 18px 40px -12px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.25);
 
-  /* ---------- Layers ---------- */
+/* ---------- Layers ---------- */
   --z-plate: 0;
   --z-ui: 10;
   --z-tabbar: 20;
@@ -109,49 +123,43 @@
   --gutter: 32px;
   --gutter-phone: 16px;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-/* ---------- Stage 2: Earth, green ---------- */
+/* ---------- Stage 2: the Earth (teal) ---------- */
 [data-movement='2'] {
-  --bg: #1ca866;
-  --bg-deep: #138a52;
-  --bg-tint: #3fc285;
-  --plate-base: #0b6156;
-  --plate-sheen: #38c2a8;
-  --plate-grain: #fff36b;
-  --plate-grain-shade: #ffc53d;
-  --plate-ridge: #fffde6;
-  --plate-glow: #fff27a;
-  --plate-clamp: #ffcc00;
-}
-
-/* ---------- Stage 3: Space, night blue ---------- */
-[data-movement='3'] {
-  --bg: #2b3aa8;
-  --bg-deep: #1d2880;
-  --bg-tint: #4656c4;
-  --plate-base: #3b1c94;
-  --plate-sheen: #7c5cff;
-  --plate-grain: #8ff4ff;
-  --plate-grain-shade: #47c6f5;
+  --stage: #5fc9b9;
+  --plate-base: #0b1a26;
+  --plate-sheen: #5fc9b9;
+  --plate-grain: #f4ebd8;
+  --plate-grain-shade: #b9a98c;
   --plate-ridge: #ffffff;
-  --plate-glow: #7df9ff;
-  --plate-clamp: #bf5af2;
+  --plate-glow: #9be7d9;
+  --plate-clamp: #5fc9b9;
 }
 
-/* ---------- The end: orange ---------- */
+/* ---------- Stage 3: space (blue) ---------- */
+[data-movement='3'] {
+  --stage: #9dc0f2;
+  --plate-base: #c2611f;
+  --plate-sheen: #ffd48e;
+  --plate-grain: #fff1d9;
+  --plate-grain-shade: #e7a866;
+  --plate-ridge: #fffcef;
+  --plate-glow: #ffc98a;
+  --plate-clamp: #ffb36b;
+}
+
+/* ---------- The end ---------- */
 [data-movement='finale'] {
-  --bg: #ff8a3d;
-  --bg-deep: #ec6b1f;
-  --bg-tint: #ffa266;
-  --plate-base: #8f1652;
-  --plate-sheen: #e8508a;
-  --plate-grain: #ffe36e;
-  --plate-grain-shade: #ffad33;
-  --plate-ridge: #fff8dc;
-  --plate-glow: #ffd36b;
-  --plate-clamp: #ff453a;
+  --stage: #ffd48e;
+  --plate-base: #d77a2e;
+  --plate-sheen: #ffe2a8;
+  --plate-grain: #ffffff;
+  --plate-grain-shade: #f0b878;
+  --plate-ridge: #ffffff;
+  --plate-glow: #ffe0a8;
+  --plate-clamp: #ffc27a;
 }
 
 .num {
@@ -159,7 +167,7 @@
 }
 
 :where(button, [role='button'], a, input, [tabindex]):focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

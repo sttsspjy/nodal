@@ -1,6 +1,10 @@
 <script lang="ts">
-  // The plate: the big thing to press. Hold it (or Space) to play; gains float up from it.
+  // The world and the plate in it. The world (src/ui/world) draws the workshop, the Earth or
+  // space behind the whole screen and puts the plate where its camera says; the plate box below
+  // follows the plate on screen and carries the hit area, the number pops and the stations.
+  // Hold the plate (or Space) to play.
   import { onMount, untrack } from 'svelte';
+  import { World } from '../world/world';
   import * as G from '../../game';
   import { renderFigureThumbnail } from '../../plate';
   import { game } from '../game.svelte';
@@ -17,6 +21,10 @@
 
   let box: HTMLDivElement;
   let canvas: HTMLCanvasElement;
+  let root: HTMLDivElement;
+  let sceneEl: HTMLCanvasElement;
+  let lightsEl: HTMLCanvasElement;
+  let labelsEl: HTMLDivElement;
   let ghostBox: HTMLDivElement;
   let pops: HTMLDivElement;
   let hit: HTMLDivElement;
@@ -29,7 +37,12 @@
 
   onMount(() => {
     attachPlate(canvas, currentLook() ?? '1');
-    return () => detachPlate();
+    const slot = document.querySelector<HTMLElement>('[data-world-slot]') ?? root;
+    const world = new World({ root, scene: sceneEl, lights: lightsEl, plateCanvas: canvas, plateBox: box, hit, labels: labelsEl, slot });
+    return () => {
+      world.destroy();
+      detachPlate();
+    };
   });
 
   // ---- The prompt and the auto-play chip.
@@ -226,9 +239,12 @@
   }
 </script>
 
-<div class="stage-area">
-  <div class="plate-box plate-slot" bind:this={box} class:is-holding={holding && !spot} class:spot>
-    <canvas class="plate-canvas" bind:this={canvas} aria-hidden="true"></canvas>
+<div class="world" bind:this={root} aria-hidden="false">
+  <canvas class="scene" bind:this={sceneEl} aria-hidden="true"></canvas>
+  <canvas class="lights" bind:this={lightsEl} aria-hidden="true"></canvas>
+  <canvas class="plate-canvas" bind:this={canvas} aria-hidden="true"></canvas>
+  <div class="labels" bind:this={labelsEl} aria-hidden="true"></div>
+  <div class="plate-box plate-slot" bind:this={box} class:spot>
     {#if game.ui.plateError}
       <div class="plate-fallback" bind:this={fallbackBox} aria-hidden="true"></div>
     {/if}
@@ -248,105 +264,125 @@
       <div class="stations"><StationsLayer /></div>
     {/if}
     <div class="pops" bind:this={pops} aria-hidden="true"></div>
-
-    {#if hint.arm > 0}
-      <span class="chip auto" title="Auto-play keeps the plate going for you">
-        <Icon name="hand" size={16} stroke={2.4} /> Auto-play {Math.round(hint.arm * 100)}%
-      </span>
-    {/if}
-    {#if !showStations || game.s.movement !== 2}
-      <span class="prompt" class:first={hint.first} class:hidden={holding || spot} aria-hidden="true">
-        <Icon name="hand" size={hint.first ? 22 : 18} stroke={2.4} />
-        {#if hint.first}
-          Hold to play
-        {:else if hint.bonus}
-          Hold for {hint.bonus}
-        {:else}
-          Hold to play
-        {/if}
-      </span>
-    {/if}
   </div>
+
+  {#if hint.arm > 0}
+    <span class="chip auto" title="Auto-play keeps the plate going for you">
+      <Icon name="hand" size={15} stroke={2.2} /> Auto-play {Math.round(hint.arm * 100)}%
+    </span>
+  {/if}
+  {#if !showStations || game.s.movement !== 2}
+    <span class="prompt" class:first={hint.first} class:hidden={holding || spot} aria-hidden="true">
+      <Icon name="hand" size={hint.first ? 18 : 16} stroke={2.2} />
+      {#if hint.first}
+        Hold the plate to play
+      {:else if hint.bonus}
+        Hold for {hint.bonus}
+      {:else}
+        Hold to play
+      {/if}
+    </span>
+  {/if}
 </div>
 
 <style>
-  .stage-area {
-    flex: 1;
-    min-height: 0;
+  /* The world fills the window behind the interface. Only the plate's hit area takes pointers. */
+  .world {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #070a11;
+    contain: strict;
+  }
+  .scene,
+  .lights {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    display: grid;
-    place-items: center;
-    container-type: size;
+    height: 100%;
+    display: block;
+  }
+  .plate-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    transform-origin: 0 0;
+  }
+  .labels {
+    position: absolute;
+    inset: 0;
+  }
+  .labels :global(.wl) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: rgb(12 17 28 / 0.78);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.003em;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .labels :global(.wl.c) {
+    translate: -50% 0;
+  }
+  .labels :global(.wl .v) {
+    color: var(--text-2);
+    font-weight: 550;
+  }
+  .labels :global(.wl.dim) {
+    background: rgb(12 17 28 / 0.6);
+    color: var(--text-2);
+  }
+  .labels :global(.wl.dim .v) {
+    color: var(--text-3);
+  }
+  .labels :global(.wl.earth) {
+    color: #cfeee8;
+  }
+  .labels :global(.wl.earth .v) {
+    color: rgb(155 231 217 / 0.8);
   }
   .plate-box {
-    position: relative;
-    width: min(100cqw, 100cqh);
-    height: min(100cqw, 100cqh);
-    z-index: var(--z-plate);
-    transition: transform 420ms cubic-bezier(0.3, 1.6, 0.5, 1);
-  }
-  .plate-box.is-holding {
-    transform: scale(0.975);
-    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.3, 1);
-  }
-  .plate-box::before {
-    content: '';
     position: absolute;
-    inset: -14%;
-    z-index: -1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0));
-    opacity: 0;
-    transition: opacity 600ms ease-out;
-    pointer-events: none;
-  }
-  .plate-box.spot {
-    transform: scale(1.03);
-    transition: transform 700ms cubic-bezier(0.3, 1.3, 0.5, 1);
-  }
-  .plate-box.spot::before {
-    opacity: 1;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .plate-box,
-    .plate-box.is-holding {
-      transform: none;
-      transition: none;
-    }
-  }
-  :global([data-reduce-motion='on']) .plate-box {
-    transform: none !important;
+    left: 0;
+    top: 0;
+    width: 200px;
+    height: 200px;
+    z-index: 1;
+    transform-origin: 0 0;
   }
   .pops :global(.ring) {
     position: absolute;
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
-    border: 4px solid rgb(255 255 255 / 0.9);
-    box-shadow: 0 0 18px rgb(255 214 10 / 0.6), inset 0 0 18px rgb(255 214 10 / 0.45);
+    border: 2px solid rgb(255 236 200 / 0.85);
+    box-shadow: 0 0 22px rgb(242 196 109 / 0.45), inset 0 0 14px rgb(242 196 109 / 0.3);
     transform: translate(-50%, -50%);
     opacity: 0;
   }
   .pops :global(.ring.strong) {
-    width: 150px;
-    height: 150px;
-    border-width: 5px;
-  }
-  .plate-canvas {
-    position: absolute;
-    left: -10%;
-    top: -10%;
-    width: 120%;
-    height: 120%;
-    display: block;
-    pointer-events: none;
+    width: 140px;
+    height: 140px;
+    border-width: 2.5px;
   }
   .plate-fallback {
     position: absolute;
     inset: 0;
     background: var(--plate-base);
-    border-radius: 18px;
-    box-shadow: var(--shadow-plate);
+    border-radius: 12%;
   }
   .ghost {
     position: absolute;
@@ -356,26 +392,30 @@
   }
   .ghost :global(canvas) {
     display: block;
-    opacity: 0.7;
+    opacity: 0.75;
   }
   .plate-hit {
     position: absolute;
     inset: 0;
-    border-radius: 18px;
+    border-radius: 18%;
     cursor: pointer;
+    pointer-events: auto;
     touch-action: none;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
   .plate-hit:focus-visible {
-    outline: 3px solid var(--focus);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
   .stations {
     position: absolute;
     inset: 0;
     pointer-events: none;
+  }
+  .stations :global(*) {
+    pointer-events: auto;
   }
   .pops {
     position: absolute;
@@ -386,67 +426,64 @@
   .pops :global(.pop) {
     position: absolute;
     transform: translate(-50%, -50%);
-    font-weight: 900;
+    font-weight: 650;
     color: #fff;
     white-space: nowrap;
-    -webkit-text-stroke: 7px #24126b;
-    paint-order: stroke fill;
-    text-shadow: 0 4px 0 #24126b;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 0 14px rgb(0 0 0 / 0.45);
     font-variant-numeric: tabular-nums;
     opacity: 0;
   }
   .pops :global(.pop.big) {
-    font-size: 34px;
-    color: var(--note);
+    font-size: 24px;
+    color: var(--accent);
   }
   .pops :global(.pop.small) {
-    font-size: 20px;
-    color: #fff;
-    -webkit-text-stroke-width: 4px;
+    font-size: 15px;
+    color: rgb(255 255 255 / 0.85);
   }
-  .chip {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding: 0 12px 0 9px;
-    border-radius: var(--r-pill);
-    background: rgb(0 0 0 / 0.38);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
-    pointer-events: none;
-  }
+  .chip,
   .prompt {
     position: absolute;
-    left: 50%;
-    bottom: 16px;
-    transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    height: 38px;
-    padding: 0 16px 0 12px;
-    border-radius: var(--r-pill);
-    background: rgb(0 0 0 / 0.42);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 800;
+    gap: 7px;
     white-space: nowrap;
     pointer-events: none;
+    border-radius: 999px;
+    background: rgb(12 17 28 / 0.72);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 8px 24px rgb(0 0 0 / 0.35);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    color: var(--text);
+  }
+  .chip {
+    left: calc(var(--slot-x, 0px) + 4px);
+    top: calc(var(--slot-y, 0px) + 4px);
+    height: 28px;
+    padding: 0 11px 0 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+  .prompt {
+    left: calc(var(--slot-x, 0px) + var(--slot-w, 0px) / 2);
+    top: calc(var(--slot-y, 0px) + var(--slot-h, 0px) - 44px);
+    transform: translateX(-50%);
+    height: 36px;
+    padding: 0 16px 0 12px;
+    font-size: 14px;
+    font-weight: 600;
     transition: opacity 220ms ease-out;
   }
   .prompt.first {
-    height: 52px;
-    padding: 0 22px 0 16px;
-    font-size: 20px;
-    background: #fff;
-    color: var(--label);
-    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
-    animation: breathe 1.6s ease-in-out infinite;
+    height: 44px;
+    padding: 0 20px 0 15px;
+    font-size: 15px;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 10px 30px rgb(242 196 109 / 0.25), 0 2px 6px rgb(0 0 0 / 0.3);
+    animation: breathe 1.8s ease-in-out infinite;
   }
   .prompt.hidden {
     opacity: 0;
@@ -457,7 +494,7 @@
       transform: translateX(-50%) scale(1);
     }
     50% {
-      transform: translateX(-50%) scale(1.06);
+      transform: translateX(-50%) scale(1.04);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -468,19 +505,13 @@
   :global([data-reduce-motion='on']) .prompt.first {
     animation: none;
   }
-  :global(.is-phone) .stage-area {
-    flex: none;
-    height: min(calc(100vw - 32px), 31dvh);
-  }
   :global(.is-phone) .prompt {
-    bottom: 10px;
+    top: calc(var(--slot-y, 0px) + var(--slot-h, 0px) - 40px);
+    height: 32px;
+    font-size: 13px;
   }
   :global(.is-phone) .prompt.first {
-    height: 44px;
-    font-size: 17px;
-  }
-  :global(.is-phone) .chip {
-    top: 8px;
-    left: 8px;
+    height: 38px;
+    font-size: 14px;
   }
 </style>

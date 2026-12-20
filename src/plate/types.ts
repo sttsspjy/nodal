@@ -106,6 +106,8 @@ export interface Plate {
   /** Replace palette colours (partial). ms > 0 crossfades. */
   setPalette(p: Partial<PlatePalette>, opts?: { ms?: number }): void;
   setReducedMotion(on: boolean): void;
+  /** Opacity of the bare metal, 0..1 (0 = only the sand shows; the centre clamp hides). */
+  setMetal(alpha: number): void;
   /** Grain count or 'auto'. */
   setGrains(n: number | 'auto'): void;
   /** Move or resize the plate inside the canvas. Cheap; may be called every frame. */

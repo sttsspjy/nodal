@@ -331,6 +331,10 @@ function loadInitial(): { intro: boolean; report: G.OfflineReport | null } {
     game.replaceState(G.debugJumpTo(params.jump));
     return { intro: false, report: null };
   }
+  if (params.min !== null) {
+    game.replaceState(G.debugJumpMinutes(params.min));
+    return { intro: false, report: null };
+  }
   if (params.fresh) {
     game.replaceState(G.newGame());
     return { intro: !params.nointro, report: null };
