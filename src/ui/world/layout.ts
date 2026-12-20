@@ -113,6 +113,9 @@ export function roomBounds(s: GameState): Rect {
     const a = next ? AREA_OF[next] : undefined;
     if (a) r = union(r, AREAS[a]);
     if (next === 'bell') r = union(r, AREAS.door);
+    // Keep the bench in the middle of the frame: the room opens out to both sides.
+    const half = Math.max(-r.x0, r.x1);
+    r = { ...r, x0: -half, x1: half };
   }
   const pad = Math.max(14, (r.x1 - r.x0) * 0.035);
   // Extra room at the top for the labels that sit above each corner.

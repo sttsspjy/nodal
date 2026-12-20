@@ -94,7 +94,7 @@
           color: 'rgb(255 212 142 / 0.18)',
           kicker: 'You did it',
           title: 'The final chord',
-          lines: ['You finished Nodal. Thanks for playing!', 'You can keep playing as long as you like.'],
+          lines: ['You finished Nodal. Thanks for playing.', 'You can keep playing as long as you like.'],
           button: 'Keep playing',
         };
     }
@@ -105,8 +105,10 @@
     timers = [];
     current = c.startedAt;
     leaving = false;
-    card = build(c);
     const reduced = game.ui.reducedMotion;
+    // A new stage: let the camera pull back to the new place first, then show the card.
+    const wait = c.kind === 'rest' && !reduced ? 2300 : 0;
+    card = wait ? null : build(c);
     // The sand jumps; for a new stage or the end, the colours change under the card.
     if (c.kind !== 'finale') game.plate?.kick(1.1);
     if (c.kind === 'rest' || c.kind === 'finale') {
@@ -118,10 +120,16 @@
         }, reduced ? 0 : 350),
       );
     }
-    void tick().then(() => {
-      btn?.focus({ preventScroll: true });
-      if (!reduced) burst();
-    });
+    const show = () => {
+      if (game.ui.ceremony?.startedAt !== c.startedAt) return;
+      card = build(game.ui.ceremony);
+      void tick().then(() => {
+        btn?.focus({ preventScroll: true });
+        if (!reduced) burst();
+      });
+    };
+    if (wait) timers.push(window.setTimeout(show, wait));
+    else show();
   }
 
   function burst() {

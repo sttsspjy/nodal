@@ -107,6 +107,7 @@ export class World {
   private labelEls = new Map<string, HTMLElement>();
   private placed: { el: HTMLElement; x: number; y: number; center: boolean }[] = [];
   private avoid: number[] = [];
+  private lightsDrawn = 0;
   private avoidAt = -1e9;
 
   private t0 = performance.now();
@@ -385,9 +386,12 @@ export class World {
       }
       const want = this.view === 'room' ? 0 : 1;
       const a = this.trans ? (this.trans.to === this.view ? e : 1 - e) * want : want;
-      if (this.lightAlpha !== a || this.lights.size > 0) {
+      const n = this.lights.size;
+      // Draw while there are lights, and once more after the last one goes (a start-over).
+      if (this.lightAlpha !== a || n > 0 || this.lightsDrawn > 0) {
         this.lightAlpha = a;
         this.drawLights(time, a, e);
+        this.lightsDrawn = n;
       }
     }
 
@@ -422,7 +426,10 @@ export class World {
     } else {
       this.toScreen(cam, p.x, p.y, a);
     }
-    const metal = this.view === 'earth' ? (this.trans ? (e > 0.5 ? 0 : 1) : 0) : this.trans?.from === 'earth' && e < 0.5 ? 0 : 1;
+    // On Earth the plate's metal is see-through (only the sand shows on the globe); it fades
+    // across the first half of a transition to or from there.
+    const fade = Math.round(20 * clamp((e - 0.1) / 0.45, 0, 1)) / 20;
+    const metal = this.view === 'earth' ? (this.trans ? 1 - fade : 0) : this.trans?.from === 'earth' ? fade : 1;
     const key = `${a[0].toFixed(1)}:${a[1].toFixed(1)}:${size.toFixed(1)}:${metal}`;
     if (key === this.plateKey) return;
     this.plateKey = key;
