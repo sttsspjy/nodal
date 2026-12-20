@@ -57,6 +57,7 @@ interface Figure { shape: 'square' | 'circle' | 'sphere'; m: number; n: number; 
 | `setDrive(0..1)` | Continuous hum (smoothed, τ 0.35 s). About 0.35 is a good idle: lines stay crisp, antinodes shimmer faintly. |
 | `bow(level, x?, y?)` | Bowing intensity (attack τ 0.07 s, release τ 0.4 s). The contact point is projected to the rim and drawn as a warm spot. The energy is higher near the bow, lines tighten, and the room's lamp pool brightens (alpha `0.045 + 0.05 × bow`, DESIGN.md 2.4). |
 | `kick(strength, x?, y?)` | A strike. Without (x, y) the whole plate jumps (purchases). With (x, y) a local burst and a ring are added. Strength ~0..1.5. |
+| `setMetal(alpha)` | Opacity of the plate itself (0..1, default 1); the sand is always drawn. v3 sets 0 on the Earth so the sand lies on the globe painted behind the canvas, and fades it during the zoom between stages. The centre clamp shows only above 0.5. |
 
 Energy is `0.5 × drive + 1.15 × bow + transition boost`. Locally, a grain is thrown when `|f|^0.65 × energy` exceeds the lift-off threshold, so a wider still band sits around each line at low energy and a narrower one at high energy. That is the real reason a bowed plate draws sharper lines.
 

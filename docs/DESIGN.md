@@ -4,6 +4,14 @@ Owner: art director. Source of truth for colour, type, layout, motion, copy and 
 Code mirror: `src/ui/tokens.css` (every value below exists there as a custom property) and `src/ui/fonts.ts`.
 Proof: `docs/mock/index.html` (main screen, all panels and sheets, via URL params), `docs/mock/light.html` (the four lights), screenshots in `shots/art/final-*.png`.
 
+> **v3 (December 2026) supersedes the colour and type sections below.** The UI is a night
+> palette with one gold accent and one tint per stage (workshop gold `#f2c46d`, Earth teal
+> `#5fc9b9`, space blue `#9dc0f2`), set in Inter; the values live in `src/ui/tokens.css` and
+> `src/ui/fonts.ts`, the plate colours in `src/plate/palette.ts`. Behind the panels a world is
+> drawn (`src/ui/world/`): the bench and workshop room that fill with what you buy, the Earth,
+> then the Sun inside a disc of lights. The camera pulls back as each place fills. Screenshots:
+> `shots/v3/`.
+
 ---
 
 ## 1. Point of view

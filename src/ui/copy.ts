@@ -208,7 +208,7 @@ export function noteName(ratio: string): string {
 }
 
 /** A colour per note (by its nearest key), for the chips. */
-const NOTE_COLORS = ['#F2C46D', '#EDB978', '#E3AE86', '#D6A596', '#C39FA8', '#AE9CBA', '#9C9FCB', '#8FA8D8', '#88B5DD', '#7FC2D6', '#73CCC6', '#5FC9B9'];
+const NOTE_COLORS = ['#F2C46D', '#E7C576', '#DCC67E', '#D1C786', '#C6C88D', '#BAC894', '#ADC99B', '#A0C9A1', '#92C9A8', '#83C9AE', '#72C9B3', '#5FC9B9'];
 
 export function noteColor(ratio: string): string {
   const [n, d] = ratio.split('/').map(Number);

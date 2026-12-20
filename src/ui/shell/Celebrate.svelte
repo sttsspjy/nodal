@@ -3,6 +3,7 @@
   // A card pops up over the game with what you got and one button to carry on. It always ends
   // with game.endCeremony(), so the plate and sound go back to the game.
   import { tick, untrack } from 'svelte';
+  import * as G from '../../game';
   import { game, type Ceremony } from '../game.svelte';
   import { press } from '../motion/actions';
   import { setLook, type Look } from '../motion/look';
@@ -111,6 +112,9 @@
     card = wait ? null : build(c);
     // The sand jumps; for a new stage or the end, the colours change under the card.
     if (c.kind !== 'finale') game.plate?.kick(1.1);
+    // A new stage: the sand moves to the new plate (the globe, the Sun) while the camera pulls
+    // back, not after the card. The bridge sees the figure is already there when the card closes.
+    if (c.kind === 'rest' && game.plate) game.plate.setFigure(G.currentFigure(game.s), { ms: reduced ? 0 : 2400 });
     if (c.kind === 'rest' || c.kind === 'finale') {
       const look: Look = c.kind === 'finale' ? 'finale' : (String(game.s.movement) as Look);
       timers.push(
