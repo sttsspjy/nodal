@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 const which = process.argv[2] || 'earth';
 const w = +process.argv[3] || 1440;
 const h = +process.argv[4] || 900;
-const url = which === 'space' ? 'http://127.0.0.1:4611/?min=125&nointro&grant=1e40' : 'http://127.0.0.1:4611/?min=58&nointro&grant=2e17';
+const url = which === 'space' ? 'http://127.0.0.1:4611/?min=95&nointro&grant=1e45' : 'http://127.0.0.1:4611/?min=58&nointro&grant=2e17';
 const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: w, height: h } });
 page.on('console', (m) => { if (m.type() === 'error') console.log('[console.error]', m.text()); });
@@ -15,7 +15,11 @@ await page.goto(url);
 await page.waitForTimeout(1500);
 // A key press starts the sound (as the player's first tap would), then idle time to prepare.
 await page.keyboard.press('Shift');
-await page.waitForTimeout(9000);
+if (which === 'space') {
+  // Stage 2's goal, met: its last instrument owned.
+  await page.evaluate(() => { const n = window.__nodal; const s = n.game.s; const r = n.G.REST[2]; s.voices[r.voice].revealed = true; s.voices[r.voice].owned = 1; if (r.capture) s.captures[r.capture] = 1; });
+}
+await page.waitForTimeout(which === 'space' ? 16000 : 9000);
 const cdp = await page.context().newCDPSession(page);
 await cdp.send('Profiler.enable');
 await cdp.send('Profiler.setSamplingInterval', { interval: 200 });

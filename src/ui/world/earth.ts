@@ -117,21 +117,78 @@ let tex: HTMLCanvasElement | null = null;
 let land: [number, number][] = [];
 let sea: [number, number][] = [];
 
+interface GlobeBuild {
+  c: HTMLCanvasElement;
+  g: CanvasRenderingContext2D;
+  img: ImageData;
+  j: number;
+  r: () => number;
+  L: [number, number][];
+  S: [number, number][];
+  mask: number;
+}
+const GLOBE_P = 720;
+let building: GlobeBuild | null = null;
+let standIn = false;
+let blank: HTMLCanvasElement | null = null;
+
+/**
+ * While on, globe() hands out a small blank picture instead of building the real one: the
+ * world's GPU warm-up draws the Earth at start-up only to make the GPU ready for it.
+ */
+export function useGlobeStandIn(on: boolean): void {
+  standIn = on;
+  if (!on) blank = null;
+}
+
 /** The globe, lit from the upper left, with its night side; built once per land mask. */
 export function globe(): HTMLCanvasElement {
   if (tex) return tex;
+  if (standIn) {
+    // Same size and kind as the real one (pixels put from memory), so the GPU prepares the same path.
+    if (!blank) {
+      blank = document.createElement('canvas');
+      blank.width = blank.height = GLOBE_P;
+      const g = blank.getContext('2d')!;
+      g.putImageData(g.createImageData(GLOBE_P, GLOBE_P), 0, 0);
+    }
+    return blank;
+  }
+  buildGlobe(1e9);
+  return tex!;
+}
+
+/**
+ * Build some rows of the globe (about `ms` milliseconds' worth); true once it is finished.
+ * The world calls it from idle callbacks while the player is still in the workshop.
+ */
+export function buildGlobe(ms = 8): boolean {
+  if (tex) return true;
   loadLand();
-  const P = 720;
-  const c = document.createElement('canvas');
-  c.width = c.height = P;
-  const g = c.getContext('2d')!;
-  const img = g.createImageData(P, P);
-  const d = img.data;
-  const r = rng(77);
-  const L: [number, number][] = [];
-  const S: [number, number][] = [];
+  if (!building || building.mask !== maskVersion) {
+    const c = document.createElement('canvas');
+    c.width = c.height = GLOBE_P;
+    const g = c.getContext('2d')!;
+    building = { c, g, img: g.createImageData(GLOBE_P, GLOBE_P), j: 0, r: rng(77), L: [], S: [], mask: maskVersion };
+  }
+  const b = building;
+  const t0 = performance.now();
+  while (b.j < GLOBE_P && performance.now() - t0 < ms) globeRows(b, 24);
+  if (b.j < GLOBE_P) return false;
+  building = null;
+  finishGlobe(b);
+  return true;
+}
+
+function globeRows(b: GlobeBuild, rows: number): void {
+  const P = GLOBE_P;
+  const d = b.img.data;
+  const r = b.r;
+  const L = b.L;
+  const S = b.S;
   const q: [number, number] = [0, 0];
-  for (let j = 0; j < P; j++) {
+  const j1 = Math.min(P, b.j + rows);
+  for (let j = b.j; j < j1; j++) {
     for (let i = 0; i < P; i++) {
       const x = ((i + 0.5) / P) * 2 - 1;
       const y = ((j + 0.5) / P) * 2 - 1;
@@ -152,6 +209,12 @@ export function globe(): HTMLCanvasElement {
       if ((i + j * 7) % 41 === 0 && z > 0.22) (isL && polar < 1.1 ? L : S).push([x, y]);
     }
   }
+  b.j = j1;
+}
+
+function finishGlobe(b: GlobeBuild): void {
+  const P = GLOBE_P;
+  const { c, g, img, L, S } = b;
   g.putImageData(img, 0, 0);
   // Limb darkening and a thin blue atmosphere at the edge.
   g.globalCompositeOperation = 'source-atop';
@@ -171,7 +234,6 @@ export function globe(): HTMLCanvasElement {
   land = L.sort((a, b) => order(a, 1, 3) - order(b, 1, 3));
   sea = S.sort((a, b) => order(a, 5, 1) - order(b, 5, 1));
   tex = c;
-  return c;
 }
 
 let cityDot: ReturnType<typeof glowDot> | null = null;

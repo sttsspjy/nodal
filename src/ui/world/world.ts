@@ -22,8 +22,8 @@ import {
   EARTH_R, SUN_R, skyDiscRadius, type View, type Rect,
 } from './layout';
 import { drawRoom, POP_S, type Arrivals } from './room';
-import { drawEarthStatic, drawEarthMoving, cities, globe, landVersion, loadLand, type EarthFrame } from './earth';
-import { drawSkyStatic, drawSkyMoving, milkyWay, BAND_W, BAND_H, bandAlpha, blackHoleAt, earthPos, type SkyFrame } from './sky';
+import { drawEarthStatic, drawEarthMoving, cities, buildGlobe, useGlobeStandIn, landVersion, loadLand, type EarthFrame } from './earth';
+import { drawSkyStatic, drawSkyMoving, milkyWay, buildMilkyWay, useBandStandIn, BAND_W, BAND_H, bandAlpha, blackHoleAt, earthPos, type SkyFrame } from './sky';
 import { Lights, FLOATS, type LightsView } from './lights';
 import { clamp, hash, lerp, rng, smooth, TAU, hex, mix, type RGB } from './math';
 import { fieldFor } from '../../plate';
@@ -52,6 +52,14 @@ function idle(fn: () => void): void {
   const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
   if (ric) ric(fn, { timeout: 3000 });
   else setTimeout(fn, 500);
+}
+
+/** Run a sliced job (one slice per idle callback) until it says it is done. */
+function idleSlices(step: () => boolean): void {
+  const run = () => {
+    if (!step()) idle(run);
+  };
+  idle(run);
 }
 
 /** Star colours by alpha in 1/32 steps (no string building per star). */
@@ -108,6 +116,11 @@ export class World {
   private nextWarmed = 0;
   /** The workshop as it was when the zoom out began: scaled each frame instead of redrawn. */
   private leaveImg: HTMLCanvasElement | null = null;
+  /** 0: the coming places not drawn yet; 1: scheduled; 2: done (see warmGpu). */
+  private gpuWarm = 0;
+  private bandQueued = false;
+  /** When the current place came into view (seconds, world clock). */
+  private viewAt = 0;
 
   // transitions between views
   private trans: { from: View; to: View; t0: number; fromCam: Cam; fromState: G.GameState } | null = null;
@@ -309,6 +322,7 @@ export class World {
         this.trans = { from: this.view, to: v, t0: now, fromCam: { ...this.cam }, fromState: from };
       }
       this.view = v;
+      this.viewAt = now;
       this.snapped = false; // the new place's camera starts framed; the transition supplies the motion
       this.snapshot = null;
       this.baseDirty = this.lightsDirty = this.labelsDirty = true;
@@ -331,6 +345,10 @@ export class World {
       // build it now, at idle, so the move to the Earth does not stall on the click.
       if (s.movement === 1) idle(() => G.figureList('circle'));
     }
+    if (this.gpuWarm === 0 && now > 0.5) {
+      this.gpuWarm = 1;
+      window.setTimeout(() => this.warmGpu(), 150);
+    }
     // The goal is ready: prepare the next stage at idle (its first pattern's field and listening
     // spots, the Milky Way) so the click that moves there does not stall.
     if (this.nextWarmed !== s.movement && s.movement < 3 && G.canRest(s)) {
@@ -342,14 +360,18 @@ export class World {
         fieldFor(fig);
         G.antinodeSpots(fig, Math.max(st.stations.length, 4));
       });
-      if (s.movement === 2) idle(() => milkyWay());
+    }
+    // On the Earth, build the Milky Way in slices at idle, long before space is needed.
+    if (s.movement === 2 && !this.bandQueued && !this.trans && now - this.viewAt > 8) {
+      this.bandQueued = true;
+      idleSlices(() => buildMilkyWay(8));
     }
     if (this.landV !== landVersion()) {
       this.landV = landVersion();
       this.baseDirty = true;
       // Build the globe texture (~50 ms) while the player is still in the workshop, so the
       // move to the Earth does not stall on its first frame.
-      if (this.prewarmed && this.view === 'room' && this.landV > 0) idle(() => globe());
+      if (this.prewarmed && this.view === 'room' && this.landV > 0) idleSlices(() => buildGlobe(8));
     }
     for (const id in this.flash) {
       const k = id as G.VoiceId;
@@ -627,6 +649,65 @@ export class World {
       this.drawViewStatic(g, this.view, s, this.transCam(this.view, e, false), e, now);
     } else {
       this.drawViewStatic(g, this.view, s, this.cam, 1, now);
+    }
+  }
+
+  /**
+   * The first time the canvas draws the Earth or the sky, the GPU builds its programs for those
+   * kinds of drawing, and that frame stalls by 50 to 150 ms. While the page is starting (where a
+   * lost frame goes unseen) the coming places are drawn once out of sight, so the stage move
+   * itself runs smoothly.
+   */
+  private warmGpu(): void {
+    this.gpuWarm = 2;
+    const s = game.s;
+    if (s.movement >= 3 || this.base.width < 2) return;
+    const mk = () => {
+      const c = document.createElement('canvas');
+      c.width = this.base.width;
+      c.height = this.base.height;
+      return c;
+    };
+    // The GPU's programs depend on what is drawn together, so this replays the real frames of each
+    // coming move (the middle of the zoom, and the settled place) into two stand-in canvases.
+    const bc = mk();
+    const sc = mk();
+    const saved = { g: this.g, bg: this.bg, base: this.base, trans: this.trans, view: this.view, cam: this.cam, leaveImg: this.leaveImg };
+    const now = (performance.now() - this.t0) / 1000;
+    const moves: [View, View][] = s.movement === 1 ? [['room', 'earth'], ['earth', 'sky']] : [['earth', 'sky']];
+    useGlobeStandIn(true);
+    useBandStandIn(true);
+    try {
+      this.base = bc;
+      this.bg = bc.getContext('2d', { alpha: false })!;
+      this.g = sc.getContext('2d', { alpha: false })!;
+      for (const [from, to] of moves) {
+        const fromSt = G.cloneState(s);
+        fromSt.movement = (from === 'room' ? 1 : 2) as G.Movement;
+        const st = G.cloneState(s);
+        st.movement = (to === 'earth' ? 2 : 3) as G.Movement;
+        for (const e of [0.5, 1]) {
+          this.view = from;
+          const fromCam = this.fit(viewBounds(fromSt, from));
+          this.view = to;
+          this.cam = this.fit(viewBounds(st, to));
+          this.trans = e < 1 ? { from, to, t0: 0, fromCam, fromState: fromSt } : null;
+          this.leaveImg = null;
+          this.renderBase(st, now, e);
+          this.renderScene(st, now, now, e);
+          // A snapshot makes the GPU render it now, without this thread waiting for it.
+          if (typeof createImageBitmap === 'function') {
+            void createImageBitmap(sc, 0, 0, 1, 1)
+              .then((b) => b.close())
+              .catch(() => undefined);
+          }
+        }
+      }
+    } finally {
+      Object.assign(this, saved);
+      useGlobeStandIn(false);
+      useBandStandIn(false);
+      this.baseDirty = this.sceneDirty = true;
     }
   }
 

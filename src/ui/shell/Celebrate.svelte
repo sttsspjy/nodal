@@ -2,7 +2,7 @@
   // The big moments: starting over with a bonus, a new stage, going deeper, and the final chord.
   // A card pops up over the game with what you got and one button to carry on. It always ends
   // with game.endCeremony(), so the plate and sound go back to the game.
-  import { tick, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import * as G from '../../game';
   import { game, type Ceremony } from '../game.svelte';
   import { press } from '../motion/actions';
@@ -29,6 +29,19 @@
   let btn: HTMLButtonElement | undefined = $state();
   let confetti: HTMLDivElement | undefined = $state();
   let timers: number[] = [];
+  /**
+   * A see-through copy of the card for a moment at start-up: the first time the browser paints a
+   * card like this it prepares its GPU programs, which would stall the frame the real card pops
+   * up on (50-100 ms).
+   */
+  let warm = $state(false);
+  onMount(() => {
+    const t = window.setTimeout(() => {
+      warm = true;
+      timers.push(window.setTimeout(() => (warm = false), 700));
+    }, 1200);
+    return () => clearTimeout(t);
+  });
   /** Offset (px) from the viewport centre to the world's centre: the card sits over the world, not the shop. */
   let off = $state({ x: 0, y: 0 });
 
@@ -205,6 +218,20 @@
   }
 </script>
 
+{#if warm && !card}
+  <div class="cel warm" aria-hidden="true" inert>
+    <div class="card">
+      <div class="badge" style:background="rgb(242 196 109 / 0.16)"><Icon name="star" size={44} stroke={2.4} /></div>
+      <p class="kicker">Stage 2</p>
+      <h2 class="title num">Earth</h2>
+      <p class="line num">+1 gem</p>
+      <div class="actions">
+        <button class="btn btn-grey" type="button" tabindex="-1">See upgrades</button>
+        <button class="btn btn-green wide" type="button" tabindex="-1">Let's go</button>
+      </div>
+    </div>
+  </div>
+{/if}
 {#if card}
   <div class="cel" class:leaving style:--dx="{off.x}px" style:--dy="{off.y}px" role="dialog" aria-modal="true" aria-labelledby="nd-cel-title" tabindex="-1" onkeydown={onKey}>
     <div class="confetti" bind:this={confetti} aria-hidden="true"></div>
@@ -235,6 +262,15 @@
     background: rgb(3 5 10 / 0.45);
     animation: fade-in 240ms ease-out;
     outline: none;
+  }
+  .cel.warm {
+    opacity: 0.004;
+    pointer-events: none;
+    animation: none;
+  }
+  .warm .card,
+  .warm .badge {
+    animation: none;
   }
   .cel.leaving {
     animation: fade-out 240ms ease-in forwards;

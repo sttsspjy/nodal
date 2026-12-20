@@ -58,57 +58,137 @@ export const BAND_H = 800;
 /**
  * The Milky Way: a soft band of light with dark dust lanes, computed per pixel (no stacked
  * low-alpha gradients, so no 8-bit blocks) and dithered so the faint gradients do not band.
- * Additive: black where there is no band. Built once (~100 ms; the world builds it at idle
- * before space is needed).
+ * Additive: black where there is no band. Built in slices of rows (see buildMilkyWay), so the
+ * world can make it at idle before space is needed without dropping frames.
  */
-export function milkyWay(): HTMLCanvasElement {
-  if (band) return band;
+interface BandBuild {
+  c: HTMLCanvasElement;
+  g: CanvasRenderingContext2D;
+  img: ImageData;
+  j: number;
+  r: () => number;
+  /** Along the band (u, in steps of 1/TAB_K): wobble of the centre line, width, brightness. */
+  wob: Float32Array;
+  wid: Float32Array;
+  mid: Float32Array;
+}
+const TAB_K = 1024;
+const TAB_U = 1.2;
+let building: BandBuild | null = null;
+
+function bandRows(b: BandBuild, rows: number): void {
   const W = BAND_W;
   const H = BAND_H;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const g = c.getContext('2d')!;
-  const img = g.createImageData(W, H);
-  const d = img.data;
+  const d = b.img.data;
+  const r = b.r;
   const ca = Math.cos(-0.42);
   const sa = Math.sin(-0.42);
-  const r = rng(31);
-  for (let j = 0; j < H; j++) {
+  const j1 = Math.min(H, b.j + rows);
+  for (let j = b.j; j < j1; j++) {
     for (let i = 0; i < W; i++) {
       // Band coordinates: u along the band, v across it (in units of the short side).
       const x = (i - W / 2) / H;
       const y = (j - H / 2) / H;
       const u = x * ca - y * sa;
       const v = x * sa + y * ca;
-      const wob = (fbm(u * 1.6, 3.1, 5, 3) - 0.5) * 0.12;
-      const vv = v - wob;
-      const width = 0.12 + 0.05 * fbm(u * 2.2, 7.7, 9, 2);
-      const core = Math.exp(-(vv * vv) / (width * width));
-      const halo = Math.exp(-(vv * vv) / (width * width * 5));
-      const cloud = fbm(u * 5.5, vv * 9, 3, 4);
-      let L = core * (0.35 + 0.9 * cloud * cloud) + halo * 0.18 * cloud;
-      // Dust lanes: dark filaments along the middle of the band.
-      const lane = fbm(u * 7 + 11, vv * 22, 13, 4);
-      const dark = Math.max(0, lane - 0.48) * 3.2 * Math.exp(-(vv * vv) / (width * width * 0.45));
-      L *= Math.max(0.1, 1 - dark);
-      // Brighter, warmer towards the middle of the band.
-      const mid = Math.exp(-(u * u) / 0.5);
-      L *= 0.55 + 0.6 * mid;
-      // Fine grain: the band is made of unresolved stars, not smoke.
-      L *= 0.8 + 0.4 * vnoise(i * 0.45, j * 0.45, 29);
+      const ti = Math.max(0, Math.min(b.wob.length - 2, (u + TAB_U) * TAB_K));
+      const t0 = ti | 0;
+      const tf = ti - t0;
+      const vv = v - (b.wob[t0] + (b.wob[t0 + 1] - b.wob[t0]) * tf);
       const k = (j * W + i) * 4;
       const n = r() + r() - 1; // triangular dither, one 8-bit step
-      const sp = r() < 0.0035 * (0.2 + core) ? 30 + 60 * r() : 0;
+      let L = 0;
+      let mid = 0;
+      // Beyond about half the short side the band is below one 8-bit step: dither and specks only.
+      if (vv * vv < 0.25) {
+        const width = b.wid[t0] + (b.wid[t0 + 1] - b.wid[t0]) * tf;
+        mid = b.mid[t0] + (b.mid[t0 + 1] - b.mid[t0]) * tf;
+        const w2 = width * width;
+        const core = Math.exp(-(vv * vv) / w2);
+        const halo = Math.exp(-(vv * vv) / (w2 * 5));
+        const cloud = fbm(u * 5.5, vv * 9, 3, 4);
+        L = core * (0.35 + 0.9 * cloud * cloud) + halo * 0.18 * cloud;
+        // Dust lanes: dark filaments along the middle of the band.
+        const env = Math.exp(-(vv * vv) / (w2 * 0.45));
+        if (env > 0.01) {
+          const lane = fbm(u * 7 + 11, vv * 22, 13, 4);
+          L *= Math.max(0.1, 1 - Math.max(0, lane - 0.48) * 3.2 * env);
+        }
+        // Brighter, warmer towards the middle of the band.
+        L *= 0.55 + 0.6 * mid;
+        // Fine grain: the band is made of unresolved stars, not smoke.
+        L *= 0.8 + 0.4 * vnoise(i * 0.45, j * 0.45, 29);
+      }
+      const coreK = L > 0 ? Math.min(1, L) : 0;
+      const sp = r() < 0.0035 * (0.2 + coreK) ? 30 + 60 * r() : 0;
       d[k] = Math.max(0, Math.min(255, L * (78 + 30 * mid) + n + sp));
       d[k + 1] = Math.max(0, Math.min(255, L * (86 + 14 * mid) + n + sp));
       d[k + 2] = Math.max(0, Math.min(255, L * (108 - 8 * mid) + n + sp));
       d[k + 3] = 255;
     }
   }
-  g.putImageData(img, 0, 0);
-  band = c;
-  return c;
+  b.j = j1;
+}
+
+function startBand(): BandBuild {
+  const c = document.createElement('canvas');
+  c.width = BAND_W;
+  c.height = BAND_H;
+  const g = c.getContext('2d')!;
+  const N = Math.ceil(2 * TAB_U * TAB_K) + 2;
+  const wob = new Float32Array(N);
+  const wid = new Float32Array(N);
+  const mid = new Float32Array(N);
+  for (let t = 0; t < N; t++) {
+    const u = t / TAB_K - TAB_U;
+    wob[t] = (fbm(u * 1.6, 3.1, 5, 3) - 0.5) * 0.12;
+    wid[t] = 0.12 + 0.05 * fbm(u * 2.2, 7.7, 9, 2);
+    mid[t] = Math.exp(-(u * u) / 0.5);
+  }
+  return { c, g, img: g.createImageData(BAND_W, BAND_H), j: 0, r: rng(31), wob, wid, mid };
+}
+
+/**
+ * Build some rows of the Milky Way (about `ms` milliseconds' worth). Returns true once it is
+ * finished. The world calls it from idle callbacks.
+ */
+export function buildMilkyWay(ms = 8): boolean {
+  if (band) return true;
+  building ??= startBand();
+  const b = building;
+  const t0 = performance.now();
+  while (b.j < BAND_H && performance.now() - t0 < ms) bandRows(b, 16);
+  if (b.j < BAND_H) return false;
+  b.g.putImageData(b.img, 0, 0);
+  band = b.c;
+  building = null;
+  return true;
+}
+
+let standIn = false;
+let blank: HTMLCanvasElement | null = null;
+
+/** While on, milkyWay() hands out a small blank picture instead of building the real one (GPU warm-up). */
+export function useBandStandIn(on: boolean): void {
+  standIn = on;
+  if (!on) blank = null;
+}
+
+export function milkyWay(): HTMLCanvasElement {
+  if (band) return band;
+  if (standIn) {
+    // Same size and kind as the real one (pixels put from memory), so the GPU prepares the same path.
+    if (!blank) {
+      blank = document.createElement('canvas');
+      blank.width = BAND_W;
+      blank.height = BAND_H;
+      const g = blank.getContext('2d')!;
+      g.putImageData(g.createImageData(BAND_W, BAND_H), 0, 0);
+    }
+    return blank;
+  }
+  buildMilkyWay(1e9);
+  return band!;
 }
 
 /** Where the black hole sits (world units), relative to the disc. */
@@ -150,6 +230,17 @@ export function drawSkyStatic(g: CanvasRenderingContext2D, f: SkyFrame): void {
   g.arc(0, 0, Rs * 2.1, 0, TAU);
   g.fill();
   g.globalCompositeOperation = 'source-over';
+  // The Sun's body under the plate: the plate draws the real surface over it, but while the plate
+  // is hidden (the middle of a stage move) this is what shows, so it glows the same way.
+  const body = g.createRadialGradient(-Rs * 0.08, -Rs * 0.1, 0, 0, 0, Rs);
+  body.addColorStop(0, 'rgb(255,247,222)');
+  body.addColorStop(0.45, 'rgb(255,222,150)');
+  body.addColorStop(0.8, 'rgb(250,170,78)');
+  body.addColorStop(1, 'rgb(214,108,36)');
+  g.fillStyle = body;
+  g.beginPath();
+  g.arc(0, 0, Rs, 0, TAU);
+  g.fill();
   // Earth's orbit, seen at the same tilt as the disc.
   g.beginPath();
   g.ellipse(0, 0, EARTH_ORBIT, EARTH_ORBIT * 0.42, 0, 0, TAU);
