@@ -1,12 +1,13 @@
 // Stage-move hitch check: loads a save near a stage change, clicks through to the next stage and
 // reports long frames (with what ran in them, from a CPU profile) for the 6 s after the click.
-//   node tools/perf-move.mjs earth|space [w] [h]
+//   node tools/perf-move.mjs earth|space [w] [h]     (BASE=http://127.0.0.1:4612/ for another server)
 import { chromium } from 'playwright-core';
 
 const which = process.argv[2] || 'earth';
 const w = +process.argv[3] || 1440;
 const h = +process.argv[4] || 900;
-const url = which === 'space' ? 'http://127.0.0.1:4611/?min=95&nointro&grant=1e45' : 'http://127.0.0.1:4611/?min=58&nointro&grant=2e17';
+const BASE = process.env.BASE || 'http://127.0.0.1:4611/';
+const url = which === 'space' ? `${BASE}?min=95&nointro&grant=1e45` : `${BASE}?min=58&nointro&grant=2e17`;
 const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: w, height: h } });
 page.on('console', (m) => { if (m.type() === 'error') console.log('[console.error]', m.text()); });

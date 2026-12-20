@@ -347,9 +347,11 @@ export class World {
       // build it now, at idle, so the move to the Earth does not stall on the click.
       if (s.movement === 1) idle(() => G.figureList('circle'));
     }
-    if (this.gpuWarm === 0 && now > 0.5) {
+    // Right after the first frames, while the page is still starting (its own GPU set-up stalls
+    // the first second anyway), so the two stalls are one.
+    if (this.gpuWarm === 0 && this.vw > 1) {
       this.gpuWarm = 1;
-      window.setTimeout(() => this.warmGpu(), 150);
+      window.setTimeout(() => this.warmGpu(), 0);
     }
     // The goal is ready: prepare the next stage at idle (its first pattern's field and listening
     // spots, the Milky Way) so the click that moves there does not stall.

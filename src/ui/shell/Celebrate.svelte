@@ -30,16 +30,16 @@
   let confetti: HTMLDivElement | undefined = $state();
   let timers: number[] = [];
   /**
-   * A see-through copy of the card for a moment at start-up: the first time the browser paints a
-   * card like this it prepares its GPU programs, which would stall the frame the real card pops
-   * up on (50-100 ms).
+   * A see-through copy of the card for a moment at start-up (while the page's own start-up
+   * stalls anyway): the first time the browser paints a card like this it prepares its GPU
+   * programs, which would otherwise stall the frame the real card pops up on (50-100 ms).
    */
   let warm = $state(false);
   onMount(() => {
     const t = window.setTimeout(() => {
       warm = true;
       timers.push(window.setTimeout(() => (warm = false), 700));
-    }, 1200);
+    }, 60);
     return () => clearTimeout(t);
   });
   /** Offset (px) from the viewport centre to the world's centre: the card sits over the world, not the shop. */
