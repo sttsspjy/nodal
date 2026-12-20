@@ -305,6 +305,7 @@ export class World {
     if (fresh) {
       this.stateRef = s;
       this.trans = null;
+      this.leaveImg = null;
       this.view = lookView(s);
       this.snapped = false;
       this.counts = {};

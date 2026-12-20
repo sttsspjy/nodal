@@ -36,11 +36,15 @@
    */
   let warm = $state(false);
   onMount(() => {
-    const t = window.setTimeout(() => {
+    let off = 0;
+    const on = window.setTimeout(() => {
       warm = true;
-      timers.push(window.setTimeout(() => (warm = false), 700));
+      off = window.setTimeout(() => (warm = false), 700);
     }, 60);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(on);
+      clearTimeout(off);
+    };
   });
   /** Offset (px) from the viewport centre to the world's centre: the card sits over the world, not the shop. */
   let off = $state({ x: 0, y: 0 });
