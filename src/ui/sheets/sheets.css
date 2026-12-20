@@ -6,29 +6,30 @@
   width: 72px;
   height: 72px;
   margin: 0 auto 14px;
-  border-radius: 22px;
-  color: #fff;
-  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.14);
+  border-radius: 20px;
+  color: var(--text);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
 }
-.sh-badge.gem { background: var(--gem); }
-.sh-badge.go { background: #ff9f0a; }
-.sh-badge.deep { background: #3b1c94; }
-.sh-badge.note { background: var(--note); color: #3a2a00; }
-.sh-badge.red { background: var(--warn); }
-.sh-badge.final { background: #ff453a; }
+.sh-badge.gem { background: rgb(169 199 245 / 0.16); color: var(--gem); }
+.sh-badge.go { background: rgb(242 196 109 / 0.16); color: var(--accent); }
+.sh-badge.deep { background: rgb(157 192 242 / 0.16); color: #b8d0f5; }
+.sh-badge.note { background: rgb(242 196 109 / 0.16); color: var(--accent); }
+.sh-badge.red { background: rgb(255 107 94 / 0.16); color: var(--warn); }
+.sh-badge.final { background: rgb(255 212 142 / 0.18); color: #ffd48e; }
 .sh-title {
   text-align: center;
-  font-size: 24px;
-  font-weight: 900;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 .sh-text {
   margin-top: 6px;
   text-align: center;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14.5px;
+  font-weight: 450;
   color: var(--label-2);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 .sh-big {
   display: flex;
@@ -36,8 +37,10 @@
   justify-content: center;
   gap: 10px;
   margin-top: 14px;
-  font-size: 44px;
-  font-weight: 900;
+  font-size: 40px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
 }
@@ -47,10 +50,10 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--note);
-  color: #3a2a00;
+  background: transparent;
+  color: var(--note);
 }
-.sh-big.gem .ic { background: var(--gem); color: #fff; }
+.sh-big.gem .ic { color: var(--gem); }
 .sh-list {
   margin-top: 18px;
   display: flex;
@@ -71,21 +74,20 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 11px;
-  color: #fff;
+  border-radius: 10px;
 }
-.sh-item.get .ic { background: var(--gem); }
-.sh-item.keep .ic { background: var(--buy); }
-.sh-item.lose .ic { background: #8e8e93; }
-.sh-item.boost .ic { background: #ff9f0a; }
+.sh-item.get .ic { background: rgb(169 199 245 / 0.16); color: var(--gem); }
+.sh-item.keep .ic { background: rgb(242 196 109 / 0.15); color: var(--accent); }
+.sh-item.lose .ic { background: rgb(255 255 255 / 0.08); color: var(--text-2); }
+.sh-item.boost .ic { background: rgb(242 196 109 / 0.15); color: var(--accent); }
 .sh-item .k {
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 550;
   color: var(--label-2);
 }
 .sh-item .v {
-  font-size: 16px;
-  font-weight: 900;
+  font-size: 14.5px;
+  font-weight: 600;
   line-height: 1.25;
 }
 .sh-item.get .v { color: var(--gem-deep); }
@@ -104,7 +106,7 @@
   margin-top: 12px;
   text-align: center;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--label-3);
 }
 .is-phone .sh-badge {

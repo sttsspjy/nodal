@@ -29,23 +29,24 @@
     display: inline-flex;
     gap: 2px;
     padding: 3px;
-    border-radius: 12px;
-    background: var(--card-2);
+    border-radius: 10px;
+    background: rgb(0 0 0 / 0.22);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.06);
   }
   button {
-    min-width: 50px;
-    min-height: 38px;
+    min-width: 44px;
+    min-height: 30px;
     padding: 0 10px;
-    border-radius: 9px;
-    font-weight: 800;
-    font-size: 14px;
+    border-radius: 7px;
+    font-weight: 550;
+    font-size: 13px;
     color: var(--label-2);
     text-align: center;
     transition: background-color 160ms linear, color 160ms linear;
   }
   button.on {
-    background: var(--card);
+    background: rgb(255 255 255 / 0.11);
     color: var(--label);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 1px 3px rgb(0 0 0 / 0.25);
   }
 </style>

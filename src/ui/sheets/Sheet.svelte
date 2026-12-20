@@ -179,7 +179,7 @@
     position: fixed;
     inset: 0;
     z-index: calc(var(--z-sheet) - 1);
-    background: rgb(10 14 40 / 0.5);
+    background: rgb(3 5 10 / 0.6);
   }
   .sheet-wrap {
     position: fixed;
@@ -197,7 +197,8 @@
     max-height: calc(100dvh - 48px);
     overflow-y: auto;
     padding: 28px 24px 22px;
-    background: var(--card);
+    background: #111826;
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 30px 80px rgb(0 0 0 / 0.6);
     color: var(--label);
     border-radius: 28px;
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);

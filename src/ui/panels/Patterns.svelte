@@ -79,13 +79,13 @@
   }
   h2 {
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .count {
     padding: 5px 12px;
     border-radius: var(--r-pill);
     background: var(--card-2);
-    font-weight: 900;
+    font-weight: 600;
     font-size: 14px;
     color: var(--label-2);
   }
@@ -98,13 +98,13 @@
     border-radius: 18px;
     background: rgb(255 159 10 / 0.14);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label-2);
   }
   .info b {
     display: block;
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--label);
   }
   .ii {
@@ -113,14 +113,14 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: #ff9f0a;
+    background: rgb(242 196 109 / 0.16);
     color: #fff;
     flex: none;
   }
   h3 {
     margin: 14px 6px 6px;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--label-2);
   }
   .grid {
@@ -145,7 +145,7 @@
     right: 6px;
     bottom: 4px;
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 600;
     color: rgb(255 255 255 / 0.85);
   }
   .locked .n {
@@ -153,7 +153,7 @@
   }
   .q {
     font-size: 26px;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--label-3);
   }
   :global(.is-phone) .grid {

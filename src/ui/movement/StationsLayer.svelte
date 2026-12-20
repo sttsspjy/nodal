@@ -539,8 +539,8 @@
     height: 46px;
     margin: -23px 0 0 -23px;
     border-radius: 50%;
-    border: 3px dashed rgb(255 255 255 / 0.9);
-    background: radial-gradient(closest-side, rgb(255 214 10 / 0.55), rgb(255 214 10 / 0));
+    border: 1.5px dashed rgb(155 231 217 / 0.9);
+    background: radial-gradient(closest-side, rgb(95 201 185 / 0.35), rgb(95 201 185 / 0));
   }
 
   .mk {
@@ -586,14 +586,14 @@
     height: 56px;
   }
   .trk {
-    fill: #fff;
-    stroke: rgb(0 0 0 / 0.12);
-    stroke-width: 5;
+    fill: rgb(10 18 26 / 0.86);
+    stroke: rgb(255 255 255 / 0.16);
+    stroke-width: 3;
   }
   .arc {
     fill: none;
-    stroke: var(--buy);
-    stroke-width: 5;
+    stroke: #7fd8ca;
+    stroke-width: 4;
     stroke-linecap: round;
   }
   .face {
@@ -602,11 +602,12 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #ff9f0a;
-    color: #fff;
+    background: rgb(10 18 26 / 0.9);
+    color: #9be7d9;
+    box-shadow: inset 0 0 0 1.5px #5fc9b9, 0 0 14px rgb(95 201 185 / 0.35);
   }
   .is-poor .face {
-    background: #8e8e93;
+    background: rgb(40 48 60 / 0.9);
   }
   .mk.is-lifted .ring {
     filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
@@ -621,10 +622,10 @@
     height: 22px;
     padding: 0 5px;
     border-radius: 11px;
-    background: var(--label);
-    color: #fff;
+    background: rgb(12 17 28 / 0.86);
+    color: var(--text);
     font-size: 12px;
-    font-weight: 900;
+    font-weight: 600;
     pointer-events: none;
   }
   .read {
@@ -634,11 +635,11 @@
     transform: translateY(-50%);
     padding: 6px 10px;
     border-radius: var(--r-pill);
-    background: var(--buy);
-    color: #fff;
+    background: #5fc9b9;
+    color: #04161a;
     white-space: nowrap;
     font-size: 14px;
-    font-weight: 900;
+    font-weight: 600;
     pointer-events: none;
     box-shadow: 0 4px 10px rgb(0 0 0 / 0.2);
   }
@@ -647,7 +648,7 @@
     right: calc(100% + 6px);
   }
   .read.is-poor {
-    background: #8e8e93;
+    background: rgb(40 48 60 / 0.9);
   }
 
   /* A recording: a ring goes out from the mic and is gone. */
@@ -659,7 +660,7 @@
     height: 56px;
     margin: -28px 0 0 -28px;
     border-radius: 50%;
-    border: 4px solid var(--buy);
+    border: 2px solid #5fc9b9;
     pointer-events: none;
     opacity: 0;
     animation: nd-pulse 700ms cubic-bezier(0.15, 0.7, 0.3, 1) forwards;

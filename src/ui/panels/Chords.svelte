@@ -166,13 +166,13 @@
   }
   h2 {
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .auto {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 800;
+    font-weight: 650;
     font-size: 15px;
     color: var(--label-2);
   }
@@ -191,12 +191,12 @@
   }
   .k {
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 650;
     opacity: 0.85;
   }
   .name {
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 600;
     line-height: 1.15;
   }
   .bonus {
@@ -204,7 +204,7 @@
     border-radius: var(--r-pill);
     background: rgb(255 255 255 / 0.25);
     font-size: 20px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .chips {
     display: flex;
@@ -220,7 +220,7 @@
     place-items: center;
     border-radius: 12px;
     color: #fff;
-    font-weight: 900;
+    font-weight: 600;
     font-size: 16px;
     border: 3px solid rgb(255 255 255 / 0.9);
   }
@@ -231,7 +231,7 @@
     gap: 10px;
     margin-top: 12px;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 650;
   }
   .best {
     min-height: 44px;
@@ -259,7 +259,7 @@
   .tip {
     margin: 12px 8px 4px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label-2);
   }
   .list {
@@ -283,7 +283,7 @@
     border-radius: 12px;
     background: #ff375f;
     color: #fff;
-    font-weight: 900;
+    font-weight: 600;
     font-size: 17px;
   }
   .row.found .tile {
@@ -307,7 +307,7 @@
     align-items: center;
     gap: 8px;
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .row.notes .cname,
   .row.voices .cname {
@@ -331,13 +331,13 @@
     height: 40px;
     padding: 0 14px;
     border-radius: var(--r-control);
-    font-weight: 900;
+    font-weight: 600;
     font-size: 15px;
   }
   .pill.go {
     background: var(--buy);
-    color: #fff;
-    box-shadow: 0 3px 0 var(--buy-deep);
+    color: var(--on-buy);
+    box-shadow: none;
     min-width: 80px;
     justify-content: center;
   }

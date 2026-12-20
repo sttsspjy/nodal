@@ -78,14 +78,14 @@
             : [{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(-6deg)' }, { transform: 'scale(1)' }],
           { duration: first ? 700 : 380, easing: SPRING },
         );
-        ownedEl?.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-8px) scale(1.35)', color: ic.color }, { transform: 'translateY(0) scale(1)' }], {
+        ownedEl?.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-8px) scale(1.35)', color: ic.ink }, { transform: 'translateY(0) scale(1)' }], {
           duration: 420,
           easing: SPRING,
         });
         if (first && burst) {
           for (let i = 0; i < 10; i++) {
             const dot = document.createElement('i');
-            dot.style.background = i % 2 ? ic.color : 'var(--note)';
+            dot.style.background = i % 2 ? ic.ink : 'var(--note)';
             burst.appendChild(dot);
             const a = (i / 10) * Math.PI * 2;
             const d = 38 + Math.random() * 14;
@@ -136,7 +136,7 @@
     aria-label="{ic.name}. You own {countStr(view.owned)}. Buy {buyCount} for {short(cost)} {NOTES}{affordable ? '' : ', not enough yet'}."
   >
     <span class="tile-wrap">
-      <span class="tile" bind:this={tile} style="background:{ic.color}"><Icon name={ic.icon} size={28} stroke={2.2} /></span>
+      <span class="tile" bind:this={tile} style="background:{ic.color};color:{ic.ink}"><Icon name={ic.icon} size={22} stroke={2} /></span>
       <span class="burst" bind:this={burst} aria-hidden="true"></span>
     </span>
     <span class="body">
@@ -169,15 +169,15 @@
 <style>
   .row {
     display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) auto auto;
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
     align-items: center;
     column-gap: 12px;
     width: 100%;
-    min-height: 72px;
-    padding: 10px 10px;
-    border-radius: 16px;
+    min-height: 64px;
+    padding: 9px 8px;
+    border-radius: 14px;
     text-align: left;
-    transition: background-color 160ms linear;
+    transition: background-color 160ms linear, transform 160ms cubic-bezier(.2,.9,.25,1.12);
   }
   button.row:hover {
     background: var(--card-2);
@@ -185,11 +185,10 @@
   .tile {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    color: #fff;
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.08);
   }
   .tile-wrap {
     position: relative;
@@ -213,20 +212,20 @@
   .lockt {
     display: grid;
     place-items: center;
-    width: 52px;
+    width: 44px;
     color: var(--label-3);
   }
   .quiet {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--label-3);
-    font-weight: 700;
+    font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .quiet b {
     color: var(--label-2);
-    font-weight: 900;
+    font-weight: 600;
   }
   .body {
     display: flex;
@@ -238,8 +237,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 17px;
-    font-weight: 900;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
     line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
@@ -248,15 +248,16 @@
   .new {
     padding: 1px 7px;
     border-radius: var(--r-pill);
-    background: var(--warn);
-    color: #fff;
+    background: rgb(242 196 109 / 0.16);
+    color: var(--accent);
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 600;
     text-transform: none;
   }
   .sub {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--label-2);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -265,15 +266,17 @@
     margin-left: 6px;
     padding: 1px 6px;
     border-radius: 6px;
-    background: rgb(255 214 10 / 0.3);
-    color: #8a6d00;
-    font-weight: 800;
+    background: rgb(242 196 109 / 0.14);
+    color: var(--accent);
+    font-weight: 550;
   }
   .owned {
     min-width: 2.2ch;
     text-align: right;
-    font-size: 24px;
-    font-weight: 900;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
     color: var(--label);
   }
   .buy {
@@ -288,20 +291,21 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-width: 92px;
-    height: 40px;
-    padding: 0 12px;
+    min-width: 88px;
+    height: 34px;
+    padding: 0 11px;
     border-radius: var(--r-control);
     background: var(--off);
     color: var(--off-label);
-    font-size: 16px;
-    font-weight: 900;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     transition: background-color 160ms linear, color 160ms linear;
   }
   .price.on {
     background: var(--buy);
-    color: #fff;
-    box-shadow: 0 3px 0 var(--buy-deep);
+    color: var(--on-buy);
+    box-shadow: none;
   }
   .x {
     font-size: 12px;
@@ -310,12 +314,12 @@
   }
   .wait {
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 650;
     color: var(--label-3);
   }
   .locked {
-    grid-template-columns: 52px minmax(0, 1fr);
-    min-height: 44px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    min-height: 40px;
     padding-top: 4px;
     padding-bottom: 4px;
   }

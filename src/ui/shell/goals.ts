@@ -7,6 +7,7 @@ import type { Icon } from '../icons';
 export interface NextGoal {
   icon: Icon;
   color: string;
+  ink: string;
   title: string;
   sub: string;
   progress: number;
@@ -20,16 +21,16 @@ export function nextGoal(s: G.GameState): NextGoal | null {
     const u = teaser.unlock;
     const title = `Next instrument: ${ic.name}`;
     if (u.kind === 'earned') {
-      return { icon: ic.icon, color: ic.color, title, sub: `${short(Math.floor(Math.min(s.runEarned, u.amount)))} / ${short(u.amount)} ${NOTES}${roundWord(s)}`, progress: Math.min(1, s.runEarned / u.amount) };
+      return { icon: ic.icon, color: ic.color, ink: ic.ink, title, sub: `${short(Math.floor(Math.min(s.runEarned, u.amount)))} / ${short(u.amount)} ${NOTES}${roundWord(s)}`, progress: Math.min(1, s.runEarned / u.amount) };
     }
     if (u.kind === 'capture') {
       const st = s.stations.filter((x) => x.target === u.phenomenon);
       const best = st.reduce((m, x) => Math.max(m, x.progress), 0);
-      return { icon: ic.icon, color: ic.color, title, sub: `Record ${SOUNDS[u.phenomenon].name.toLowerCase()} with a mic`, progress: best };
+      return { icon: ic.icon, color: ic.color, ink: ic.ink, title, sub: `Record ${SOUNDS[u.phenomenon].name.toLowerCase()} with a mic`, progress: best };
     }
     if (u.kind === 'depth' || u.kind === 'final') {
       const extra = u.kind === 'final' ? ` and own a ${instrumentName(u.requires).toLowerCase()}` : '';
-      return { icon: ic.icon, color: ic.color, title, sub: `Reach depth ${u.depth}${extra} (now ${s.depth})`, progress: Math.min(1, s.depth / u.depth) };
+      return { icon: ic.icon, color: ic.color, ink: ic.ink, title, sub: `Reach depth ${u.depth}${extra} (now ${s.depth})`, progress: Math.min(1, s.depth / u.depth) };
     }
   }
   if (s.movement !== 3 && !s.ended) {
@@ -43,7 +44,8 @@ export function nextGoal(s: G.GameState): NextGoal | null {
       if (s.runEarned < r.runEarned) left.push(`earn ${shortWords(r.runEarned)} ${NOTES} in one round`);
       return {
         icon: 'star',
-        color: '#FF9F0A',
+        color: 'rgb(242 196 109 / 0.15)',
+        ink: '#f2c46d',
         title: `Next stage: ${next.name}`,
         sub: left.length ? capital(left.join(', ')) : 'Ready',
         progress: G.logProgress(s.runEarned, r.runEarned),
@@ -55,7 +57,8 @@ export function nextGoal(s: G.GameState): NextGoal | null {
     const done = e.checks.filter((c) => c.done).length;
     return {
       icon: 'trophy',
-      color: '#FF453A',
+      color: 'rgb(242 196 109 / 0.15)',
+      ink: '#f2c46d',
       title: 'Final chord',
       sub: e.ready ? 'Ready to play' : `Own a ${instrumentName('first').toLowerCase()} and play Full harmony`,
       progress: done / e.checks.length,

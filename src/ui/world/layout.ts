@@ -114,8 +114,9 @@ export function roomBounds(s: GameState): Rect {
     if (a) r = union(r, AREAS[a]);
     if (next === 'bell') r = union(r, AREAS.door);
   }
-  const pad = Math.max(14, (r.x1 - r.x0) * 0.04);
-  return { x0: r.x0 - pad, x1: r.x1 + pad, y0: r.y0 - pad - 8, y1: r.y1 + pad };
+  const pad = Math.max(14, (r.x1 - r.x0) * 0.035);
+  // Extra room at the top for the labels that sit above each corner.
+  return { x0: r.x0 - pad, x1: r.x1 + pad, y0: r.y0 - pad - Math.max(10, (r.y1 - r.y0) * 0.07), y1: r.y1 + pad };
 }
 
 /** The camera's frame for each view. Earth and sky are centred on the plate. */

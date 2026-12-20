@@ -67,7 +67,7 @@
     {#each view.d.landmarks as l (l.id)}
       {@const ic = INSTRUMENTS[l.id]}
       <div class="stop" class:done={l.reached}>
-        <span class="si" style:background={l.reached ? ic.color : undefined}><Icon name={l.reached ? ic.icon : 'lock'} size={22} stroke={2.2} /></span>
+        <span class="si" style:background={l.reached ? ic.color : undefined} style:color={l.reached ? ic.ink : undefined}><Icon name={l.reached ? ic.icon : 'lock'} size={22} stroke={2.2} /></span>
         <span class="body">
           <span class="t">{ic.name}</span>
           <span class="s num">{l.reached ? 'Unlocked' : `Depth ${l.depth}`}</span>
@@ -101,12 +101,12 @@
   }
   h2 {
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 600;
   }
   h3 {
     margin: 18px 6px 6px;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--label-2);
   }
   .hero {
@@ -135,17 +135,17 @@
   }
   .k {
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 650;
     opacity: 0.8;
   }
   .big {
     font-size: 32px;
-    font-weight: 900;
+    font-weight: 600;
     line-height: 1.1;
   }
   .hero .s {
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 650;
     color: rgb(255 255 255 / 0.88);
   }
   .next {
@@ -162,7 +162,7 @@
   }
   .t {
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .go {
     min-height: 44px;
@@ -215,8 +215,8 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: rgb(48 196 90 / 0.15);
-    color: var(--buy-deep);
+    background: rgb(242 196 109 / 0.14);
+    color: var(--accent);
   }
   .final {
     display: flex;
@@ -231,15 +231,15 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 800;
+    font-weight: 650;
     color: var(--label-2);
   }
   .check.done {
-    color: var(--buy-deep);
+    color: var(--accent);
   }
   .miss {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label-2);
     text-align: center;
   }

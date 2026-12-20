@@ -52,33 +52,34 @@
     display: flex;
   }
   .top {
-    gap: 4px;
-    padding: 4px;
-    background: var(--card-2);
-    border-radius: 14px;
+    gap: 2px;
+    padding: 3px;
+    background: rgb(0 0 0 / 0.22);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.06);
+    border-radius: 12px;
   }
   .top .tab {
     flex: 1;
     min-width: 0;
-    min-height: 44px;
+    min-height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     padding: 0 6px;
-    border-radius: 10px;
+    border-radius: 9px;
     color: var(--label-2);
-    font-weight: 800;
-    font-size: 15px;
+    font-weight: 550;
+    font-size: 13.5px;
     transition: background-color 160ms linear, color 160ms linear, box-shadow 160ms linear;
   }
   .top .tab:hover {
     color: var(--label);
   }
   .top .tab.on {
-    background: var(--card);
+    background: rgb(255 255 255 / 0.11);
     color: var(--label);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 1px 3px rgb(0 0 0 / 0.25);
   }
   .top .lb {
     white-space: nowrap;
@@ -89,9 +90,9 @@
   .top.many .tab {
     flex-direction: column;
     gap: 1px;
-    min-height: 52px;
+    min-height: 46px;
     padding: 4px 2px;
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .bottom {
@@ -109,10 +110,10 @@
     gap: 3px;
     color: var(--label-3);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 650;
   }
   .bottom .tab.on {
-    color: var(--bg-deep);
+    color: var(--accent);
   }
   .ic {
     position: relative;
@@ -125,8 +126,8 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--warn);
-    box-shadow: 0 0 0 2px var(--card);
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--card-solid);
   }
   .top .tab.on .dot {
     display: none;

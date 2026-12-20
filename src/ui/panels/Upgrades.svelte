@@ -165,7 +165,7 @@
   }
   h2 {
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .gems-head {
     display: inline-flex;
@@ -174,9 +174,9 @@
     height: 34px;
     padding: 0 12px 0 4px;
     border-radius: var(--r-pill);
-    background: rgb(191 90 242 / 0.12);
-    color: var(--gem-deep);
-    font-weight: 900;
+    background: rgb(169 199 245 / 0.10);
+    color: var(--gem);
+    font-weight: 600;
   }
   .gi {
     display: grid;
@@ -184,8 +184,8 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: var(--gem);
-    color: #fff;
+    background: rgb(169 199 245 / 0.16);
+    color: var(--gem);
   }
   .start {
     margin: 0 4px 8px;
@@ -194,8 +194,8 @@
     background: var(--card-2);
   }
   .start.ready {
-    background: var(--gem);
-    color: #fff;
+    background: rgb(169 199 245 / 0.16);
+    color: var(--gem);
   }
   .st-top {
     display: flex;
@@ -208,7 +208,7 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: var(--card);
+    background: var(--card-3);
     color: var(--gem);
     flex: none;
   }
@@ -221,7 +221,7 @@
     min-width: 0;
   }
   .st-t {
-    font-weight: 900;
+    font-weight: 600;
     font-size: 17px;
   }
   .st-s {
@@ -230,11 +230,11 @@
   }
   .ready .st-s {
     color: rgb(255 255 255 / 0.9);
-    font-weight: 800;
+    font-weight: 650;
   }
   .st-btn {
-    background: #fff;
-    color: var(--gem-deep);
+    background: var(--gem);
+    color: #0b1220;
     min-height: 44px;
     padding: 0 18px;
   }
@@ -242,7 +242,7 @@
     margin-top: 10px;
     font-size: 13px;
     color: var(--label-2);
-    font-weight: 700;
+    font-weight: 600;
   }
   .ready .st-note {
     color: rgb(255 255 255 / 0.85);
@@ -264,7 +264,7 @@
   h3 {
     margin: 16px 6px 4px;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--label-2);
   }
   .row {
@@ -281,12 +281,12 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: var(--gem);
-    color: #fff;
+    background: rgb(169 199 245 / 0.16);
+    color: var(--gem);
     box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
   }
   .save .tile {
-    background: rgb(191 90 242 / 0.55);
+    background: rgb(169 199 245 / 0.45);
   }
   .locked .tile,
   .owned .tile {
@@ -305,7 +305,7 @@
   }
   .name {
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .text {
     font-size: 13px;
@@ -327,12 +327,12 @@
     background: var(--off);
     color: var(--off-label);
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .price.on {
-    background: var(--gem);
-    color: #fff;
-    box-shadow: 0 3px 0 var(--gem-deep);
+    background: rgb(169 199 245 / 0.16);
+    color: var(--gem);
+    box-shadow: none;
   }
   .have {
     display: grid;
@@ -340,8 +340,8 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: rgb(48 196 90 / 0.15);
-    color: var(--buy-deep);
+    background: rgb(242 196 109 / 0.14);
+    color: var(--accent);
   }
   .later {
     display: flex;
@@ -350,7 +350,7 @@
     margin: 14px 6px 0;
     font-size: 14px;
     color: var(--label-3);
-    font-weight: 800;
+    font-weight: 650;
   }
   .owned-h {
     display: flex;
@@ -362,7 +362,7 @@
     padding: 0 14px;
     border-radius: 14px;
     background: var(--card-2);
-    font-weight: 900;
+    font-weight: 600;
     font-size: 15px;
     color: var(--label-2);
   }

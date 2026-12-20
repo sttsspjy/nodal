@@ -54,7 +54,7 @@
         return {
           kind: c.kind,
           icon: 'gem',
-          color: 'var(--gem)',
+          color: 'rgb(169 199 245 / 0.16)',
           kicker: 'Fresh start',
           title: gemLine || 'Fresh start',
           lines: ['Spend gems on upgrades to go faster this time.'],
@@ -67,7 +67,7 @@
         return {
           kind: c.kind,
           icon: 'star',
-          color: '#ff9f0a',
+          color: 'rgb(242 196 109 / 0.16)',
           kicker: `Stage ${st.n}`,
           title: st.name,
           lines: [st.goal, gemLine ? `${gemLine}, all ${NOTES} ×${to === 2 ? 3 : 10}` : `All ${NOTES} ×${to === 2 ? 3 : 10}`],
@@ -79,7 +79,7 @@
         return {
           kind: c.kind,
           icon: 'down',
-          color: '#3b1c94',
+          color: 'rgb(157 192 242 / 0.16)',
           kicker: 'Deeper',
           title: `Depth ${to}`,
           lines: [gemLine ? `${gemLine}. Every ${NOTES.slice(0, -1)} counts for more.` : `Every ${NOTES.slice(0, -1)} counts for more.`],
@@ -91,7 +91,7 @@
         return {
           kind: 'finale',
           icon: 'trophy',
-          color: '#ff453a',
+          color: 'rgb(255 212 142 / 0.18)',
           kicker: 'You did it',
           title: 'The final chord',
           lines: ['You finished Nodal. Thanks for playing!', 'You can keep playing as long as you like.'],
@@ -126,7 +126,7 @@
 
   function burst() {
     if (!confetti) return;
-    const colors = ['#ffd60a', '#ff375f', '#30c45a', '#0a84ff', '#bf5af2', '#ff9f0a'];
+    const colors = ['#f2c46d', '#f7e6c4', '#5fc9b9', '#9dc0f2', '#ede3cf', '#ffd48e'];
     for (let i = 0; i < 36; i++) {
       const el = document.createElement('i');
       el.style.background = colors[i % colors.length];
@@ -201,7 +201,7 @@
     display: grid;
     place-items: center;
     padding: 24px;
-    background: rgb(10 14 40 / 0.35);
+    background: rgb(3 5 10 / 0.45);
     animation: fade-in 240ms ease-out;
     outline: none;
   }
@@ -213,7 +213,8 @@
     width: min(400px, 100%);
     padding: 30px 24px 22px;
     border-radius: 30px;
-    background: var(--card);
+    background: #111826;
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 30px 80px rgb(0 0 0 / 0.6);
     color: var(--label);
     text-align: center;
     box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
@@ -229,26 +230,26 @@
     height: 92px;
     margin: -76px auto 12px;
     border-radius: 28px;
-    color: #fff;
+    color: var(--accent);
     border: 6px solid var(--card);
     box-shadow: 0 10px 24px rgb(0 0 0 / 0.2);
     animation: badge-in 700ms cubic-bezier(0.3, 1.7, 0.5, 1) 120ms both;
   }
   .kicker {
     font-size: 14px;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--label-2);
   }
   .title {
     margin-top: 2px;
     font-size: 38px;
-    font-weight: 900;
+    font-weight: 600;
     line-height: 1.1;
   }
   .line {
     margin-top: 8px;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label-2);
   }
   .actions {

@@ -41,26 +41,35 @@ export type IconName =
 export interface InstrumentCopy {
   name: string;
   icon: IconName;
-  /** Tile colour behind the icon. */
+  /** Tile colour behind the icon: a quiet wash of the stage's tint. */
   color: string;
+  /** The icon's colour on that tile. */
+  ink: string;
 }
 
+const W_TILE = 'rgb(242 196 109 / 0.15)';
+const W_INK = '#f2c46d';
+const E_TILE = 'rgb(95 201 185 / 0.16)';
+const E_INK = '#7fd8ca';
+const S_TILE = 'rgb(157 192 242 / 0.16)';
+const S_INK = '#b8d0f5';
+
 export const INSTRUMENTS: Record<G.VoiceId, InstrumentCopy> = {
-  fork: { name: 'Tuning fork', icon: 'fork', color: '#FF9F0A' },
-  glass: { name: 'Wine glass', icon: 'glass', color: '#FF375F' },
-  string: { name: 'Harp', icon: 'harp', color: '#30B0C7' },
-  bowl: { name: 'Singing bowl', icon: 'bowl', color: '#AF52DE' },
-  pipe: { name: 'Organ', icon: 'organ', color: '#5856D6' },
-  bell: { name: 'Big bell', icon: 'bell', color: '#FFCC00' },
-  choir: { name: 'Choir', icon: 'choir', color: '#FF6482' },
-  nave: { name: 'Cathedral', icon: 'cathedral', color: '#A2845E' },
-  whale: { name: 'Whale', icon: 'whale', color: '#0A84FF' },
-  storm: { name: 'Thunderstorm', icon: 'storm', color: '#5E5CE6' },
-  earth: { name: 'Earth', icon: 'earth', color: '#34C759' },
-  sun: { name: 'Sun', icon: 'sun', color: '#FF9500' },
-  pulsar: { name: 'Pulsar', icon: 'pulsar', color: '#64D2FF' },
-  perseus: { name: 'Black hole', icon: 'blackhole', color: '#BF5AF2' },
-  first: { name: 'Big Bang', icon: 'bang', color: '#FF453A' },
+  fork: { name: 'Tuning fork', icon: 'fork', color: W_TILE, ink: W_INK },
+  glass: { name: 'Wine glass', icon: 'glass', color: W_TILE, ink: W_INK },
+  string: { name: 'Harp', icon: 'harp', color: W_TILE, ink: W_INK },
+  bowl: { name: 'Singing bowl', icon: 'bowl', color: W_TILE, ink: W_INK },
+  pipe: { name: 'Organ', icon: 'organ', color: W_TILE, ink: W_INK },
+  bell: { name: 'Big bell', icon: 'bell', color: W_TILE, ink: W_INK },
+  choir: { name: 'Choir', icon: 'choir', color: E_TILE, ink: E_INK },
+  nave: { name: 'Cathedral', icon: 'cathedral', color: E_TILE, ink: E_INK },
+  whale: { name: 'Whale', icon: 'whale', color: E_TILE, ink: E_INK },
+  storm: { name: 'Thunderstorm', icon: 'storm', color: E_TILE, ink: E_INK },
+  earth: { name: 'Earth', icon: 'earth', color: E_TILE, ink: E_INK },
+  sun: { name: 'Sun', icon: 'sun', color: S_TILE, ink: S_INK },
+  pulsar: { name: 'Pulsar', icon: 'pulsar', color: S_TILE, ink: S_INK },
+  perseus: { name: 'Black hole', icon: 'blackhole', color: S_TILE, ink: S_INK },
+  first: { name: 'Big Bang', icon: 'bang', color: S_TILE, ink: S_INK },
 };
 
 export function instrumentName(id: G.VoiceId): string {
@@ -199,7 +208,7 @@ export function noteName(ratio: string): string {
 }
 
 /** A colour per note (by its nearest key), for the chips. */
-const NOTE_COLORS = ['#FF453A', '#FF6B3D', '#FF9F0A', '#FFC60A', '#D9D000', '#7ED321', '#34C759', '#00C7BE', '#30B0C7', '#0A84FF', '#5E5CE6', '#BF5AF2'];
+const NOTE_COLORS = ['#F2C46D', '#EDB978', '#E3AE86', '#D6A596', '#C39FA8', '#AE9CBA', '#9C9FCB', '#8FA8D8', '#88B5DD', '#7FC2D6', '#73CCC6', '#5FC9B9'];
 
 export function noteColor(ratio: string): string {
   const [n, d] = ratio.split('/').map(Number);

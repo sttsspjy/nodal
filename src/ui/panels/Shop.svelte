@@ -159,8 +159,9 @@
     flex-wrap: wrap;
   }
   h2 {
-    font-size: 22px;
-    font-weight: 900;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
   }
   .tools {
     display: flex;
@@ -178,21 +179,24 @@
     grid-template-rows: auto auto;
     align-items: center;
     width: 100%;
-    min-height: 60px;
+    min-height: 56px;
     margin: 4px 0;
     padding: 10px 14px;
-    border-radius: 16px;
+    border-radius: 14px;
     background: var(--card-2);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.06);
     text-align: left;
   }
   .fold-t {
-    font-weight: 900;
-    font-size: 16px;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
   }
   .fold-s {
     grid-row: 2;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--label-2);
+    font-variant-numeric: tabular-nums;
   }
   .chev {
     grid-row: 1 / span 2;
@@ -204,10 +208,12 @@
     transform: rotate(90deg);
   }
   .sub-h {
-    margin: 14px 6px 4px;
-    font-size: 15px;
-    font-weight: 900;
-    color: var(--label-2);
+    margin: 14px 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--label-3);
   }
   .howto {
     margin: 18px 4px 0;
@@ -217,7 +223,7 @@
   }
   .howto h3 {
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 600;
     margin-bottom: 10px;
   }
   .howto ol {
@@ -230,7 +236,7 @@
     align-items: center;
     gap: 12px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .hi {
     display: grid;

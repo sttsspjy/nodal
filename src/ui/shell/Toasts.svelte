@@ -13,6 +13,7 @@
     id: number;
     icon: IconName;
     color: string;
+    ink?: string;
     title: string;
     sub: string;
   }
@@ -61,7 +62,7 @@
       switch (e.type) {
         case 'voiceRevealed': {
           const ic = INSTRUMENTS[e.id];
-          push({ icon: ic.icon, color: ic.color, title: `New instrument: ${ic.name}`, sub: 'Find it in the shop' });
+          push({ icon: ic.icon, color: ic.color, ink: ic.ink, title: `New instrument: ${ic.name}`, sub: 'Find it in the shop' });
           break;
         }
         case 'milestone':
@@ -75,41 +76,41 @@
           if (e.auto) break;
           const ic = INSTRUMENTS[e.id];
           const step = G.milestoneMultiplier(game.s);
-          push({ icon: ic.icon, color: ic.color, title: `${ic.name} ×${step}!`, sub: `Each one now makes ${step === 2 ? 'twice' : `${step}×`} as much` });
+          push({ icon: ic.icon, color: ic.color, ink: ic.ink, title: `${ic.name} ×${step}`, sub: `Each one now makes ${step === 2 ? 'twice' : `${step}×`} as much` });
           break;
         }
         case 'modeReached':
           if (!e.auto) {
             // The plate redrawing is the reward: give it the stage for a moment.
             if (!game.ui.reducedMotion) holdSpotlight(2600);
-            push({ icon: 'pattern', color: '#FF9F0A', title: 'New pattern!', sub: `All ${NOTES} ${times(G.modeView(game.s).perMode)}` });
+            push({ icon: 'pattern', color: 'rgb(242 196 109 / 0.15)', ink: '#f2c46d', title: 'New pattern', sub: `All ${NOTES} ${times(G.modeView(game.s).perMode)}` });
           }
           break;
         case 'chordDiscovered': {
           const c = G.CHORDS.find((x) => x.id === e.id);
-          push({ icon: 'note', color: '#FF375F', title: `Chord found: ${chordName(e.id)}`, sub: `${times(c?.found ?? 1)} ${NOTES} forever` });
+          push({ icon: 'note', color: 'rgb(242 196 109 / 0.15)', ink: '#f2c46d', title: `Chord found: ${chordName(e.id)}`, sub: `${times(c?.found ?? 1)} ${NOTES} forever` });
           break;
         }
         case 'featureUnlocked':
-          if (e.feature === 'tuning') push({ icon: 'note', color: '#FF375F', title: 'Chords unlocked', sub: 'Tune your instruments in the Chords tab' });
+          if (e.feature === 'tuning') push({ icon: 'note', color: 'rgb(242 196 109 / 0.15)', ink: '#f2c46d', title: 'Chords unlocked', sub: 'Tune your instruments in the Chords tab' });
           break;
         case 'ringOutReady':
-          if (game.s.overtonesEarned === 0) push({ icon: 'gem', color: '#BF5AF2', title: 'You can start over with a bonus', sub: `Trade your ${NOTES} for gems` });
+          if (game.s.overtonesEarned === 0) push({ icon: 'gem', color: 'rgb(169 199 245 / 0.16)', ink: '#a9c7f5', title: 'You can start over with a bonus', sub: `Trade your ${NOTES} for gems` });
           break;
         case 'restReady':
-          push({ icon: 'star', color: '#FF9F0A', title: 'Next stage is open', sub: 'Tap the orange card to go' });
+          push({ icon: 'star', color: 'rgb(242 196 109 / 0.15)', ink: '#f2c46d', title: 'Next stage is open', sub: 'Tap the gold card to go' });
           break;
         case 'stationCapture':
           if (e.firstTime) {
             const sd = SOUNDS[e.phenomenon];
-            push({ icon: sd.icon, color: '#30B0C7', title: `Recorded: ${sd.name}`, sub: `+${e.recordings} recordings` });
+            push({ icon: sd.icon, color: 'rgb(95 201 185 / 0.16)', ink: '#7fd8ca', title: `Recorded: ${sd.name}`, sub: `+${e.recordings} recordings` });
           }
           break;
         case 'upgradeBought':
-          push({ icon: 'upgrades', color: '#BF5AF2', title: upgradeName(e.id), sub: 'Upgrade bought' });
+          push({ icon: 'upgrades', color: 'rgb(169 199 245 / 0.16)', ink: '#a9c7f5', title: upgradeName(e.id), sub: 'Upgrade bought' });
           break;
         case 'endingReady':
-          push({ icon: 'trophy', color: '#FF453A', title: 'The final chord is ready', sub: `Play it with your ${instrumentName('first')}` });
+          push({ icon: 'trophy', color: 'rgb(242 196 109 / 0.15)', ink: '#f2c46d', title: 'The final chord is ready', sub: `Play it with your ${instrumentName('first')}` });
           break;
       }
     }),
@@ -120,7 +121,7 @@
   {#if shown}
     {#key shown.id}
       <button class="toast" class:leaving type="button" onclick={hide} tabindex="-1">
-        <span class="tile" style="background:{shown.color}"><Icon name={shown.icon} size={24} stroke={2.2} /></span>
+        <span class="tile" style="background:{shown.color};color:{shown.ink ?? '#fff'}"><Icon name={shown.icon} size={24} stroke={2.2} /></span>
         <span class="body">
           <span class="t">{shown.title}</span>
           <span class="s">{shown.sub}</span>
@@ -150,7 +151,8 @@
     max-width: min(440px, calc(100vw - 24px));
     padding: 10px 18px 10px 10px;
     border-radius: 22px;
-    background: rgb(28 28 30 / 0.92);
+    background: rgb(17 24 38 / 0.94);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 16px 40px rgb(0 0 0 / 0.45);
     backdrop-filter: blur(16px);
     color: #fff;
     box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
@@ -186,7 +188,7 @@
     min-width: 0;
   }
   .t {
-    font-weight: 900;
+    font-weight: 600;
     font-size: 16px;
   }
   .s {

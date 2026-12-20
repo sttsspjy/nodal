@@ -36,13 +36,13 @@
   <div class="title">
     <span class="logo" aria-hidden="true">
       <svg viewBox="0 0 32 32"
-        ><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" /><path
-          d="M7 7l18 18M25 7L7 25"
+        ><rect x="1" y="1" width="30" height="30" rx="8" fill="#182030" /><rect x="1.25" y="1.25" width="29.5" height="29.5" rx="7.75" fill="none" stroke="rgb(255 255 255 / 0.12)" stroke-width="0.5" /><path
+          d="M8 8l16 16M24 8L8 24"
           fill="none"
-          stroke="var(--plate-grain)"
-          stroke-width="2.6"
+          stroke="#ede3cf"
+          stroke-width="2"
           stroke-linecap="round"
-        /><circle cx="16" cy="16" r="3" fill="var(--plate-clamp)" /></svg
+        /><circle cx="16" cy="16" r="2.6" fill="#f2c46d" /></svg
       >
     </span>
     <span class="name">Nodal</span>
@@ -64,7 +64,7 @@
       onclick={toggleSound}
       use:press={{ scale: 0.92 }}
     >
-      <Icon name={game.ui.soundOn ? 'soundOn' : 'soundOff'} size={22} />
+      <Icon name={game.ui.soundOn ? 'soundOn' : 'soundOff'} size={18} />
     </button>
     <button
       class="round"
@@ -74,7 +74,7 @@
       onclick={() => (game.ui.settingsOpen = !game.ui.settingsOpen)}
       use:press={{ scale: 0.92 }}
     >
-      <Icon name="settings" size={22} />
+      <Icon name="settings" size={18} />
     </button>
   </div>
 </header>
@@ -86,10 +86,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 28px 8px;
-    max-width: 1480px;
+    padding: 16px 24px 6px;
     width: 100%;
-    margin: 0 auto;
     color: var(--on-bg);
   }
   .title {
@@ -99,9 +97,8 @@
     min-width: 0;
   }
   .logo {
-    width: 34px;
-    height: 34px;
-    color: var(--plate-base);
+    width: 30px;
+    height: 30px;
     flex: none;
   }
   .logo svg {
@@ -110,18 +107,32 @@
     height: 100%;
   }
   .name {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: -0.01em;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
   }
   .stage {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     margin-left: 6px;
-    padding: 6px 12px;
+    height: 28px;
+    padding: 0 12px 0 10px;
     border-radius: var(--r-pill);
-    background: rgb(255 255 255 / 0.18);
-    font-size: 14px;
-    font-weight: 800;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10);
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--text);
     white-space: nowrap;
+  }
+  .stage::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--stage);
+    box-shadow: 0 0 10px var(--stage);
   }
   .tools {
     display: flex;
@@ -131,38 +142,41 @@
   .gems {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: 40px;
-    padding: 0 14px 0 6px;
+    gap: 7px;
+    height: 36px;
+    padding: 0 13px 0 9px;
     border-radius: var(--r-pill);
-    background: rgb(0 0 0 / 0.18);
-    font-size: 18px;
-    font-weight: 900;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
   .gem-ic {
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
-    background: var(--gem);
-    color: #fff;
+    color: var(--gem);
   }
   .round {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.18);
-    color: var(--on-bg);
-    transition: background-color 160ms linear;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10);
+    color: var(--text-2);
+    transition: background-color 160ms linear, color 160ms linear;
   }
   .round:hover {
-    background: rgb(255 255 255 / 0.28);
+    background: rgb(255 255 255 / 0.13);
+    color: var(--text);
   }
   :global(.is-phone) .bar {
-    padding: max(10px, env(safe-area-inset-top)) 16px 4px;
+    padding: max(10px, env(safe-area-inset-top)) 12px 2px;
   }
   :global(.is-phone) .name {
     display: none;
@@ -171,7 +185,7 @@
     margin-left: 0;
   }
   :global(.is-phone) .logo {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 </style>

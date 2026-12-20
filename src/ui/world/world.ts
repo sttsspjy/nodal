@@ -22,7 +22,7 @@ import {
   EARTH_R, SUN_R, skyDiscRadius, type View, type Rect,
 } from './layout';
 import { drawRoom, POP_S, type Arrivals } from './room';
-import { drawEarthStatic, drawEarthMoving, cities, globe, landVersion, type EarthFrame } from './earth';
+import { drawEarthStatic, drawEarthMoving, cities, globe, landVersion, loadLand, type EarthFrame } from './earth';
 import { drawSkyStatic, drawSkyMoving, milkyWay, bandAlpha, blackHoleAt, earthPos, type SkyFrame } from './sky';
 import { Lights, FLOATS, type LightsView } from './lights';
 import { milestonesReached } from './milestones';
@@ -94,6 +94,7 @@ export class World {
   private lightsDirty = true;
   private labelsDirty = true;
   private landV = -1;
+  private prewarmed = false;
 
   // transitions between views
   private trans: { from: View; to: View; t0: number; fromCam: Cam; fromState: G.GameState } | null = null;
@@ -291,6 +292,11 @@ export class World {
         this.snapshot = G.cloneState(s);
         this.snapAt = now;
       }
+    }
+    // Load the land outlines before the Earth is needed (once the bell is in the room).
+    if (!this.prewarmed && (s.movement >= 2 || s.voices.bell.revealed)) {
+      this.prewarmed = true;
+      loadLand();
     }
     if (this.landV !== landVersion()) {
       this.landV = landVersion();

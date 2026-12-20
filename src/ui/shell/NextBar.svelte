@@ -12,7 +12,7 @@
 
 {#if goal}
   <div class="next" aria-label="{goal.title}. {goal.sub}">
-    <span class="tile" style="background:{goal.color}"><Icon name={goal.icon} size={20} stroke={2.2} /></span>
+    <span class="tile" style="background:{goal.color};color:{goal.ink}"><Icon name={goal.icon} size={20} stroke={2.2} /></span>
     <div class="body">
       <div class="row">
         <span class="t">{goal.title}</span>
@@ -33,7 +33,10 @@
     gap: 12px;
     padding: 10px 14px;
     border-radius: 16px;
-    background: rgb(0 0 0 / 0.16);
+    background: var(--card);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-edge);
     color: var(--on-bg);
   }
   .tile {
@@ -42,7 +45,6 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    color: #fff;
     flex: none;
   }
   .body {
@@ -56,29 +58,31 @@
     gap: 12px;
   }
   .t {
-    font-weight: 800;
-    font-size: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
   .s {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--on-bg-2);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .bar {
-    margin-top: 7px;
-    height: 8px;
-    border-radius: 4px;
-    background: rgb(255 255 255 / 0.2);
+    margin-top: 8px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.10);
     overflow: hidden;
   }
   .bar i {
     display: block;
     height: 100%;
-    background: var(--note);
-    border-radius: 4px;
+    background: var(--accent);
+    border-radius: 2px;
     transform-origin: 0 0;
     transition: transform 200ms linear;
   }

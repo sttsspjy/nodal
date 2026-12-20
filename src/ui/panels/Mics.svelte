@@ -81,7 +81,7 @@
   <h3>Sounds</h3>
   {#each view.sv.phenomena as p (p.id)}
     <div class="snd" class:off={!p.available}>
-      <span class="si" style:background={p.available ? INSTRUMENTS[p.voice].color : undefined}>
+      <span class="si" style:background={p.available ? INSTRUMENTS[p.voice].color : undefined} style:color={p.available ? INSTRUMENTS[p.voice].ink : undefined}>
         <Icon name={p.available ? SOUNDS[p.id].icon : 'lock'} size={20} stroke={2.4} />
       </span>
       <span class="body">
@@ -107,19 +107,19 @@
   }
   h2 {
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 600;
   }
   h3 {
     margin: 18px 6px 6px;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--label-2);
   }
   .auto {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 800;
+    font-weight: 650;
     font-size: 15px;
     color: var(--label-2);
   }
@@ -132,7 +132,7 @@
     border-radius: 18px;
     background: rgb(255 159 10 / 0.14);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label);
   }
   .ti {
@@ -141,7 +141,7 @@
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: #ff9f0a;
+    background: rgb(242 196 109 / 0.16);
     color: #fff;
     flex: none;
   }
@@ -151,12 +151,12 @@
     gap: 8px;
     padding: 0 8px 8px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label-2);
   }
   .stat b {
     color: var(--label);
-    font-weight: 900;
+    font-weight: 600;
   }
   .mic {
     margin: 0 4px 8px;
@@ -176,7 +176,7 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #ff9f0a;
+    background: rgb(242 196 109 / 0.16);
     color: #fff;
     flex: none;
   }
@@ -191,7 +191,7 @@
     color: #fff;
     font-style: normal;
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 600;
     display: grid;
     place-items: center;
   }
@@ -202,7 +202,7 @@
   }
   .t {
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .s {
     font-size: 13px;
@@ -235,9 +235,9 @@
     min-height: 44px;
     padding: 0 12px;
     border-radius: var(--r-pill);
-    background: var(--card);
+    background: var(--card-3);
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 650;
     color: var(--label-2);
   }
   .pick button.on {

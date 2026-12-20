@@ -34,19 +34,19 @@
     width: min(400px, 100%);
     padding: 28px 24px 22px;
     border-radius: 28px;
-    background: var(--card);
+    background: var(--card-3);
     color: var(--label);
     text-align: center;
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
   }
   .title {
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 600;
     line-height: 1.2;
   }
   .body {
     margin-top: 8px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label-2);
   }
   .play {

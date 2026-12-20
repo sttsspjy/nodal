@@ -26,17 +26,17 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    min-height: 44px;
-    font-weight: 800;
-    font-size: 15px;
+    min-height: 40px;
+    font-weight: 550;
+    font-size: 14px;
     color: var(--label);
   }
   .track {
     position: relative;
-    width: 51px;
-    height: 31px;
+    width: 46px;
+    height: 28px;
     border-radius: 16px;
-    background: var(--sep);
+    background: rgb(255 255 255 / 0.14);
     transition: background-color 200ms linear;
     flex: none;
   }
@@ -47,14 +47,14 @@
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 27px;
-    height: 27px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
     transition: transform var(--dur-spring) var(--ease-spring);
   }
   .track.on .thumb {
-    transform: translateX(20px);
+    transform: translateX(18px);
   }
 </style>

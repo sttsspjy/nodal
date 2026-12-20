@@ -196,27 +196,27 @@
   }
   h2 {
     font-size: 24px;
-    font-weight: 900;
+    font-weight: 600;
   }
   .done {
     min-height: 44px;
     padding: 0 16px;
     border-radius: var(--r-pill);
-    background: var(--card);
-    font-weight: 900;
+    background: var(--card-3);
+    font-weight: 600;
     font-size: 16px;
     color: var(--bg-deep);
   }
   .gh {
     margin: 18px 14px 6px;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 650;
     color: var(--label-2);
   }
   .group {
     margin-top: 10px;
     border-radius: 18px;
-    background: var(--card);
+    background: var(--card-3);
     overflow: hidden;
   }
   .gh + .group {
@@ -246,7 +246,7 @@
   .lb {
     flex: 1;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 650;
   }
   .vol {
     width: 160px;
@@ -261,7 +261,7 @@
   }
   .note {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--label-2);
   }
   .row-btns {
@@ -289,8 +289,8 @@
   }
   .msg {
     font-size: 14px;
-    font-weight: 800;
-    color: var(--buy-deep);
+    font-weight: 650;
+    color: var(--accent);
   }
   .msg.err {
     color: var(--warn);

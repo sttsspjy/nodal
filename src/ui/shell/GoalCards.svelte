@@ -144,9 +144,12 @@
     padding: 12px;
     border-radius: 18px;
     background: var(--card);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
     color: var(--label);
     text-align: left;
-    box-shadow: 0 2px 0 rgb(0 0 0 / 0.1);
+    box-shadow: var(--glass-edge);
+    transition: transform 160ms cubic-bezier(.2,.9,.25,1.12);
     min-width: 0;
   }
   .body {
@@ -157,13 +160,15 @@
     gap: 2px;
   }
   .t {
-    font-weight: 900;
-    font-size: 16px;
-    line-height: 1.15;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
   .s {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--label-2);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -173,19 +178,20 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    height: 40px;
+    height: 36px;
     padding: 0 12px;
     border-radius: var(--r-control);
     background: var(--off);
     color: var(--off-label);
-    font-weight: 900;
-    font-size: 16px;
+    font-weight: 600;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
     transition: background-color 160ms linear, color 160ms linear;
   }
   .price.on {
     background: var(--buy);
-    color: #fff;
-    box-shadow: 0 3px 0 var(--buy-deep);
+    color: var(--on-buy);
+    box-shadow: none;
   }
   .wait {
     position: absolute;
@@ -193,18 +199,18 @@
     bottom: 6px;
     font-size: 11px;
     color: var(--label-3);
-    font-weight: 800;
+    font-weight: 650;
   }
   .pattern.ready {
-    box-shadow: 0 0 0 3px var(--buy), 0 2px 0 rgb(0 0 0 / 0.1);
+    box-shadow: var(--glass-edge), 0 0 0 1.5px rgb(242 196 109 / 0.7), 0 0 24px rgb(242 196 109 / 0.18);
   }
   .lock-tile,
   .gem-tile {
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
     flex: none;
   }
   .lock-tile {
@@ -215,50 +221,47 @@
     color: var(--label-2);
   }
   .gem-tile {
-    background: var(--gem);
-    color: #fff;
+    background: rgb(169 199 245 / 0.16);
+    color: var(--gem);
   }
   .gem-tile.dim {
     background: var(--card-2);
     color: var(--gem);
   }
   .bonus.ready {
-    background: var(--gem);
-    color: #fff;
-    box-shadow: 0 3px 0 var(--gem-deep);
-  }
-  .bonus.ready .gem-tile {
-    background: rgb(255 255 255 / 0.22);
-  }
-  .bonus.ready .s {
-    color: rgb(255 255 255 / 0.85);
+    box-shadow: var(--glass-edge), 0 0 0 1.5px rgb(169 199 245 / 0.6), 0 0 24px rgb(169 199 245 / 0.16);
   }
   .bonus.kind-rest,
   .bonus.kind-ending {
-    background: #ff9f0a;
-    box-shadow: 0 3px 0 #d98200;
+    box-shadow: var(--glass-edge), 0 0 0 1.5px rgb(242 196 109 / 0.7), 0 0 24px rgb(242 196 109 / 0.18);
+  }
+  .bonus.kind-rest .gem-tile,
+  .bonus.kind-ending .gem-tile {
+    background: rgb(242 196 109 / 0.15);
+    color: var(--accent);
   }
   .go {
     flex: none;
-    height: 40px;
+    height: 36px;
     display: inline-flex;
     align-items: center;
     padding: 0 14px;
     border-radius: var(--r-control);
-    background: #fff;
-    color: var(--gem-deep);
-    font-weight: 900;
-    font-size: 15px;
+    background: var(--gem);
+    color: #0b1220;
+    font-weight: 600;
+    font-size: 14px;
   }
   .kind-rest .go,
   .kind-ending .go {
-    color: #b86a00;
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .bar {
-    margin-top: 6px;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--card-2);
+    margin-top: 7px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.08);
     overflow: hidden;
   }
   .bar i {

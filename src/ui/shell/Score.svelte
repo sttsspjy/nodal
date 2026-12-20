@@ -87,7 +87,7 @@
 
 <div class="score" bind:this={wrap} aria-label="Notes">
   <div class="line">
-    <span class="ic"><Icon name="note" size={30} stroke={2.4} /></span>
+    <span class="ic"><Icon name="note" size={28} stroke={2} /></span>
     <span class="n num" bind:this={numEl}></span>
     <span class="w" bind:this={wordEl} hidden></span>
     <div class="costs" bind:this={costs} aria-hidden="true"></div>
@@ -122,39 +122,39 @@
     left: 6px;
     top: -14px;
     white-space: nowrap;
-    font-size: 24px;
-    font-weight: 900;
-    color: #fff;
-    -webkit-text-stroke: 5px rgb(255 59 48 / 0.9);
-    paint-order: stroke fill;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-2);
     font-variant-numeric: tabular-nums;
   }
   .ic {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    background: var(--note);
-    color: #3a2a00;
-    box-shadow: 0 3px 0 rgb(0 0 0 / 0.15);
+    background: transparent;
+    color: var(--note);
+    box-shadow: none;
   }
   .n {
     display: inline-block;
-    font-size: 56px;
+    font-size: 52px;
     line-height: 1;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    text-shadow: 0 3px 0 rgb(0 0 0 / 0.12);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.5);
     min-width: 2ch;
   }
   .w {
     align-self: flex-end;
     margin: 0 0 6px -2px;
-    font-size: 24px;
-    font-weight: 900;
+    font-size: 22px;
+    font-weight: 600;
     line-height: 1;
-    text-shadow: 0 2px 0 rgb(0 0 0 / 0.12);
+    letter-spacing: -0.02em;
+    color: var(--text-2);
   }
   .w[hidden] {
     display: none;
@@ -164,15 +164,16 @@
     margin-bottom: 4px;
   }
   .rate {
-    margin-top: 4px;
-    font-size: 18px;
-    font-weight: 800;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
     color: var(--on-bg-2);
     min-height: 24px;
   }
   .score:global(.is-gem) .ic {
-    background: var(--gem);
-    color: #fff;
+    background: transparent;
+    color: var(--gem);
   }
   :global(.is-phone) .n {
     font-size: 42px;
