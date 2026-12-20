@@ -249,7 +249,47 @@ export function cities(g: CanvasRenderingContext2D, f: EarthFrame, onlyNew: bool
   return any;
 }
 
-/** What moves: whales, storms, the hum. Cheap: a few dozen strokes. */
+let storm: HTMLCanvasElement | OffscreenCanvas | null = null;
+
+/** One storm, drawn once: a soft cloud with three spiral bands. */
+function stormSprite(): HTMLCanvasElement | OffscreenCanvas {
+  if (storm) return storm;
+  const n = 96;
+  const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(n, n) : Object.assign(document.createElement('canvas'), { width: n, height: n });
+  const g = c.getContext('2d') as CanvasRenderingContext2D;
+  g.translate(n / 2, n / 2);
+  const cl = g.createRadialGradient(0, 0, 2, 0, 0, n / 2);
+  cl.addColorStop(0, 'rgba(236,244,252,0.34)');
+  cl.addColorStop(0.55, 'rgba(236,244,252,0.12)');
+  cl.addColorStop(1, 'rgba(236,244,252,0)');
+  g.fillStyle = cl;
+  g.beginPath();
+  g.arc(0, 0, n / 2, 0, TAU);
+  g.fill();
+  g.lineCap = 'round';
+  for (let a = 0; a < 3; a++) {
+    g.beginPath();
+    for (let t = 0; t <= 1.001; t += 0.05) {
+      const r = 6 + t * (n / 2 - 10);
+      const ang = a * (TAU / 3) + t * 2.4;
+      const x = Math.cos(ang) * r;
+      const y = Math.sin(ang) * r;
+      if (t === 0) g.moveTo(x, y);
+      else g.lineTo(x, y);
+    }
+    g.strokeStyle = 'rgba(240,246,252,0.42)';
+    g.lineWidth = 5;
+    g.stroke();
+  }
+  g.beginPath();
+  g.arc(0, 0, 4, 0, TAU);
+  g.fillStyle = 'rgba(10,20,30,0.5)';
+  g.fill();
+  storm = c;
+  return c;
+}
+
+/** What moves: whales, storms, the hum. Cheap: a few dozen sprites and strokes. */
 export function drawEarthMoving(g: CanvasRenderingContext2D, f: EarthFrame, time: number): void {
   const R = EARTH_R;
   const px = f.px;
@@ -269,35 +309,32 @@ export function drawEarthMoving(g: CanvasRenderingContext2D, f: EarthFrame, time
   g.beginPath();
   g.arc(0, 0, R, 0, TAU);
   g.clip();
-  // Thunderstorms: three arcs turning over the sea, with the odd flash.
-  const ns = Math.min(30, Math.ceil(owned(f.s, 'storm') / 3));
-  g.lineCap = 'round';
+  // Thunderstorms: soft cloud spirals turning over the sea, with the odd flash of lightning.
+  const ns = Math.min(18, Math.ceil(owned(f.s, 'storm') / 3));
+  const sp = stormSprite();
   for (let i = 0; i < ns; i++) {
     const p = sea[(i * 7 + 3) % sea.length];
     const x = p[0] * R;
     const y = p[1] * R;
-    const rr = (9 + 7 * hash(i + 4)) * px;
+    const rr = (11 + 7 * hash(i + 4)) * px;
     g.save();
     g.translate(x, y);
-    g.rotate(time * 0.6 + i);
-    for (let a = 0; a < 3; a++) {
-      g.beginPath();
-      g.arc(0, 0, rr * (0.45 + a * 0.28), a * 2.1, a * 2.1 + 2.6);
-      g.strokeStyle = 'rgba(235,242,250,0.42)';
-      g.lineWidth = (2.2 - a * 0.5) * px;
-      g.stroke();
-    }
+    g.rotate(-(time * 0.35 + i));
+    g.globalAlpha = 0.8;
+    g.drawImage(sp as CanvasImageSource, -rr, -rr, rr * 2, rr * 2);
     g.restore();
-    if (hash(Math.floor(time * 3) * 13 + i) > 0.94) {
+    if (hash(Math.floor(time * 3) * 13 + i) > 0.95) {
       g.beginPath();
-      g.arc(x, y, rr * 0.6, 0, TAU);
-      g.fillStyle = 'rgba(220,235,255,0.5)';
+      g.arc(x, y, rr * 0.35, 0, TAU);
+      g.fillStyle = 'rgba(225,238,255,0.55)';
       g.fill();
     }
   }
+  g.globalAlpha = 1;
   // Whales: small arcs drifting slowly.
-  const nw = Math.min(80, owned(f.s, 'whale'));
-  g.strokeStyle = 'rgba(200,240,235,0.78)';
+  const nw = Math.min(40, owned(f.s, 'whale'));
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(200,240,235,0.55)';
   g.lineWidth = 1.3 * px;
   const w = 5 * px;
   for (let i = 0; i < nw; i++) {
